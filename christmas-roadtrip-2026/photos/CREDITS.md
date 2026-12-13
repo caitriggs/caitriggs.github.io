@@ -1,0 +1,20 @@
+# Photo credits
+
+One photo per campsite card, each a freely licensed image from Wikimedia Commons or Flickr,
+center-cropped to 720×540 and saved as WebP. The same credit shows under each photo on the page.
+
+| File | Source | Author | License |
+| --- | --- | --- | --- |
+| `cove-palisades.webp` | [Cove Palisades State Park - DPLA - 3550558f81d0aa85cbe0a3846f14a9ff.jpg](https://commons.wikimedia.org/wiki/File:Cove_Palisades_State_Park_-_DPLA_-_3550558f81d0aa85cbe0a3846f14a9ff.jpg) | Gary Halvorson, Oregon State Archives | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| `page-springs.webp` | [Explore Oregon Recreation Page Springs Campground (29678585380).jpg](https://commons.wikimedia.org/wiki/File:Explore_Oregon_Recreation_Page_Springs_Campground_(29678585380).jpg) | Bureau of Land Management, Oregon & Washington | Public domain |
+| `spencer-hot-springs.webp` | [Spencer Hot Springs](https://www.flickr.com/photos/17979522@N00/3062660399) | greatlettuce | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| `cathedral-gorge.webp` | [Cathedral Gorge State Park, NV (49623743866).jpg](https://commons.wikimedia.org/wiki/File:Cathedral_Gorge_State_Park,_NV_(49623743866).jpg) | Mobilus In Mobili | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| `zion-watchman.webp` | [The Watchman, Zion National Park, Utah (1025676123).jpg](https://commons.wikimedia.org/wiki/File:The_Watchman,_Zion_National_Park,_Utah_(1025676123).jpg) | Ken Lund | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| `dead-horse-ranch.webp` | [Dead Horse Ranch.jpg](https://commons.wikimedia.org/wiki/File:Dead_Horse_Ranch.jpg) | Benjamin Cody | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| `lost-dutchman.webp` | [Lost Dutchman State Park, Arizona, USA 5-2024 46.jpg](https://commons.wikimedia.org/wiki/File:Lost_Dutchman_State_Park,_Arizona,_USA_5-2024_46.jpg) | dconvertini | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| `indian-cove.webp` | [Banana Yucca Indian Cove Joshua Tree NP CA 4543.jpg](https://commons.wikimedia.org/wiki/File:Banana_Yucca_Indian_Cove_Joshua_Tree_NP_CA_4543.jpg) | bobistraveling | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| `malibu-creek.webp` | [Malibu creek1.jpg](https://commons.wikimedia.org/wiki/File:Malibu_creek1.jpg) | Geographer (English Wikipedia) | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5) |
+| `san-simeon.webp` | [North Coast, Hearst-San Simeon state park (49978340726).jpg](https://commons.wikimedia.org/wiki/File:North_Coast,_Hearst-San_Simeon_state_park_(49978340726).jpg) | Peter D. Tillman | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| `sunset-state-beach.webp` | [California Route 1 Highway - Sunset Beach and Park near Watsonville - panoramio.jpg](https://commons.wikimedia.org/wiki/File:California_Route_1_Highway_-_Sunset_Beach_and_Park_near_Watsonville_-_panoramio.jpg) | David Broad | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| `humboldt-redwoods.webp` | [Avenue of the Giants - Humboldt Redwoods State Park - DSC02416.JPG](https://commons.wikimedia.org/wiki/File:Avenue_of_the_Giants_-_Humboldt_Redwoods_State_Park_-_DSC02416.JPG) | Daderot | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| `valley-of-the-rogue.webp` | [Rogue River, Valley of Rogue State Park - DPLA - 0a733c252bf01c5686d43f946d62eb7f.jpg](https://commons.wikimedia.org/wiki/File:Rogue_River,_Valley_of_Rogue_State_Park_-_DPLA_-_0a733c252bf01c5686d43f946d62eb7f.jpg) | Gary Halvorson, Oregon State Archives | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |

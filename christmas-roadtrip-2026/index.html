@@ -141,6 +141,32 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;letter-spacing:-.02em;font-weight:900;margin:0 0 6px}
 .sec{margin:0 0 20px;color:var(--mute);max-width:46em}
 
+/* ---------- where we're sleeping ---------- */
+.sites{padding-top:0}
+.sites table{width:100%;border-collapse:collapse;background:var(--card);box-shadow:var(--lift);font-size:14.5px;line-height:1.45}
+.sites th{text-align:left;font:800 13px/1.3 Overpass,system-ui,sans-serif;color:var(--mute);padding:12px 12px 10px;background:var(--tint);border-bottom:2px solid var(--line)}
+.sites td{padding:10px 12px;vertical-align:top;border-bottom:1.5px dashed var(--line)}
+.sites tr.d td:first-child{box-shadow:inset 6px 0 0 var(--down)}
+.sites tr.b td:first-child{box-shadow:inset 6px 0 0 var(--back)}
+.sites td:first-child{padding-left:18px;white-space:nowrap}
+.sites td a{display:block;min-height:44px;font:800 15px/1.3 Overpass,system-ui,sans-serif;text-decoration:none}
+.sites td a:hover{text-decoration:underline;text-underline-offset:3px}
+.sites .sub{display:block;margin-top:2px;font:400 13.5px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--mute)}
+.sites .site{font-weight:700}
+.sites .ln{display:block}
+.sites .ln+.ln{margin-top:4px}
+@media screen and (max-width:899px){
+ .sites table{background:none;box-shadow:none}
+ .sites thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .sites table,.sites tbody,.sites tr{display:block}
+ .sites tr{margin:0 0 14px;padding:8px 0;background:var(--card);box-shadow:var(--lift);border-radius:4px}
+ .sites tr.d{box-shadow:inset 6px 0 0 var(--down),var(--lift)}
+ .sites tr.b{box-shadow:inset 6px 0 0 var(--back),var(--lift)}
+ .sites td,.sites td:first-child{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:5px 14px 5px 20px;border:0;box-shadow:none;white-space:normal}
+ .sites td::before{content:attr(data-label);font:800 12.5px/1.6 Overpass,system-ui,sans-serif;color:var(--mute)}
+ .sites td a{min-height:44px}
+}
+
 /* ---------- night cards ---------- */
 .leghead{display:flex;align-items:center;gap:14px;margin-top:10px}
 .leghead i{flex:0 0 46px;height:8px;border-radius:4px}
@@ -159,6 +185,21 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;letter-spacing:-.02em;font-
 .card-pin{width:56px;height:56px;--t:-6deg}
 .night.ld .card-pin{width:64px;height:64px}
 .night .stk{--s:74px;top:-24px;right:-14px}
+/* a taped snapshot of each stop: in the left rail on laptops, full width under the date on phones */
+.snap{position:relative;margin:0;background:#fff;padding:7px 7px 6px;box-shadow:2px 3px 0 rgba(84,60,32,.14),0 8px 14px -8px rgba(60,40,20,.45);transform:rotate(var(--t,-1.5deg))}
+.snap::before{content:"";position:absolute;z-index:1;top:-9px;left:calc(50% - 30px);width:60px;height:18px;opacity:.88;transform:rotate(-4deg);
+ background:radial-gradient(circle,#fffaf0 1.5px,transparent 1.9px) 0 0/9px 9px,#e3b54e;clip-path:polygon(3% 0,97% 0,100% 25%,97% 50%,100% 75%,97% 100%,3% 100%,0 75%,3% 50%,0 25%)}
+.night.b .snap::before{background:radial-gradient(circle,#fff 1.5px,transparent 1.9px) 0 0/9px 9px,#9cc5d8}
+.snap img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--tint)}
+.snap figcaption{margin-top:5px;font:400 12px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:0;color:var(--mute);overflow-wrap:anywhere}
+.snap figcaption a{color:inherit}
+.date{flex-wrap:wrap}
+.date .snap{flex:1 0 100%;margin-top:6px}
+@media(min-width:760px){.night{grid-template-columns:172px minmax(0,1fr)}.date .snap{flex:none;width:172px;margin-top:4px}}
+@media(min-width:1100px){.night{grid-template-columns:220px minmax(0,1fr)}.date .snap{width:220px}}
+@media(max-width:759px){.night.has-stk .date .snap{margin-right:-60px}}
+@media(max-width:759px){.snap img{aspect-ratio:16/10}}
+
 .night.has-stk .top{padding-right:56px}
 @media(max-width:759px){.night.has-stk .date{padding-right:60px}.night.has-stk .top{padding-right:0}}
 .top{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:12px}
@@ -202,7 +243,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
 @media print{
  :root{--paper:#fff;--card:#fff;--kraft:#fff}
  body{font-size:11pt;background:#fff;color:#000}
- .nav,.go,.stk,.hs,.tape,.deco,.pins,.card-pin,.slot{display:none!important}
+ .nav,.go,.stk,.hs,.tape,.deco,.pins,.card-pin,.slot,.snap{display:none!important}
  .heroband{background:#fff!important;padding-top:12px}
  .heroband::before{display:none}
  .lift{filter:none}.torn,.torn-t,.pins{-webkit-mask:none;mask:none}
@@ -231,6 +272,14 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
  .night::before{width:4px}
  .prep>div,.facts,.note{background:#f4f2ea}
  .src li a{padding-block:2px}
+ .sites{padding-top:6px}
+ .sites table{box-shadow:none;border:1px solid #d8d2c4;font-size:9pt}
+ .sites th{font-size:8.5pt;padding:5px 6px}
+ .sites td{padding:5px 6px}
+ .sites td:first-child{padding-left:10px}
+ .sites td a{min-height:0;font-size:9.5pt}
+ .sites .sub{font-size:8.5pt}
+ .sites tr{break-inside:avoid}
  a{text-decoration:none}
  h2{break-after:avoid}
  .route{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}
@@ -629,11 +678,11 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
    <div class="stats">
     <div class="stat"><b>16</b><span>days</span></div>
     <div class="stat"><b>15</b><span>nights out</span></div>
-    <div class="stat"><b>13</b><span>campgrounds</span></div>
+    <div class="stat"><b>13</b><span>campsites</span></div>
     <div class="stat"><b>6</b><span>states</span></div>
    </div>
    <div class="legs">
-    <div class="leg"><i style="background:var(--down)"></i><div><b>Way down, Dec 18–24.</b> Mt Hood, Oregon's high desert, Nevada's US-50, Zion, Sedona country. Max 4–5 hrs a day except the Nevada crossing.<br><span class="crew">Crew: Max, Cait &amp; Lucy</span></div></div>
+    <div class="leg"><i style="background:var(--down)"></i><div><b>Way down, Dec 18–24.</b> Mt Hood, Oregon's high desert, Nevada's US-50, Zion, Sedona country. At most 4–5 hrs a day except the Nevada crossing.<br><span class="crew">Crew: Max, Cait &amp; Lucy</span></div></div>
     <div class="leg"><i style="background:var(--back)"></i><div><b>Way back, Dec 27 – Jan 2.</b> Joshua Tree, a night in Malibu for Casey, Big Sur, the redwoods on New Year's Eve, then the Rogue.<br><span class="crew">Crew: Max, Cait, Lucy + Amanda</span></div></div>
    </div>
    </div>
@@ -669,7 +718,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
 </section>
 
 <nav class="nav" aria-label="Jump to a night"><div class="in" id="navin">
- <a class="d" href="#d1218">Fri 12/18</a><a class="d" href="#d1219">Sat 12/19</a><a class="d" href="#d1220">Sun 12/20</a><a class="d" href="#d1221">Mon 12/21</a><a class="d" href="#d1222">Tue 12/22</a><a class="d" href="#d1223">Wed 12/23</a><a class="d" href="#d1224">12/24–26</a><a class="b" href="#d1227">Sun 12/27</a><a class="b" href="#d1228">Mon 12/28</a><a class="b" href="#d1229">Tue 12/29</a><a class="b" href="#d1230">Wed 12/30</a><a class="b" href="#d1231">Thu 12/31</a><a class="b" href="#d0101">Fri 1/1</a><a class="b" href="#d0102">Sat 1/2</a><a href="#sources">Sources</a>
+ <a href="#sites">Sites</a><a class="d" href="#d1218">Fri 12/18</a><a class="d" href="#d1219">Sat 12/19</a><a class="d" href="#d1220">Sun 12/20</a><a class="d" href="#d1221">Mon 12/21</a><a class="d" href="#d1222">Tue 12/22</a><a class="d" href="#d1223">Wed 12/23</a><a class="d" href="#d1224">12/24–26</a><a class="b" href="#d1227">Sun 12/27</a><a class="b" href="#d1228">Mon 12/28</a><a class="b" href="#d1229">Tue 12/29</a><a class="b" href="#d1230">Wed 12/30</a><a class="b" href="#d1231">Thu 12/31</a><a class="b" href="#d0101">Fri 1/1</a><a class="b" href="#d0102">Sat 1/2</a><a href="#sources">Sources</a>
 </div></nav>
 
 <section class="band" id="prep">
@@ -685,6 +734,31 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
  </div>
 </section>
 
+<section class="band sites" id="sites" aria-labelledby="sites-h">
+ <div class="wrap">
+  <div class="secthead"><h2 id="sites-h">Where we&rsquo;re sleeping</h2></div>
+  <p class="sec">Every night&rsquo;s loop and site in one place, copied from the cards below. Tap a night to jump to its card.</p>
+  <table>
+   <thead><tr><th scope="col">Night</th><th scope="col">Where</th><th scope="col">Loop and site</th><th scope="col">Booking</th><th scope="col">Arrival</th><th scope="col">Cost</th><th scope="col">Hookups</th></tr></thead>
+   <tbody>
+    <tr class="d"><td data-label="Night"><a href="#d1218">Fri 12/18<span class="sub">Night 1</span></a></td><td data-label="Where"><b>Crooked River Campground, Cove Palisades State Park</b><span class="sub">Culver, Oregon</span></td><td data-label="Loop and site"><span class="site">E Loop, site E57</span></td><td data-label="Booking">Booked</td><td data-label="Arrival"><span class="ln">Check in / out: 4 pm / 1 pm</span></td><td data-label="Cost">$66 + $10 reservation fee</td><td data-label="Hookups">50-amp electric + water. 48-ft paved back-in</td></tr>
+    <tr class="d"><td data-label="Night"><a href="#d1219">Sat 12/19<span class="sub">Night 2</span></a></td><td data-label="Where"><b>Page Springs Campground</b><span class="sub">Frenchglen, Oregon</span></td><td data-label="Loop and site"><span class="site">First-come, any of 36 sites</span></td><td data-label="Booking">BLM</td><td data-label="Arrival"><span class="ln">Arrive by: Aim for 2–3 pm. It's a Saturday</span></td><td data-label="Cost">$16 per night at the kiosk: cash, check or Scan-and-Pay</td><td data-label="Hookups">None. Drinking water listed but may be off in winter: arrive full</td></tr>
+    <tr class="d"><td data-label="Night"><a href="#d1220">Sun 12/20<span class="sub">Night 3</span></a></td><td data-label="Where"><b>Spencer Hot Springs</b><span class="sub">near Austin, Nevada</span></td><td data-label="Loop and site"><span class="site">Dispersed, pick a flat spot</span></td><td data-label="Booking">BLM</td><td data-label="Arrival"><span class="ln">Leave by: 8 am from Page Springs so you set up in daylight</span></td><td data-label="Cost">Free, open 24/7</td><td data-label="Hookups">None. Fill water and fuel in Winnemucca or Austin</td></tr>
+    <tr class="d"><td data-label="Night"><a href="#d1221">Mon 12/21<span class="sub">Night 4</span></a></td><td data-label="Where"><b>Cathedral Gorge State Park</b><span class="sub">Panaca, Nevada</span></td><td data-label="Loop and site"><span class="site">Loop 1, site #23</span></td><td data-label="Booking">Booked</td><td data-label="Arrival"><span class="ln">Check in / out: 2 pm / 11 am. Quiet 10 pm–7 am, no generators</span></td><td data-label="Cost">$35 all-in (site, power, day use, out-of-state fee)</td><td data-label="Hookups">Electric at the site. Showers and restrooms nearby; potable water is seasonal, so arrive full</td></tr>
+    <tr class="d"><td data-label="Night"><a href="#d1222">Tue 12/22<span class="sub">Night 5</span></a></td><td data-label="Where"><b>Watchman Campground, Zion National Park</b><span class="sub">Springdale, Utah</span></td><td data-label="Loop and site"><span class="site">Loop B, site B047</span></td><td data-label="Booking">Booked</td><td data-label="Arrival"><span class="ln">Check in: The person on the booking shows photo ID</span></td><td data-label="Cost">$45</td><td data-label="Hookups">Electric + water</td></tr>
+    <tr class="d"><td data-label="Night"><a href="#d1223">Wed 12/23<span class="sub">Night 6</span></a></td><td data-label="Where"><b>Dead Horse Ranch State Park</b><span class="sub">Cottonwood, Arizona</span></td><td data-label="Loop and site"><span class="site">Quail Loop, site #03</span></td><td data-label="Booking">Booked</td><td data-label="Arrival"><span class="ln">Check in / out: 2 pm / noon (strict). Quiet 10 pm–8 am</span></td><td data-label="Cost">$53.60</td><td data-label="Hookups">Electric (20/30/50) + water. 82-ft paved pull-through, shaded</td></tr>
+    <tr class="d"><td data-label="Night"><a href="#d1224">12/24–26<span class="sub">Nights 7–9</span></a></td><td data-label="Where"><b>Lost Dutchman State Park</b><span class="sub">Apache Junction, Arizona</span></td><td data-label="Loop and site"><span class="site">Your booked site, near Mom and Dad</span><span class="sub">Site number is on your confirmation</span></td><td data-label="Booking">Christmas base</td><td data-label="Arrival"><span class="ln">Gate: 4 am – 10 pm. Visitor center closed Christmas Day</span></td><td data-label="Cost">—</td><td data-label="Hookups">Electric + water. The dump station is closed to the public</td></tr>
+    <tr class="b"><td data-label="Night"><a href="#d1227">Sun 12/27<span class="sub">Night 10</span></a></td><td data-label="Where"><b>Indian Cove Campground, Joshua Tree National Park</b><span class="sub">Twentynine Palms, California</span></td><td data-label="Loop and site"><span class="site">Site 053</span><span class="sub">Trailer max 25 ft, double driveway, boulders at the back door</span></td><td data-label="Booking">Booked</td><td data-label="Arrival">—</td><td data-label="Cost">$35</td><td data-label="Hookups">None, and no water at the sites. Arrive full</td></tr>
+    <tr class="b"><td data-label="Night"><a href="#d1228">Mon 12/28<span class="sub">Night 11</span></a></td><td data-label="Where"><b>Creek Campground, Malibu Creek State Park</b><span class="sub">Calabasas, California</span></td><td data-label="Loop and site"><span class="site">Site MC14</span></td><td data-label="Booking">Booked</td><td data-label="Arrival"><span class="ln">Gate: Open 8 am – 10 pm. Tell Casey</span></td><td data-label="Cost">$45 + reservation fee</td><td data-label="Hookups">None. Water and showers</td></tr>
+    <tr class="b"><td data-label="Night"><a href="#d1229">Tue 12/29<span class="sub">Night 12</span></a></td><td data-label="Where"><b>Washburn Campground, Hearst San Simeon State Park</b><span class="sub">San Simeon, California</span></td><td data-label="Loop and site"><span class="site">Primitive site W233</span><span class="sub">Bluff edge on the upper loop, facing the ocean</span></td><td data-label="Booking">Booked</td><td data-label="Arrival">—</td><td data-label="Cost">$20 + reservation fee</td><td data-label="Hookups">None</td></tr>
+    <tr class="b"><td data-label="Night"><a href="#d1230">Wed 12/30<span class="sub">Night 13</span></a></td><td data-label="Where"><b>South Camp, Sunset State Beach</b><span class="sub">Watsonville, California</span></td><td data-label="Loop and site"><span class="site">Site #28</span><span class="sub">Ocean side, by the beach trail. Trailer max 31 ft</span></td><td data-label="Booking">Booked</td><td data-label="Arrival">—</td><td data-label="Cost">$35 + reservation fee</td><td data-label="Hookups">None. Check water on arrival</td></tr>
+    <tr class="b"><td data-label="Night"><a href="#d1231">Thu 12/31<span class="sub">Night 14 · NYE</span></a></td><td data-label="Where"><b>Burlington Campground, Humboldt Redwoods State Park</b><span class="sub">Weott, California</span></td><td data-label="Loop and site"><span class="site">Site 27BU</span><span class="sub">Trailer max 24 ft, narrow access road</span></td><td data-label="Booking">Booked</td><td data-label="Arrival">—</td><td data-label="Cost">$35 + reservation fee</td><td data-label="Hookups">None. Water and coin showers</td></tr>
+    <tr class="b"><td data-label="Night"><a href="#d0101">Fri 1/1<span class="sub">Night 15</span></a></td><td data-label="Where"><b>Valley of the Rogue State Park</b><span class="sub">Gold Hill, Oregon</span></td><td data-label="Loop and site"><span class="site">B Loop, site B04</span><span class="sub">Outer ring of B Loop, on the river-trail side</span></td><td data-label="Booking">Booked</td><td data-label="Arrival">—</td><td data-label="Cost">$67 + $10 reservation fee</td><td data-label="Hookups">Full hookups. Recharge everything</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
 <main class="band" style="padding-top:0">
  <div class="wrap">
 
@@ -694,7 +768,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
   <article class="night d has-stk" id="d1218">
    <span class="tape mint tl" aria-hidden="true"></span>
    <svg class="stk " style="--r:9deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-coffee"/></g></svg>
-   <div class="date"><span class="dtxt"><span class="dw">Friday</span><span class="dd">12/18</span><span class="nn">Night 1</span></span><svg class="card-pin" style="--enamel:#2e6f86;--t:-6deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-mesa"/><use href="#pin-gloss"/></svg></div>
+   <div class="date"><span class="dtxt"><span class="dw">Friday</span><span class="dd">12/18</span><span class="nn">Night 1</span></span><svg class="card-pin" style="--enamel:#2e6f86;--t:-6deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-mesa"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1.6deg"><img src="photos/cove-palisades.webp" width="720" height="540" loading="lazy" decoding="async" alt="Basalt canyon walls above the blue water of Lake Billy Chinook at Cove Palisades"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Cove_Palisades_State_Park_-_DPLA_-_3550558f81d0aa85cbe0a3846f14a9ff.jpg">Gary Halvorson, Oregon State Archives</a> · <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a> · cropped</figcaption></figure></div>
    <div>
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--down)" class="s"/><text x="32" y="36" font-size="19" fill="var(--down)">E57</text></svg>
      <div><h3 class="cg">Crooked River Campground, Cove Palisades State Park</h3><div class="where"><b>E Loop, site E57</b> · Culver, Oregon · Booked</div></div></div>
@@ -725,7 +799,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
   </article>
 
   <article class="night d" id="d1219">
-   <div class="date"><span class="dtxt"><span class="dw">Saturday</span><span class="dd">12/19</span><span class="nn">Night 2</span></span><svg class="card-pin" style="--enamel:#5b6b3a;--t:4deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-cottonwood"/><use href="#pin-gloss"/></svg></div>
+   <div class="date"><span class="dtxt"><span class="dw">Saturday</span><span class="dd">12/19</span><span class="nn">Night 2</span></span><svg class="card-pin" style="--enamel:#5b6b3a;--t:4deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-cottonwood"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.4deg"><img src="photos/page-springs.webp" width="720" height="540" loading="lazy" decoding="async" alt="Page Springs Campground from above: junipers and campsites along the Donner und Blitzen River, a wide green valley behind"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Explore_Oregon_Recreation_Page_Springs_Campground_(29678585380).jpg">Bureau of Land Management, Oregon &amp; Washington</a> · Public domain · cropped</figcaption></figure></div>
    <div>
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--down)" class="s"/><text x="32" y="36" font-size="15" fill="var(--down)">BLM</text></svg>
      <div><h3 class="cg">Page Springs Campground</h3><div class="where"><b>First-come, any of 36 sites</b> · Frenchglen, Oregon · BLM</div></div></div>
@@ -758,7 +832,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
 
   <article class="night d has-stk" id="d1220">
    <svg class="stk " style="--r:-10deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-gummy"/></g></svg>
-   <div class="date"><span class="dtxt"><span class="dw">Sunday</span><span class="dd">12/20</span><span class="nn">Night 3</span></span><svg class="card-pin" style="--enamel:#6a3f63;--t:-3deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-spring"/><use href="#pin-gloss"/></svg></div>
+   <div class="date"><span class="dtxt"><span class="dw">Sunday</span><span class="dd">12/20</span><span class="nn">Night 3</span></span><svg class="card-pin" style="--enamel:#6a3f63;--t:-3deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-spring"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1deg"><img src="photos/spencer-hot-springs.webp" width="720" height="540" loading="lazy" decoding="async" alt="A small hot-spring pool in the grass near Spencer Hot Springs, with snow-covered mountains beyond"><figcaption>Photo: <a href="https://www.flickr.com/photos/17979522@N00/3062660399">greatlettuce</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · cropped</figcaption></figure></div>
    <div>
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--down)" class="s"/><text x="32" y="36" font-size="14" fill="var(--down)">FREE</text></svg>
      <div><h3 class="cg">Spencer Hot Springs</h3><div class="where"><b>Dispersed, pick a flat spot</b> · near Austin, Nevada · BLM</div></div></div>
@@ -792,7 +866,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
   </article>
 
   <article class="night d" id="d1221">
-   <div class="date"><span class="dtxt"><span class="dw">Monday</span><span class="dd">12/21</span><span class="nn">Night 4</span></span><svg class="card-pin" style="--enamel:#8a3a2a;--t:7deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-spires"/><use href="#pin-gloss"/></svg></div>
+   <div class="date"><span class="dtxt"><span class="dw">Monday</span><span class="dd">12/21</span><span class="nn">Night 4</span></span><svg class="card-pin" style="--enamel:#8a3a2a;--t:7deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-spires"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.8deg"><img src="photos/cathedral-gorge.webp" width="720" height="540" loading="lazy" decoding="async" alt="Pale clay spires and fluted cliffs of Cathedral Gorge under a deep blue sky"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Cathedral_Gorge_State_Park,_NV_(49623743866).jpg">Mobilus In Mobili</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a> · cropped</figcaption></figure></div>
    <div>
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--down)" class="s"/><text x="32" y="36" font-size="20" fill="var(--down)">23</text></svg>
      <div><h3 class="cg">Cathedral Gorge State Park</h3><div class="where"><b>Loop 1, site #23</b> · Panaca, Nevada · Booked</div></div></div>
@@ -824,7 +898,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
   </article>
 
   <article class="night d" id="d1222">
-   <div class="date"><span class="dtxt"><span class="dw">Tuesday</span><span class="dd">12/22</span><span class="nn">Night 5</span></span><svg class="card-pin" style="--enamel:#2f4d6b;--t:-5deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-watchman"/><use href="#pin-gloss"/></svg></div>
+   <div class="date"><span class="dtxt"><span class="dw">Tuesday</span><span class="dd">12/22</span><span class="nn">Night 5</span></span><svg class="card-pin" style="--enamel:#2f4d6b;--t:-5deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-watchman"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1.4deg"><img src="photos/zion-watchman.webp" width="720" height="540" loading="lazy" decoding="async" alt="The red sandstone peak of the Watchman above cottonwoods on the canyon floor in Zion"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Watchman,_Zion_National_Park,_Utah_(1025676123).jpg">Ken Lund</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a> · cropped</figcaption></figure></div>
    <div>
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--down)" class="s"/><text x="32" y="36" font-size="15" fill="var(--down)">B047</text></svg>
      <div><h3 class="cg">Watchman Campground, Zion National Park</h3><div class="where"><b>Loop B, site B047</b> · Springdale, Utah · Booked</div></div></div>
@@ -855,7 +929,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
   </article>
 
   <article class="night d" id="d1223">
-   <div class="date"><span class="dtxt"><span class="dw">Wednesday</span><span class="dd">12/23</span><span class="nn">Night 6</span></span><svg class="card-pin" style="--enamel:#6b4a2f;--t:3deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-horseshoe"/><use href="#pin-gloss"/></svg></div>
+   <div class="date"><span class="dtxt"><span class="dw">Wednesday</span><span class="dd">12/23</span><span class="nn">Night 6</span></span><svg class="card-pin" style="--enamel:#6b4a2f;--t:3deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-horseshoe"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.1deg"><img src="photos/dead-horse-ranch.webp" width="720" height="540" loading="lazy" decoding="async" alt="A dirt path through grassland and cottonwood trees at Dead Horse Ranch State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Dead_Horse_Ranch.jpg">Benjamin Cody</a> · <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · cropped</figcaption></figure></div>
    <div>
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--down)" class="s"/><text x="32" y="36" font-size="20" fill="var(--down)">03</text></svg>
      <div><h3 class="cg">Dead Horse Ranch State Park</h3><div class="where"><b>Quail Loop, site #03</b> · Cottonwood, Arizona · Booked</div></div></div>
@@ -889,7 +963,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
   <article class="night d ld has-stk" id="d1224">
    <span class="tape candy tl" aria-hidden="true"></span>
    <svg class="stk " style="--r:7deg" viewBox="0 0 60 72" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#xcactus"/></g></svg>
-   <div class="date"><span class="dtxt"><span class="dw">Thu – Sat</span><span class="dd">12/24</span><span class="nn">Nights 7–9</span></span><svg class="card-pin" style="--enamel:#2f5a48;--t:-2deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-shield"/><use href="#ic-flatiron"/><use href="#pin-gloss"/></svg></div>
+   <div class="date"><span class="dtxt"><span class="dw">Thu – Sat</span><span class="dd">12/24</span><span class="nn">Nights 7–9</span></span><svg class="card-pin" style="--enamel:#2f5a48;--t:-2deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-shield"/><use href="#ic-flatiron"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1.6deg"><img src="photos/lost-dutchman.webp" width="720" height="540" loading="lazy" decoding="async" alt="The jagged Superstition Mountains behind a saguaro and desert scrub at Lost Dutchman State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Lost_Dutchman_State_Park,_Arizona,_USA_5-2024_46.jpg">dconvertini</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a> · cropped</figcaption></figure></div>
    <div>
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--hi)" stroke="var(--down)" class="s"/><text x="32" y="36" font-size="17" fill="var(--ink)">LD</text></svg>
      <div><h3 class="cg">Lost Dutchman State Park</h3><div class="where"><b>Your booked site, near Mom and Dad</b> · Apache Junction, Arizona · Christmas base</div></div></div>
@@ -924,7 +998,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
 
   <article class="night b has-stk" id="d1227">
    <svg class="stk " style="--r:-7deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-joshua"/></g></svg>
-   <div class="date"><span class="dtxt"><span class="dw">Sunday</span><span class="dd">12/27</span><span class="nn">Night 10</span></span><svg class="card-pin" style="--enamel:#a35d2c;--t:6deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-joshua"/><use href="#pin-gloss"/></svg></div>
+   <div class="date"><span class="dtxt"><span class="dw">Sunday</span><span class="dd">12/27</span><span class="nn">Night 10</span></span><svg class="card-pin" style="--enamel:#a35d2c;--t:6deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-joshua"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.4deg"><img src="photos/indian-cove.webp" width="720" height="540" loading="lazy" decoding="async" alt="Banana yucca and desert scrub in front of the rock piles at Indian Cove, Joshua Tree"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Banana_Yucca_Indian_Cove_Joshua_Tree_NP_CA_4543.jpg">bobistraveling</a> · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · cropped</figcaption></figure></div>
    <div>
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--back)" class="s"/><text x="32" y="36" font-size="19" fill="var(--back)">053</text></svg>
      <div><h3 class="cg">Indian Cove Campground, Joshua Tree National Park</h3><div class="where"><b>Site 053</b> · Twentynine Palms, California · Booked</div></div></div>
@@ -956,7 +1030,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
   </article>
 
   <article class="night b" id="d1228">
-   <div class="date"><span class="dtxt"><span class="dw">Monday</span><span class="dd">12/28</span><span class="nn">Night 11</span></span><svg class="card-pin" style="--enamel:#b23a48;--t:-4deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-clapper"/><use href="#pin-gloss"/></svg></div>
+   <div class="date"><span class="dtxt"><span class="dw">Monday</span><span class="dd">12/28</span><span class="nn">Night 11</span></span><svg class="card-pin" style="--enamel:#b23a48;--t:-4deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-clapper"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1deg"><img src="photos/malibu-creek.webp" width="720" height="540" loading="lazy" decoding="async" alt="Malibu Creek pooling in a grassy meadow below oak trees and rocky peaks"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Malibu_creek1.jpg">Geographer (English Wikipedia)</a> · <a href="https://creativecommons.org/licenses/by/2.5">CC BY 2.5</a> · cropped</figcaption></figure></div>
    <div>
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--back)" class="s"/><text x="32" y="36" font-size="15" fill="var(--back)">MC14</text></svg>
      <div><h3 class="cg">Creek Campground, Malibu Creek State Park</h3><div class="where"><b>Site MC14</b> · Calabasas, California · Booked</div></div></div>
@@ -986,7 +1060,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
   </article>
 
   <article class="night b" id="d1229">
-   <div class="date"><span class="dtxt"><span class="dw">Tuesday</span><span class="dd">12/29</span><span class="nn">Night 12</span></span><svg class="card-pin" style="--enamel:#2e6f86;--t:5deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-seal"/><use href="#pin-gloss"/></svg></div>
+   <div class="date"><span class="dtxt"><span class="dw">Tuesday</span><span class="dd">12/29</span><span class="nn">Night 12</span></span><svg class="card-pin" style="--enamel:#2e6f86;--t:5deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-seal"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.8deg"><img src="photos/san-simeon.webp" width="720" height="540" loading="lazy" decoding="async" alt="Rocky coastline and surf along the north end of Hearst San Simeon State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:North_Coast,_Hearst-San_Simeon_state_park_(49978340726).jpg">Peter D. Tillman</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a> · cropped</figcaption></figure></div>
    <div>
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--back)" class="s"/><text x="32" y="36" font-size="15" fill="var(--back)">W233</text></svg>
      <div><h3 class="cg">Washburn Campground, Hearst San Simeon State Park</h3><div class="where"><b>Primitive site W233</b> · San Simeon, California · Booked</div></div></div>
@@ -1016,7 +1090,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
   </article>
 
   <article class="night b" id="d1230">
-   <div class="date"><span class="dtxt"><span class="dw">Wednesday</span><span class="dd">12/30</span><span class="nn">Night 13</span></span><svg class="card-pin" style="--enamel:#1f4e6b;--t:-7deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-wave"/><use href="#pin-gloss"/></svg></div>
+   <div class="date"><span class="dtxt"><span class="dw">Wednesday</span><span class="dd">12/30</span><span class="nn">Night 13</span></span><svg class="card-pin" style="--enamel:#1f4e6b;--t:-7deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-wave"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1.4deg"><img src="photos/sunset-state-beach.webp" width="720" height="540" loading="lazy" decoding="async" alt="The beach at Sunset State Beach seen through dark coastal cypress branches"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:California_Route_1_Highway_-_Sunset_Beach_and_Park_near_Watsonville_-_panoramio.jpg">David Broad</a> · <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a> · cropped</figcaption></figure></div>
    <div>
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--back)" class="s"/><text x="32" y="36" font-size="20" fill="var(--back)">28</text></svg>
      <div><h3 class="cg">South Camp, Sunset State Beach</h3><div class="where"><b>Site #28</b> · Watsonville, California · Booked</div></div></div>
@@ -1047,7 +1121,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
   </article>
 
   <article class="night b" id="d1231">
-   <div class="date"><span class="dtxt"><span class="dw">Thursday</span><span class="dd">12/31</span><span class="nn">Night 14 · NYE</span></span><svg class="card-pin" style="--enamel:#3a2f55;--t:2deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-redwood"/><use href="#pin-gloss"/></svg></div>
+   <div class="date"><span class="dtxt"><span class="dw">Thursday</span><span class="dd">12/31</span><span class="nn">Night 14 · NYE</span></span><svg class="card-pin" style="--enamel:#3a2f55;--t:2deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-redwood"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.1deg"><img src="photos/humboldt-redwoods.webp" width="720" height="540" loading="lazy" decoding="async" alt="Towering redwood trunks along the Avenue of the Giants in Humboldt Redwoods State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Avenue_of_the_Giants_-_Humboldt_Redwoods_State_Park_-_DSC02416.JPG">Daderot</a> · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · cropped</figcaption></figure></div>
    <div>
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--back)" class="s"/><text x="32" y="36" font-size="15" fill="var(--back)">27BU</text></svg>
      <div><h3 class="cg">Burlington Campground, Humboldt Redwoods State Park</h3><div class="where"><b>Site 27BU</b> · Weott, California · Booked</div></div></div>
@@ -1079,7 +1153,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
   </article>
 
   <article class="night b" id="d0101">
-   <div class="date"><span class="dtxt"><span class="dw">Friday</span><span class="dd">1/1</span><span class="nn">Night 15</span></span><svg class="card-pin" style="--enamel:#2f5a48;--t:-3deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-salmon"/><use href="#pin-gloss"/></svg></div>
+   <div class="date"><span class="dtxt"><span class="dw">Friday</span><span class="dd">1/1</span><span class="nn">Night 15</span></span><svg class="card-pin" style="--enamel:#2f5a48;--t:-3deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-salmon"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1.6deg"><img src="photos/valley-of-the-rogue.webp" width="720" height="540" loading="lazy" decoding="async" alt="The Rogue River running past leafy trees at Valley of the Rogue State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Rogue_River,_Valley_of_Rogue_State_Park_-_DPLA_-_0a733c252bf01c5686d43f946d62eb7f.jpg">Gary Halvorson, Oregon State Archives</a> · <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a> · cropped</figcaption></figure></div>
    <div>
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--back)" class="s"/><text x="32" y="36" font-size="19" fill="var(--back)">B04</text></svg>
      <div><h3 class="cg">Valley of the Rogue State Park</h3><div class="where"><b>B Loop, site B04</b> · Gold Hill, Oregon · Booked</div></div></div>
@@ -1444,7 +1518,7 @@ Promise.all([json('vendor/states-10m.json'),json('vendor/neighbors-50m.json'),do
 
 const links=[...document.querySelectorAll('#navin a')];
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})})}})},{rootMargin:'-30% 0px -60% 0px'});
-document.querySelectorAll('.night,#sources').forEach(n=>io.observe(n));
+document.querySelectorAll('#sites,.night,#sources').forEach(n=>io.observe(n));
 }
 
 </script>
