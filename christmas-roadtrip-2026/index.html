@@ -93,6 +93,10 @@ h1 .hl{background:linear-gradient(transparent 58%,var(--hiT) 58%,var(--hiT) 92%,
 @media(min-width:600px) and (max-width:899px){.fig{min-height:520px}}
 @media(min-width:900px){.mapcard{align-self:start}.fig{flex:none;min-height:0;aspect-ratio:5/6}}
 @media(max-width:599px){.fig{min-height:470px}}
+.maplinks{display:flex;flex-wrap:wrap;gap:8px 10px;padding:12px 2px 2px}
+.maplinks .go{margin-top:0;flex:1 1 210px;justify-content:center;gap:10px;border-color:var(--c);color:var(--c)}
+.maplinks .go i{flex:none;width:22px;height:6px;border-radius:3px;background:var(--c)}
+.maplinks p{flex-basis:100%;margin:2px 0 0;font-size:13.5px;line-height:1.45;color:var(--mute)}
 .fig text.lab{font:700 12.5px Overpass,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fffaf0;stroke-width:4px;stroke-linejoin:round}
 .fig text.foot{font:400 12.5px Overpass,system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:#fffaf0;stroke-width:4px;stroke-linejoin:round}
 .fig text.stn{font:800 10px Overpass,system-ui,sans-serif;letter-spacing:.16em;fill:#54442f;paint-order:stroke;stroke:rgba(255,250,240,.7);stroke-width:2.5px;stroke-linejoin:round}
@@ -243,7 +247,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
 @media print{
  :root{--paper:#fff;--card:#fff;--kraft:#fff}
  body{font-size:11pt;background:#fff;color:#000}
- .nav,.go,.stk,.hs,.tape,.deco,.pins,.card-pin,.slot,.snap{display:none!important}
+ .nav,.go,.stk,.hs,.tape,.deco,.pins,.card-pin,.slot,.snap,.maplinks{display:none!important}
  .heroband{background:#fff!important;padding-top:12px}
  .heroband::before{display:none}
  .lift{filter:none}.torn,.torn-t,.pins{-webkit-mask:none;mask:none}
@@ -691,6 +695,11 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
   <div class="mapcard">
    <span class="tape mint tl" aria-hidden="true"></span><span class="tape mustard tr" aria-hidden="true"></span>
    <div class="fig" id="map" role="img" aria-label="Route map: a loop from Seattle down through Oregon, Nevada, Utah and Arizona to Lost Dutchman, and back up the California coast to Portland and Seattle."></div>
+   <nav class="maplinks" aria-label="Full routes in Google Maps">
+    <a class="go" style="--c:var(--down)" href="https://www.google.com/maps/dir/?api=1&origin=West+Seattle+WA&destination=Lost+Dutchman+State+Park+AZ&waypoints=Portland+OR%7CCove+Palisades+State+Park+OR%7CPage+Springs+Campground+Frenchglen+OR%7CSpencer+Hot+Springs+NV%7CCathedral+Gorge+State+Park+NV%7CWatchman+Campground+Zion+UT%7CNavajo+Bridge+AZ%7CSedona+AZ%7CDead+Horse+Ranch+State+Park+AZ&travelmode=driving"><i aria-hidden="true"></i>Way down in Google Maps</a>
+    <a class="go" style="--c:var(--back)" href="https://www.google.com/maps/dir/?api=1&origin=Lost+Dutchman+State+Park+AZ&destination=West+Seattle+WA&waypoints=Cottonwood+Visitor+Center+Joshua+Tree%7CIndian+Cove+Campground+CA%7CMalibu+Creek+State+Park+CA%7CWashburn+Campground+San+Simeon+CA%7CBixby+Bridge%7CSunset+State+Beach+CA%7CBurlington+Campground+Weott+CA%7CValley+of+the+Rogue+State+Park+OR%7CPortland+OR&travelmode=driving"><i aria-hidden="true"></i>Way back in Google Maps</a>
+    <p>Every campsite in order, for the big picture. Each night's Directions button has that day's detours. On a phone, open these in the Google Maps app, because phone browsers only handle three stops.</p>
+   </nav>
   </div>
  </div>
 </header>
