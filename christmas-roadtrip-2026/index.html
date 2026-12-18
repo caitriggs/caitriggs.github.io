@@ -295,10 +295,50 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
 .rbtn{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 22px/1 Overpass,system-ui,sans-serif;cursor:pointer}
 .rbtn:disabled{opacity:.35;cursor:default}
 .rbtn:focus-visible{outline:3px solid var(--back);outline-offset:2px}
+.kitchen .sec{max-width:72ch}
+.kplan{display:grid;gap:14px 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin:18px 0 26px}
+.kplan>div{padding:16px 18px;border-radius:3px;background:var(--card);box-shadow:var(--lift)}
+.kplan h3{margin:0 0 6px;font-size:17px;font-weight:800}
+.kplan p,.kplan ul{margin:0;font-size:15px}.kplan ul{padding-left:18px}.kplan li+li{margin-top:4px}
+.menugrid{display:grid;gap:26px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.mcard{position:relative;display:flex;flex-direction:column;padding:18px 18px 14px;border-radius:3px;background:var(--card);box-shadow:var(--lift);border-top:6px solid var(--down);scroll-margin-top:84px}
+.mwhen{margin:0;font:800 13px/1.3 Overpass,system-ui,sans-serif;color:var(--mute);letter-spacing:.02em}
+.mcard h3{margin:4px 0 6px;font-size:21px;line-height:1.2;font-weight:800}
+.mtags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.mtags li{padding:2px 9px;border-radius:999px;background:var(--tint);border:1.5px solid var(--line);font:700 12.5px/1.5 Overpass,system-ui,sans-serif;color:var(--ink)}
+.mtags li.wok{background:#fbe7dd;border-color:#e2b29a}
+.mcard p{margin:0 0 8px;font-size:15px}
+.msrc{font-size:14px;color:var(--mute)}.msrc a{color:var(--ink)}
+.mcard details{border-top:1.5px dashed var(--line)}
+.mcard details:last-of-type{border-bottom:1.5px dashed var(--line)}
+.mcard summary{display:flex;align-items:center;min-height:44px;font:800 14.5px Overpass,system-ui,sans-serif;cursor:pointer;list-style:none}
+.mcard summary::-webkit-details-marker{display:none}
+.mcard summary::before{content:"+";display:inline-block;width:1.2em;font-size:17px;color:var(--down)}
+.mcard details[open] summary::before{content:"\2212"}
+.mcard details ul,.mcard details ol{margin:0 0 12px;padding-left:20px;font-size:14.5px}
+.mcard details li+li{margin-top:3px}
+.mbreak{margin-top:12px;padding:10px 12px;border-radius:6px;background:#eef4f6;font-size:14.5px}
+.mbreak b{font-weight:800}
+.shopwrap{margin-top:30px;padding:20px 20px 16px;border-radius:3px;background:var(--card);box-shadow:var(--lift)}
+.shophead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:6px}
+.shophead h3{margin:0;font-size:20px;font-weight:800;flex:1 1 auto}
+.shopcount{font:700 14px Overpass,system-ui,sans-serif;color:var(--mute)}
+.shopclear{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 13.5px Overpass,system-ui,sans-serif;cursor:pointer}
+.shopwhere{margin:0 0 14px;font-size:14.5px;color:var(--mute)}
+.shopcols{columns:3 270px;column-gap:28px}
+.shopgrp{break-inside:avoid;margin:0 0 16px}
+.shopgrp h4{margin:0 0 4px;font:800 13.5px Overpass,system-ui,sans-serif;color:var(--down);letter-spacing:.04em;text-transform:uppercase}
+.shopgrp ul{margin:0;padding:0;list-style:none}
+.shopgrp label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;min-height:44px;padding:6px 0;font-size:15px;line-height:1.35;cursor:pointer;border-bottom:1px dashed var(--line)}
+.shopgrp input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--back)}
+.shopgrp .q{font-weight:700}
+.shopgrp .for{display:block;font-size:13px;color:var(--mute)}
+.shopgrp input:checked+span{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--mute)}
+.ksafe{margin-top:6px}
 @media print{
  :root{--paper:#fff;--card:#fff;--kraft:#fff}
  body{font-size:11pt;background:#fff;color:#000}
- .nav,.go,.stk,.hs,.tape,.deco,.pins,.card-pin,.slot,.snap,.maplinks,.reel,.reelnav,.thumbwrap,.proof,.resdlg{display:none!important}
+ .nav,.go,.stk,.hs,.tape,.deco,.pins,.card-pin,.slot,.snap,.maplinks,.reel,.reelnav,.thumbwrap,.proof,.resdlg,.shopclear{display:none!important}
  .heroband{background:#fff!important;padding-top:12px}
  .heroband::before{display:none}
  .lift{filter:none}.torn,.torn-t,.pins{-webkit-mask:none;mask:none}
@@ -788,7 +828,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
 </section>
 
 <nav class="nav" aria-label="Jump to a night"><div class="in" id="navin">
- <a href="#bean">Bean</a><a href="#sites">Sites</a><a class="d" href="#d1218">Fri 12/18</a><a class="d" href="#d1219">Sat 12/19</a><a class="d" href="#d1220">Sun 12/20</a><a class="d" href="#d1221">Mon 12/21</a><a class="d" href="#d1222">Tue 12/22</a><a class="d" href="#d1223">Wed 12/23</a><a class="d" href="#d1224">12/24–26</a><a class="b" href="#d1227">Sun 12/27</a><a class="b" href="#d1228">Mon 12/28</a><a class="b" href="#d1229">Tue 12/29</a><a class="b" href="#d1230">Wed 12/30</a><a class="b" href="#d1231">Thu 12/31</a><a class="b" href="#d0101">Fri 1/1</a><a class="b" href="#d0102">Sat 1/2</a><a href="#sources">Sources</a>
+ <a href="#bean">Bean</a><a href="#kitchen">Kitchen</a><a href="#sites">Sites</a><a class="d" href="#d1218">Fri 12/18</a><a class="d" href="#d1219">Sat 12/19</a><a class="d" href="#d1220">Sun 12/20</a><a class="d" href="#d1221">Mon 12/21</a><a class="d" href="#d1222">Tue 12/22</a><a class="d" href="#d1223">Wed 12/23</a><a class="d" href="#d1224">12/24–26</a><a class="b" href="#d1227">Sun 12/27</a><a class="b" href="#d1228">Mon 12/28</a><a class="b" href="#d1229">Tue 12/29</a><a class="b" href="#d1230">Wed 12/30</a><a class="b" href="#d1231">Thu 12/31</a><a class="b" href="#d0101">Fri 1/1</a><a class="b" href="#d0102">Sat 1/2</a><a href="#sources">Sources</a>
 </div></nav>
 
 <section class="band" id="prep">
@@ -829,6 +869,90 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
    <figure class="snap" style="--t:1.3deg"><img src="photos/bean/packed-for-road.webp" width="960" height="720" loading="lazy" decoding="async" alt="The Bean packed for the road with the rooftop tent folded flat on top"><figcaption>Packed for the road, tent folded flat</figcaption></figure>
   </div>
   <div class="reelnav"><p>Swipe or scroll for more. Photos from the <a href="https://www.outdoorsy.com/rv-rental/newberg_or/2022_bean-trailer_bean-stock_294807-listing">Newberg Teardrop Rentals listing</a>.</p><button class="rbtn" type="button" data-d="-1" aria-label="Previous photos" aria-controls="reel">&lsaquo;</button><button class="rbtn" type="button" data-d="1" aria-label="Next photos" aria-controls="reel">&rsaquo;</button></div>
+ </div>
+</section>
+
+<section class="band kitchen" id="kitchen" aria-labelledby="kitchen-h">
+ <div class="wrap">
+  <div class="secthead"><h2 id="kitchen-h">Camp kitchen: the way down</h2><span class="hs" aria-hidden="true"><svg class="stk " style="--r:-6deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-coffee"/></g></svg><svg class="stk " style="--r:8deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-smore"/></g></svg></span></div>
+  <p class="sec">Six dinners and six light breakfasts for two, Dec 18 to Christmas Eve morning, cooked in the Bean&rsquo;s galley and the wok. No shrimp and no raw tomatoes anywhere. Each recipe links to its source, scaled and adapted for camp.</p>
+  <div class="kplan">
+   <div><h3>One shop</h3><p>Fred Meyer, 3300 E Portland Rd in Newberg, a few minutes from the Bean pickup. The list below covers all six dinners and breakfasts. Smith&rsquo;s (Nevada, Utah) and Fry&rsquo;s (Arizona) are the same Kroger family if you need to top up.</p></div>
+   <div><h3>Cooler plan</h3><ul><li>Fridge: the fresh chicken, flank steak, sausage, bacon, salmon, dairy and greens.</li><li>Cooler with both bags of ice: the frozen meatballs and frozen thighs. Nights are below freezing from 12/20, so keep it latched outside after dark.</li><li>Move the meatballs to the fridge the morning of 12/20 and the thighs the morning of 12/22.</li></ul></div>
+   <div><h3>Water and timing</h3><ul><li>The dry nights (12/19, 12/20) use ready rice and gnocchi that cook in their own sauce.</li><li>Marinate the butter chicken right after shopping.</li><li>Bag the other half of the crushed tomatoes for the 23rd. Opened canned tomatoes keep 5–7 days cold.</li></ul></div>
+  </div>
+  <div class="menugrid">
+   <article class="mcard" id="m-d1218" aria-labelledby="mh-d1218">
+    <p class="mwhen">Fri 12/18 · Cove Palisades · plugged in</p>
+    <h3 id="mh-d1218">Butter chicken with garlic naan</h3>
+    <ul class="mtags" aria-label="Notes"><li>Indian</li><li>45 min + marinate</li><li>Two burners</li></ul>
+    <p class="msrc">Recipe: <a href="https://cafedelites.com/butter-chicken/">Cafe Delites, Butter Chicken</a>. Halved for two, and no blender: chop the onion fine instead.</p>
+    <details><summary>Ingredients for two</summary><ul><li>1 lb boneless skinless chicken thighs, bite-size</li><li>Marinade: ¼ cup plain Greek yogurt, 2 cloves garlic, 1½ tsp grated ginger, 1 tsp garam masala, ½ tsp turmeric, ½ tsp cumin, ½ tsp paprika + a pinch of cayenne, ½ tsp salt</li><li>Sauce: 1 tbsp oil, 1 tbsp butter, 1 small onion (finely chopped), 2 cloves garlic, 1½ tsp ginger, ¾ tsp cumin, ¾ tsp garam masala, ½ tsp coriander</li><li>Half a 14.5 oz can crushed tomatoes, ½ tsp paprika + pinch of cayenne, ½ tsp salt</li><li>½ cup heavy cream, 1½ tsp brown sugar</li><li>To serve: 2 garlic naan, 1 pouch ready basmati rice, cilantro</li></ul></details>
+    <details><summary>Camp method</summary><ol><li>Right after shopping, toss the chicken with the marinade in a zip bag and keep it in the fridge (30 min to all day).</li><li>Sear the chicken in batches in the frypan, about 3 min a side. Set aside.</li><li>Butter, then the onion for 6 min. Garlic and ginger 1 min, then the dry spices for 20 seconds.</li><li>Add half the can of tomatoes, the chili and salt. Simmer 10–15 min until thick and brick red. Bag the other half for the 23rd.</li><li>Stir in the cream and sugar, add the chicken and juices, and simmer 8–10 min until cooked through.</li><li>Warm the naan in a dry pan, about 1 min a side, and heat the rice pouch.</li></ol></details>
+    <p class="mbreak"><b>Sat 12/19 breakfast:</b> Greek yogurt parfaits with granola, blueberries and honey, plus French press coffee.</p>
+   </article>
+   <article class="mcard" id="m-d1219" aria-labelledby="mh-d1219">
+    <p class="mwhen">Sat 12/19 · Page Springs · dry camp</p>
+    <h3 id="mh-d1219">Mongolian beef with scallions</h3>
+    <ul class="mtags" aria-label="Notes"><li>Chinese-American</li><li class="wok">Wok</li><li>25 min + 1 hr marinade</li><li>Low water</li></ul>
+    <p class="msrc">Recipe: <a href="https://thewoksoflife.com/2015/07/mongolian-beef-recipe/">The Woks of Life, Mongolian Beef</a>. The full 1 lb recipe makes dinner for two. Less frying oil, and the optional wine, baking soda and dark soy are skipped.</p>
+    <details><summary>Ingredients for two</summary><ul><li>1 lb flank steak, sliced ¼ in thick against the grain</li><li>Marinade: 2 tsp oil, 1 tsp soy sauce, 1 tbsp cornstarch, 1 tbsp water</li><li>Sauce: ¼ cup light brown sugar dissolved in ¾ cup hot water, ¼ cup soy sauce</li><li>½ cup cornstarch for coating, ⅓ cup neutral oil for searing</li><li>1 tsp ginger, 3 cloves garlic, 4 scallions (whites and greens split, 2 in long), pinch of red pepper flakes</li><li>Slurry: 1½ tbsp cornstarch + 2 tbsp water</li><li>1 pouch ready jasmine rice</li></ul></details>
+    <details><summary>Camp method</summary><ol><li>Marinate the beef for an hour while you set up camp.</li><li>Mix the sauce. Toss the beef in the ½ cup cornstarch.</li><li>Wok on high with the oil. Sear the beef in 2 batches, about 1 min a side, until crisp. Plate it.</li><li>Pour off all but 1 tbsp oil into an empty can. Ginger and chili 15 seconds, garlic and scallion whites 15 seconds, then the sauce.</li><li>Simmer 2 min, stir in the slurry until it coats a spoon, then toss the beef and scallion greens back in for 30 seconds.</li><li>Heat the rice pouch in the frypan. No pot of water tonight.</li></ol></details>
+    <p class="mbreak"><b>Sun 12/20 breakfast (out by 8):</b> instant oatmeal with banana, brown sugar and a spoon of peanut butter.</p>
+   </article>
+   <article class="mcard" id="m-d1220" aria-labelledby="mh-d1220">
+    <p class="mwhen">Sun 12/20 · Spencer Hot Springs · no water, 22°</p>
+    <h3 id="mh-d1220">Skillet gnocchi with chicken sausage and kale</h3>
+    <ul class="mtags" aria-label="Notes"><li>Italian-American</li><li class="wok">One pan (wok works)</li><li>30 min</li><li>Low water</li></ul>
+    <p class="msrc">Recipe: <a href="https://cravinghomecooked.com/skillet-gnocchi-with-sausage-and-kale/">Craving Home Cooked, Skillet Gnocchi with Sausage and Kale</a>. Precooked chicken sausage instead of raw Italian sausage so it keeps to night 3. About ¾ of the sauce.</p>
+    <details><summary>Ingredients for two</summary><ul><li>1 tbsp olive oil</li><li>12 oz precooked chicken sausage (4 links), sliced into coins</li><li>1 small onion, chopped, and 3 cloves garlic</li><li>1 lb shelf-stable potato gnocchi</li><li>¾ cup chicken broth (¾ tsp Better Than Bouillon in ¾ cup water)</li><li>¾ cup heavy cream</li><li>Salt, pepper, a pinch of red pepper flakes</li><li>3 cups chopped kale</li><li>⅓ cup grated Parmesan</li></ul></details>
+    <details><summary>Camp method</summary><ol><li>Brown the sausage coins in the oil, 4 min.</li><li>Onion 3 min, garlic 30 seconds.</li><li>Add the gnocchi and stir 2 min to coat.</li><li>Pour in the broth and cream, season, and simmer 5–6 min until the gnocchi are tender and the sauce thickens. They cook in the sauce, so no pot of boiling water.</li><li>Stir in the kale for 2–3 min, then the Parmesan off the heat.</li></ol></details>
+    <p class="mbreak"><b>Mon 12/21 breakfast:</b> bacon, egg and cheddar English muffins.</p>
+   </article>
+   <article class="mcard" id="m-d1221" aria-labelledby="mh-d1221">
+    <p class="mwhen">Mon 12/21 · Cathedral Gorge · plugged in, 15°</p>
+    <h3 id="mh-d1221">Swedish meatballs with broccolini and mash</h3>
+    <ul class="mtags" aria-label="Notes"><li>Swedish</li><li>30 min</li><li>Two burners</li></ul>
+    <p class="msrc">Recipe: <a href="https://www.recipetineats.com/swedish-meatballs/">RecipeTin Eats, Swedish Meatballs</a>. Store-bought frozen meatballs, since raw ground meat won’t keep to night 4. The gravy is scaled to them, with cornstarch standing in for the flour.</p>
+    <details><summary>Ingredients for two</summary><ul><li>1 lb fully cooked frozen meatballs, thawed in the fridge</li><li>Gravy: 2 tbsp butter, 1¼ cups broth (1¼ tsp Better Than Bouillon in water) whisked with 1 tbsp cornstarch, ⅓ cup heavy cream, pepper</li><li>1 pouch instant mashed potatoes, made per the package</li><li>1 bunch broccolini, 1 tbsp oil, 1 clove garlic, salt, a squeeze of lime</li><li>Lingonberry jam (or whole-berry cranberry sauce) on the side</li></ul></details>
+    <details><summary>Camp method</summary><ol><li>Start the mash: boil the water the pouch calls for, stir in, cover.</li><li>Melt the butter in the frypan, whisk in the broth and cornstarch, and simmer until it thickens.</li><li>Add the meatballs and keep a lively simmer 8–10 min until hot through. Stir in the cream for 2 min.</li><li>Broccolini in the wok on high with the oil, 3 min. Add a splash of water, cover 2 min, then garlic, salt and lime.</li><li>Plate it IKEA style: mash, meatballs, gravy, a spoon of jam.</li></ol></details>
+    <p class="mbreak"><b>Tue 12/22 breakfast:</b> bagels with cream cheese, smoked salmon, cucumber and thin red onion.</p>
+   </article>
+   <article class="mcard" id="m-d1222" aria-labelledby="mh-d1222">
+    <p class="mwhen">Tue 12/22 · Zion · electric and water</p>
+    <h3 id="mh-d1222">Yaki udon with bacon, cabbage and snow peas</h3>
+    <ul class="mtags" aria-label="Notes"><li>Japanese</li><li class="wok">Wok</li><li>30 min</li></ul>
+    <p class="msrc">Recipe: <a href="https://www.foodnetwork.com/recipes/food-network-kitchen/yaki-udon-4664860">Food Network Kitchen, Yaki Udon</a>. Written for two. Bacon instead of chicken breast because it keeps sealed to night 5 (pork is the classic yaki udon choice). Broth instead of mushroom broth, and no sake.</p>
+    <details><summary>Ingredients for two</summary><ul><li>18–21 oz shelf-stable stir-fry udon (3 packs)</li><li>Sauce: ¼ cup broth, 2 tbsp soy sauce, 1½ tsp sugar, ¼ tsp each salt and pepper</li><li>6 oz thick-cut bacon (about 5 slices), in 1 in pieces</li><li>1–2 tbsp neutral oil</li><li>¼ small green cabbage in 1½ in pieces, 1 carrot sliced thin on an angle, 3 scallions (whites and greens split), 1 cup snow peas, 6 cloves garlic</li></ul></details>
+    <details><summary>Camp method</summary><ol><li>Loosen the udon in hot water for a minute and drain.</li><li>Mix the sauce.</li><li>Wok on high: crisp the bacon 4–5 min, lift it out, and leave about 1 tbsp fat.</li><li>Cabbage, carrot and scallion whites 2 min. Snow peas and garlic 1–2 min. Noodles 30 seconds.</li><li>Add the sauce and bacon and toss 1–2 min until the noodles are glossy. Top with the scallion greens.</li></ol></details>
+    <p class="mbreak"><b>Wed 12/23 breakfast:</b> peanut butter and banana English muffins, clementines.</p>
+   </article>
+   <article class="mcard" id="m-d1223" aria-labelledby="mh-d1223">
+    <p class="mwhen">Wed 12/23 · Dead Horse Ranch · electric and water</p>
+    <h3 id="mh-d1223">Chicken tinga tacos</h3>
+    <ul class="mtags" aria-label="Notes"><li>Mexican</li><li>35 min</li><li>No raw tomato</li></ul>
+    <p class="msrc">Recipe: <a href="https://pinchofyum.com/the-best-chicken-tinga-tacos">Pinch of Yum, The Best Chicken Tinga Tacos</a>. Raw thighs simmered in the sauce instead of rotisserie chicken, no blender, and a little extra for Christmas Eve breakfast.</p>
+    <details><summary>Ingredients for two</summary><ul><li>1¼ lb boneless skinless chicken thighs (from the frozen bag, thawed)</li><li>1 tbsp olive oil, 1 small onion (about 1 cup) chopped, 2 cloves garlic</li><li>1–2 chipotles in adobo, chopped (1 is mild, 2 is medium), plus a spoon of the adobo</li><li>1 tsp dried oregano, ½ tsp cumin, ½ tsp salt</li><li>The saved half can of crushed tomatoes (about ¾ cup), ¼ cup broth + ¼ cup water</li><li>To serve: corn tortillas, 2 avocados, cilantro, ½ cup diced red onion, ¼ cup cotija, shredded cabbage, lime wedges</li></ul></details>
+    <details><summary>Camp method</summary><ol><li>Onion 4 min, garlic 30 seconds, then the chipotle, oregano and cumin for 1 min.</li><li>Add the tomatoes, broth, water and salt. Nestle in the thighs, cover, and simmer 15–18 min until cooked through.</li><li>Shred the chicken in the pan with two forks and simmer uncovered 5 min to thicken.</li><li>Char the tortillas in a dry pan and build the tacos. Save about 1½ cups of tinga for the morning.</li></ol></details>
+    <p class="mbreak"><b>Thu 12/24 breakfast:</b> Christmas Eve breakfast tacos with the leftover tinga, scrambled eggs and cotija.</p>
+   </article>
+  </div>
+  <div class="shopwrap" id="shop">
+   <div class="shophead"><h3>Fred Meyer list</h3><span class="shopcount" id="shopcount" aria-live="polite">0 of 66 in the cart</span><button type="button" class="shopclear" id="shopclear">Clear checks</button></div>
+   <p class="shopwhere">Grouped by department. Checks are saved on this phone, so you can split the list and still see what&rsquo;s left. If the store has a bulk spice aisle, buy just a few spoonfuls of each spice.</p>
+   <div class="shopcols">
+    <div class="shopgrp"><h4>Produce</h4><ul><li><label><input type="checkbox" data-k="yellow-onions"><span>Yellow onions, <span class="q">3 medium</span><span class="for">butter chicken, gnocchi, tinga</span></span></label></li><li><label><input type="checkbox" data-k="red-onion"><span>Red onion, <span class="q">1 small</span><span class="for">tacos, bagels</span></span></label></li><li><label><input type="checkbox" data-k="garlic"><span>Garlic, <span class="q">2 heads (or a jar of minced)</span><span class="for">nearly every dinner</span></span></label></li><li><label><input type="checkbox" data-k="fresh-ginger"><span>Fresh ginger, <span class="q">1 small knob (or a tube of paste)</span><span class="for">butter chicken, Mongolian beef</span></span></label></li><li><label><input type="checkbox" data-k="scallions"><span>Scallions, <span class="q">2 bunches</span><span class="for">Mongolian beef, yaki udon</span></span></label></li><li><label><input type="checkbox" data-k="broccolini"><span>Broccolini, <span class="q">1 bunch</span><span class="for">Swedish meatballs</span></span></label></li><li><label><input type="checkbox" data-k="chopped-kale"><span>Chopped kale, <span class="q">1 bag</span><span class="for">gnocchi</span></span></label></li><li><label><input type="checkbox" data-k="green-cabbage"><span>Green cabbage, <span class="q">1 small head</span><span class="for">yaki udon, taco topping</span></span></label></li><li><label><input type="checkbox" data-k="carrots"><span>Carrots, <span class="q">2</span><span class="for">yaki udon</span></span></label></li><li><label><input type="checkbox" data-k="snow-peas"><span>Snow peas, <span class="q">6–8 oz</span><span class="for">yaki udon</span></span></label></li><li><label><input type="checkbox" data-k="cilantro"><span>Cilantro, <span class="q">1 bunch</span><span class="for">butter chicken, tacos</span></span></label></li><li><label><input type="checkbox" data-k="avocados"><span>Avocados, <span class="q">2, still firm</span><span class="for">tacos on 12/23; they ripen on the way</span></span></label></li><li><label><input type="checkbox" data-k="limes"><span>Limes, <span class="q">2</span><span class="for">tacos, broccolini</span></span></label></li><li><label><input type="checkbox" data-k="cucumber"><span>Cucumber, <span class="q">1</span><span class="for">bagels</span></span></label></li><li><label><input type="checkbox" data-k="bananas"><span>Bananas, <span class="q">1 bunch</span><span class="for">oatmeal, PB muffins</span></span></label></li><li><label><input type="checkbox" data-k="blueberries"><span>Blueberries, <span class="q">1 pint</span><span class="for">parfaits</span></span></label></li><li><label><input type="checkbox" data-k="clementines"><span>Clementines, <span class="q">1 bag</span><span class="for">breakfast and snacks</span></span></label></li></ul></div>
+    <div class="shopgrp"><h4>Meat</h4><ul><li><label><input type="checkbox" data-k="boneless-skinless-chicken-thighs-fresh"><span>Boneless skinless chicken thighs, fresh, <span class="q">1 lb</span><span class="for">butter chicken 12/18</span></span></label></li><li><label><input type="checkbox" data-k="flank-steak"><span>Flank steak, <span class="q">1 lb</span><span class="for">Mongolian beef 12/19</span></span></label></li><li><label><input type="checkbox" data-k="precooked-chicken-sausage"><span>Precooked chicken sausage, <span class="q">12 oz (4 links)</span><span class="for">gnocchi 12/20</span></span></label></li><li><label><input type="checkbox" data-k="thick-cut-bacon"><span>Thick-cut bacon, <span class="q">12–16 oz</span><span class="for">egg muffins 12/21, yaki udon 12/22</span></span></label></li><li><label><input type="checkbox" data-k="smoked-salmon-lox"><span>Smoked salmon (lox), <span class="q">4 oz</span><span class="for">bagels 12/22</span></span></label></li></ul></div>
+    <div class="shopgrp"><h4>Frozen</h4><ul><li><label><input type="checkbox" data-k="fully-cooked-meatballs"><span>Fully cooked meatballs, <span class="q">about 1 lb (smallest bag)</span><span class="for">Swedish meatballs 12/21</span></span></label></li><li><label><input type="checkbox" data-k="boneless-skinless-chicken-thighs-frozen"><span>Boneless skinless chicken thighs, frozen, <span class="q">1½ lb bag</span><span class="for">tinga 12/23</span></span></label></li></ul></div>
+    <div class="shopgrp"><h4>Dairy and eggs</h4><ul><li><label><input type="checkbox" data-k="eggs"><span>Eggs, <span class="q">1 dozen</span><span class="for">egg muffins, breakfast tacos</span></span></label></li><li><label><input type="checkbox" data-k="butter"><span>Butter, <span class="q">1 lb</span><span class="for">butter chicken, gravy, cooking</span></span></label></li><li><label><input type="checkbox" data-k="heavy-cream"><span>Heavy cream, <span class="q">1 pint</span><span class="for">butter chicken, gnocchi, gravy</span></span></label></li><li><label><input type="checkbox" data-k="half-and-half"><span>Half-and-half, <span class="q">1 pint</span><span class="for">coffee</span></span></label></li><li><label><input type="checkbox" data-k="plain-greek-yogurt"><span>Plain Greek yogurt, <span class="q">24–32 oz</span><span class="for">marinade, parfaits</span></span></label></li><li><label><input type="checkbox" data-k="cream-cheese"><span>Cream cheese, <span class="q">8 oz</span><span class="for">bagels</span></span></label></li><li><label><input type="checkbox" data-k="sliced-cheddar"><span>Sliced cheddar, <span class="q">8 oz</span><span class="for">egg muffins</span></span></label></li><li><label><input type="checkbox" data-k="grated-parmesan"><span>Grated Parmesan, <span class="q">5 oz</span><span class="for">gnocchi</span></span></label></li><li><label><input type="checkbox" data-k="cotija"><span>Cotija, <span class="q">1 small block</span><span class="for">tacos</span></span></label></li></ul></div>
+    <div class="shopgrp"><h4>Bakery and bread</h4><ul><li><label><input type="checkbox" data-k="garlic-naan"><span>Garlic naan, <span class="q">1 pack of 2</span><span class="for">butter chicken</span></span></label></li><li><label><input type="checkbox" data-k="bagels"><span>Bagels, <span class="q">1 pack</span><span class="for">12/22 breakfast</span></span></label></li><li><label><input type="checkbox" data-k="english-muffins"><span>English muffins, <span class="q">1 pack of 6</span><span class="for">12/21 and 12/23 breakfast</span></span></label></li><li><label><input type="checkbox" data-k="corn-tortillas"><span>Corn tortillas, <span class="q">1 pack (about 20 small)</span><span class="for">tacos, Christmas Eve breakfast</span></span></label></li></ul></div>
+    <div class="shopgrp"><h4>Rice, noodles and international</h4><ul><li><label><input type="checkbox" data-k="ready-rice-pouches"><span>Ready rice pouches, <span class="q">1 basmati, 1 jasmine, 1 spare</span><span class="for">butter chicken, Mongolian beef</span></span></label></li><li><label><input type="checkbox" data-k="shelf-stable-potato-gnocchi"><span>Shelf-stable potato gnocchi, <span class="q">1 lb</span><span class="for">12/20</span></span></label></li><li><label><input type="checkbox" data-k="shelf-stable-stir-fry-udon"><span>Shelf-stable stir-fry udon, <span class="q">3 packs (18–21 oz)</span><span class="for">12/22</span></span></label></li><li><label><input type="checkbox" data-k="instant-mashed-potatoes"><span>Instant mashed potatoes, <span class="q">1 pouch</span><span class="for">12/21</span></span></label></li><li><label><input type="checkbox" data-k="soy-sauce"><span>Soy sauce, <span class="q">1 bottle</span><span class="for">Mongolian beef, yaki udon</span></span></label></li><li><label><input type="checkbox" data-k="chipotle-peppers-in-adobo"><span>Chipotle peppers in adobo, <span class="q">1 can (7 oz)</span><span class="for">tinga</span></span></label></li><li><label><input type="checkbox" data-k="lingonberry-jam"><span>Lingonberry jam, <span class="q">1 jar (or whole-berry cranberry sauce)</span><span class="for">Swedish meatballs</span></span></label></li></ul></div>
+    <div class="shopgrp"><h4>Canned and broth</h4><ul><li><label><input type="checkbox" data-k="crushed-tomatoes"><span>Crushed tomatoes, <span class="q">1 can (14.5 oz)</span><span class="for">half for butter chicken, half for tinga</span></span></label></li><li><label><input type="checkbox" data-k="better-than-bouillon-roasted-chicken"><span>Better Than Bouillon, roasted chicken, <span class="q">1 jar</span><span class="for">gnocchi, gravy, udon, tinga</span></span></label></li></ul></div>
+    <div class="shopgrp"><h4>Baking and spices</h4><ul><li><label><input type="checkbox" data-k="cornstarch"><span>Cornstarch, <span class="q">1 box</span><span class="for">Mongolian beef, gravy</span></span></label></li><li><label><input type="checkbox" data-k="light-brown-sugar"><span>Light brown sugar, <span class="q">1 lb</span><span class="for">Mongolian beef, oatmeal, sauces</span></span></label></li><li><label><input type="checkbox" data-k="garam-masala"><span>Garam masala, <span class="q">1 jar</span><span class="for">butter chicken</span></span></label></li><li><label><input type="checkbox" data-k="ground-turmeric"><span>Ground turmeric, <span class="q">1 jar</span><span class="for">butter chicken</span></span></label></li><li><label><input type="checkbox" data-k="ground-cumin"><span>Ground cumin, <span class="q">1 jar</span><span class="for">butter chicken, tinga</span></span></label></li><li><label><input type="checkbox" data-k="ground-coriander"><span>Ground coriander, <span class="q">1 jar</span><span class="for">butter chicken</span></span></label></li><li><label><input type="checkbox" data-k="paprika-and-cayenne"><span>Paprika and cayenne, <span class="q">1 jar each (or Kashmiri chili powder)</span><span class="for">butter chicken</span></span></label></li><li><label><input type="checkbox" data-k="dried-oregano"><span>Dried oregano, <span class="q">1 jar</span><span class="for">tinga</span></span></label></li><li><label><input type="checkbox" data-k="red-pepper-flakes"><span>Red pepper flakes, <span class="q">optional</span><span class="for">gnocchi, Mongolian beef</span></span></label></li><li><label><input type="checkbox" data-k="neutral-oil"><span>Neutral oil, <span class="q">1 bottle</span><span class="for">searing and stir-fries</span></span></label></li><li><label><input type="checkbox" data-k="olive-oil-kosher-salt-black-pepper"><span>Olive oil, kosher salt, black pepper, <span class="q">skip if packed</span><span class="for">everything</span></span></label></li></ul></div>
+    <div class="shopgrp"><h4>Breakfast and coffee</h4><ul><li><label><input type="checkbox" data-k="granola"><span>Granola, <span class="q">1 bag</span><span class="for">parfaits</span></span></label></li><li><label><input type="checkbox" data-k="instant-oatmeal"><span>Instant oatmeal, <span class="q">1 box of packets</span><span class="for">12/20</span></span></label></li><li><label><input type="checkbox" data-k="peanut-butter"><span>Peanut butter, <span class="q">1 jar</span><span class="for">oatmeal, PB muffins</span></span></label></li><li><label><input type="checkbox" data-k="honey"><span>Honey, <span class="q">1 small bottle</span><span class="for">parfaits</span></span></label></li><li><label><input type="checkbox" data-k="ground-coffee-coarse"><span>Ground coffee, coarse, <span class="q">12 oz</span><span class="for">French press</span></span></label></li><li><label><input type="checkbox" data-k="hot-cocoa-packets"><span>Hot cocoa packets, <span class="q">optional</span><span class="for">the 15° nights</span></span></label></li></ul></div>
+    <div class="shopgrp"><h4>Camp extras</h4><ul><li><label><input type="checkbox" data-k="bagged-ice"><span>Bagged ice, <span class="q">2 bags</span><span class="for">cooler</span></span></label></li><li><label><input type="checkbox" data-k="gallon-zip-top-bags"><span>Gallon zip-top bags, <span class="q">1 box</span><span class="for">marinade, saved tomatoes, leftovers</span></span></label></li><li><label><input type="checkbox" data-k="foil-and-paper-towels"><span>Foil and paper towels, <span class="q">1 each</span></span></label></li></ul></div>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -875,6 +999,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>50-amp electric + water. 48-ft paved back-in</dd></div>
      <div><dt>Cost</dt><dd>$66 + $10 reservation fee</dd></div>
      <div><dt>Check in / out</dt><dd>4 pm / 1 pm</dd></div>
+     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1218">Butter chicken with garlic naan</a><span class="wxsrc">Breakfast before you roll: Greek yogurt parfaits with granola, blueberries and honey, plus French press coffee</span></dd></div>
      <div class="wx"><dt>Forecast</dt><dd><b>50° / 40°</b> · Light rain likely, then rain overnight (80%)<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=44.5437&amp;lon=-121.275">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
@@ -907,6 +1032,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>None. Drinking water listed but may be off in winter: arrive full</dd></div>
      <div><dt>Cost</dt><dd>$16 per night at the kiosk: cash, check or Scan-and-Pay</dd></div>
      <div><dt>Arrive by</dt><dd>Aim for 2–3 pm. It's a Saturday</dd></div>
+     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1219">Mongolian beef with scallions</a><span class="wxsrc">Breakfast before you roll: instant oatmeal with banana, brown sugar and a spoon of peanut butter</span></dd></div>
      <div class="wx"><dt>Forecast</dt><dd><b>55° / 40°</b> · Mostly cloudy and dry<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=42.8036&amp;lon=-118.8667">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
@@ -941,6 +1067,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>None. Fill water and fuel in Winnemucca or Austin</dd></div>
      <div><dt>Cost</dt><dd>Free, open 24/7</dd></div>
      <div><dt>Leave by</dt><dd>8 am from Page Springs so you set up in daylight</dd></div>
+     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1220">Skillet gnocchi with chicken sausage and kale</a><span class="wxsrc">Breakfast before you roll: bacon, egg and cheddar English muffins</span></dd></div>
      <div class="wx"><dt>Forecast</dt><dd><b>55° / 22°</b> · Mostly sunny, then scattered snow showers overnight (40%)<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=39.3275&amp;lon=-116.8569">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
@@ -976,6 +1103,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>Electric at the site. Showers and restrooms nearby; potable water is seasonal, so arrive full</dd></div>
      <div><dt>Cost</dt><dd>$35 all-in (site, power, day use, out-of-state fee)</dd></div>
      <div><dt>Check in / out</dt><dd>2 pm / 11 am. Quiet 10 pm–7 am, no generators</dd></div>
+     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1221">Swedish meatballs with broccolini and mash</a><span class="wxsrc">Breakfast before you roll: bagels with cream cheese, smoked salmon, cucumber and thin red onion</span></dd></div>
      <div class="wx"><dt>Forecast</dt><dd><b>48° / 15°</b> · Snow showers likely (60%), clearing overnight<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=37.8086&amp;lon=-114.4097">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
@@ -1009,6 +1137,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>Electric + water</dd></div>
      <div><dt>Cost</dt><dd>$45</dd></div>
      <div><dt>Check in</dt><dd>The person on the booking shows photo ID</dd></div>
+     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1222">Yaki udon with bacon, cabbage and snow peas</a><span class="wxsrc">Breakfast before you roll: peanut butter and banana English muffins, clementines</span></dd></div>
      <div class="wx"><dt>Forecast</dt><dd><b>41° / 17°</b> · Mostly sunny, clear night<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=37.1986&amp;lon=-112.9867">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
@@ -1041,6 +1170,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>Electric (20/30/50) + water. 82-ft paved pull-through, shaded</dd></div>
      <div><dt>Cost</dt><dd>$53.60</dd></div>
      <div><dt>Check in / out</dt><dd>2 pm / noon (strict). Quiet 10 pm–8 am</dd></div>
+     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1223">Chicken tinga tacos</a><span class="wxsrc">Breakfast before you roll: Christmas Eve breakfast tacos with the leftover tinga, scrambled eggs and cotija</span></dd></div>
      <div class="wx"><dt>Forecast</dt><dd><b>45° / 21°</b> · Sunny, clear night<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=34.7553&amp;lon=-112.0175">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
@@ -1358,6 +1488,8 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
    <li><a href="https://www.kcbx.org/central-coast-news/2026-01-05/elephant-seal-birthing-mating-season-underway-at-san-simeon-beaches">KCBX: elephant seal birthing season at San Simeon</a></li>
    <li><a href="https://visitcambriaca.com/nitt-witt-ridge/">Visit Cambria: Nitt Witt Ridge (permanently closed)</a></li>
    <li><a href="https://www.outdoorsy.com/rv-rental/newberg_or/2022_bean-trailer_bean-stock_294807-listing">Newberg Teardrop Rentals: the Bean&rsquo;s listing and photos</a></li>
+   <li><a href="https://cafedelites.com/butter-chicken/">Cafe Delites: Butter Chicken</a> · <a href="https://thewoksoflife.com/2015/07/mongolian-beef-recipe/">The Woks of Life: Mongolian Beef</a> · <a href="https://cravinghomecooked.com/skillet-gnocchi-with-sausage-and-kale/">Craving Home Cooked: Skillet Gnocchi</a> · <a href="https://www.recipetineats.com/swedish-meatballs/">RecipeTin Eats: Swedish Meatballs</a> · <a href="https://www.foodnetwork.com/recipes/food-network-kitchen/yaki-udon-4664860">Food Network: Yaki Udon</a> · <a href="https://pinchofyum.com/the-best-chicken-tinga-tacos">Pinch of Yum: Chicken Tinga Tacos</a></li>
+   <li><a href="https://www.fredmeyer.com/stores/grocery/or/newberg/newberg/701/00220">Fred Meyer: Newberg store</a></li>
    <li><a href="https://www.weather.gov">National Weather Service</a> forecasts, and <a href="https://open-meteo.com/">weather data by Open-Meteo.com</a> (ECMWF and GFS, CC BY 4.0), pulled Dec 17</li>
    <li><a href="https://quickmap.dot.ca.gov">Caltrans QuickMap</a> · <a href="https://www.tripcheck.com">ODOT TripCheck</a> · <a href="https://az511.gov">AZ511</a></li>
   </ol>
@@ -1701,13 +1833,24 @@ Promise.all([json('vendor/states-10m.json'),json('vendor/neighbors-50m.json'),do
 
 const links=[...document.querySelectorAll('#navin a')];
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})})}})},{rootMargin:'-30% 0px -60% 0px'});
-document.querySelectorAll('#bean,#sites,.night,#sources').forEach(n=>io.observe(n));
+document.querySelectorAll('#bean,#kitchen,#sites,.night,#sources').forEach(n=>io.observe(n));
 const reel=document.getElementById('reel'),rb=[...document.querySelectorAll('.rbtn')];
 if(reel&&rb.length===2){
  const upd=()=>{rb[0].disabled=reel.scrollLeft<=4;rb[1].disabled=reel.scrollLeft+reel.clientWidth>=reel.scrollWidth-4};
  rb.forEach(b=>b.addEventListener('click',()=>reel.scrollBy({left:+b.dataset.d*Math.max(reel.clientWidth*.8,240),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})));
  reel.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 }
+
+const shop=document.getElementById('shop');
+if(shop){
+ const KEY='crt26-shop',boxes=[...shop.querySelectorAll('input[type=checkbox]')],cnt=document.getElementById('shopcount');
+ let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+ const upd=()=>{const on=boxes.filter(b=>b.checked);cnt.textContent=on.length+' of '+boxes.length+' in the cart';try{localStorage.setItem(KEY,JSON.stringify(on.map(b=>b.dataset.k)))}catch(e){}};
+ boxes.forEach(b=>{b.checked=saved.includes(b.dataset.k);b.addEventListener('change',upd)});
+ document.getElementById('shopclear').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);upd()});
+ upd();
+}
+addEventListener('beforeprint',()=>document.querySelectorAll('.mcard details').forEach(d=>d.open=true));
 }
 
 </script>
