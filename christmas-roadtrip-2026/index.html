@@ -244,10 +244,29 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
 /* phones: smaller header stickers so headings stay on one line; corner stickers stay inside the gutter */
 @media(max-width:520px){.hs .stk{--s:46px}.st-trailer{--s:80px;right:-8px;top:-18px}.night .stk{--s:62px;right:-4px;top:-20px}}
 
+.facts .wx{grid-column:1/-1;border-top:1.5px dashed var(--line);margin-top:4px;padding-top:9px}
+.facts .wx b{font-weight:800}
+.wxsrc{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:var(--mute)}
+.wxsrc a{color:inherit}
+.beangrid{display:grid;gap:24px 30px;grid-template-columns:minmax(0,1fr);align-items:start;margin-top:18px}
+@media(min-width:860px){.beangrid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.beanfacts{padding:20px 20px 18px;box-shadow:var(--lift)}
+.beanfacts h3{margin:0 0 8px;font-size:18px;font-weight:800}
+.beanfacts ul{margin:0;padding-left:18px;font-size:15.5px}
+.beanfacts li+li{margin-top:7px}
+.reel{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;padding:20px 6px 16px;overscroll-behavior-x:contain;scrollbar-width:thin;scroll-padding-inline:6px}
+.reel .snap{flex:0 0 min(78%,300px);scroll-snap-align:start}
+.reel:focus-visible{outline:3px solid var(--back);outline-offset:2px;border-radius:4px}
+.reelnav{display:flex;gap:10px;align-items:center;margin-top:2px}
+.reelnav p{margin:0 auto 0 0;font-size:13.5px;color:var(--mute)}
+.reelnav p a{color:inherit}
+.rbtn{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 22px/1 Overpass,system-ui,sans-serif;cursor:pointer}
+.rbtn:disabled{opacity:.35;cursor:default}
+.rbtn:focus-visible{outline:3px solid var(--back);outline-offset:2px}
 @media print{
  :root{--paper:#fff;--card:#fff;--kraft:#fff}
  body{font-size:11pt;background:#fff;color:#000}
- .nav,.go,.stk,.hs,.tape,.deco,.pins,.card-pin,.slot,.snap,.maplinks{display:none!important}
+ .nav,.go,.stk,.hs,.tape,.deco,.pins,.card-pin,.slot,.snap,.maplinks,.reel,.reelnav{display:none!important}
  .heroband{background:#fff!important;padding-top:12px}
  .heroband::before{display:none}
  .lift{filter:none}.torn,.torn-t,.pins{-webkit-mask:none;mask:none}
@@ -727,7 +746,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
 </section>
 
 <nav class="nav" aria-label="Jump to a night"><div class="in" id="navin">
- <a href="#sites">Sites</a><a class="d" href="#d1218">Fri 12/18</a><a class="d" href="#d1219">Sat 12/19</a><a class="d" href="#d1220">Sun 12/20</a><a class="d" href="#d1221">Mon 12/21</a><a class="d" href="#d1222">Tue 12/22</a><a class="d" href="#d1223">Wed 12/23</a><a class="d" href="#d1224">12/24–26</a><a class="b" href="#d1227">Sun 12/27</a><a class="b" href="#d1228">Mon 12/28</a><a class="b" href="#d1229">Tue 12/29</a><a class="b" href="#d1230">Wed 12/30</a><a class="b" href="#d1231">Thu 12/31</a><a class="b" href="#d0101">Fri 1/1</a><a class="b" href="#d0102">Sat 1/2</a><a href="#sources">Sources</a>
+ <a href="#bean">Bean</a><a href="#sites">Sites</a><a class="d" href="#d1218">Fri 12/18</a><a class="d" href="#d1219">Sat 12/19</a><a class="d" href="#d1220">Sun 12/20</a><a class="d" href="#d1221">Mon 12/21</a><a class="d" href="#d1222">Tue 12/22</a><a class="d" href="#d1223">Wed 12/23</a><a class="d" href="#d1224">12/24–26</a><a class="b" href="#d1227">Sun 12/27</a><a class="b" href="#d1228">Mon 12/28</a><a class="b" href="#d1229">Tue 12/29</a><a class="b" href="#d1230">Wed 12/30</a><a class="b" href="#d1231">Thu 12/31</a><a class="b" href="#d0101">Fri 1/1</a><a class="b" href="#d0102">Sat 1/2</a><a href="#sources">Sources</a>
 </div></nav>
 
 <section class="band" id="prep">
@@ -740,6 +759,34 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
    <div><h3>Passes and chains</h3><ul><li>Carry both chain sets. Oregon and California chain controls can require chains on a braked trailer axle too.</li><li>Check passes the morning of: <a href="https://www.tripcheck.com">TripCheck</a> (OR), <a href="https://www.nvroads.com">NVroads</a>, <a href="https://udottraffic.utah.gov">UDOT</a>, <a href="https://az511.gov">AZ511</a>, <a href="https://quickmap.dot.ca.gov">QuickMap</a> (CA).</li><li>On two-lane highways, California law says pull over when five or more cars are stacked behind you.</li></ul></div>
    <div><h3>Check-in paperwork</h3><ul><li>All confirmations went to caitriggs@gmail.com. Screenshot them; service is thin on US-50 and in Big Sur.</li><li>Zion and Dead Horse Ranch both ask the person on the reservation for photo ID.</li><li>Nevada booked your WA plate. If you switch tow vehicles, update it.</li></ul></div>
   </div>
+ </div>
+</section>
+
+<section class="band" id="bean" aria-labelledby="bean-h">
+ <div class="wrap">
+  <div class="secthead"><h2 id="bean-h">Meet the Bean</h2><span class="hs" aria-hidden="true"><svg class="stk " style="--r:-7deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-trailer"/></g></svg><svg class="stk " style="--r:8deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-mug"/></g></svg></span></div>
+  <p class="sec">A 2022 Bean Stock teardrop from Bean Trailer, rented through RVshare from Newberg Teardrop Rentals, who call it JellyBean.</p>
+  <div class="beangrid">
+   <figure class="snap" style="--t:-1.2deg"><img src="photos/bean/jellybean.webp" width="1200" height="900" loading="lazy" decoding="async" alt="The Bean, a white teardrop trailer, parked in a pine forest with its rooftop tent up and bikes on the front rack"><figcaption>JellyBean in camp, rooftop tent up</figcaption></figure>
+   <div class="beanfacts sheet"><h3>From the listing</h3><ul>
+    <li>14 ft long, 3,500 lb GVWR. It needs a 2-inch ball. The 7-pin runs the lights and the electric brakes, and the brake controller is in your tow vehicle.</li>
+    <li>Cabin: a 60 x 80 in queen. Rooftop tent: a 54 x 80 in full XL, an add-on for three or more people.</li>
+    <li>Galley: two-burner stove, sink, electric fridge, and dishes, pots and utensils for six.</li>
+    <li>Power: a lithium battery and solar run the fan, fridge, pump, lights and 12 V outlets. Plugged in, the 110 V outlets work too. The extension cord is included.</li>
+    <li>When it&rsquo;s winterized, the water tank and heater are off and you get a 7-gallon Aqua-Tainer instead. Ask at pickup which you have.</li>
+   </ul></div>
+  </div>
+  <div class="reel" id="reel" role="region" aria-label="More photos of the Bean" tabindex="0">
+   <figure class="snap" style="--t:-1.4deg"><img src="photos/bean/galley-open.webp" width="960" height="720" loading="lazy" decoding="async" alt="The Bean&rsquo;s rear galley hatch open: a two-burner stove, sink, cabinets and a cooler"><figcaption>The galley popped open: stove, sink and cabinets</figcaption></figure>
+   <figure class="snap" style="--t:1.2deg"><img src="photos/bean/galley-chairs.webp" width="960" height="720" loading="lazy" decoding="async" alt="The galley hatch raised like an awning over the stove, with two camp chairs beside the trailer"><figcaption>Hatch up, chairs out</figcaption></figure>
+   <figure class="snap" style="--t:-0.8deg"><img src="photos/bean/galley-dishes.webp" width="960" height="720" loading="lazy" decoding="async" alt="Galley cabinets stocked with plates, cups and a dish rack beside the sink"><figcaption>Dishes and cups for six</figcaption></figure>
+   <figure class="snap" style="--t:1.6deg"><img src="photos/bean/galley-kit.webp" width="960" height="720" loading="lazy" decoding="async" alt="Pots, a frypan and kitchen tools laid out on the galley counter"><figcaption>Pots, a frypan and a French press</figcaption></figure>
+   <figure class="snap" style="--t:-1.2deg"><img src="photos/bean/cabin-bed.webp" width="960" height="720" loading="lazy" decoding="async" alt="Inside the cabin: a striped quilt on the queen bed and the side window open to trees"><figcaption>The cabin queen, 60 x 80 in</figcaption></figure>
+   <figure class="snap" style="--t:1deg"><img src="photos/bean/lakeside-tent.webp" width="960" height="720" loading="lazy" decoding="async" alt="The Bean on a lakeshore with its rooftop tent open and the galley set up"><figcaption>Rooftop tent up by the water</figcaption></figure>
+   <figure class="snap" style="--t:-1.6deg"><img src="photos/bean/forest-camp.webp" width="960" height="720" loading="lazy" decoding="async" alt="The Bean parked in a forest campsite with the rooftop tent up and a hammock nearby"><figcaption>Set up in the trees</figcaption></figure>
+   <figure class="snap" style="--t:1.3deg"><img src="photos/bean/packed-for-road.webp" width="960" height="720" loading="lazy" decoding="async" alt="The Bean packed for the road with the rooftop tent folded flat on top"><figcaption>Packed for the road, tent folded flat</figcaption></figure>
+  </div>
+  <div class="reelnav"><p>Swipe or scroll for more. Photos from the <a href="https://www.outdoorsy.com/rv-rental/newberg_or/2022_bean-trailer_bean-stock_294807-listing">Newberg Teardrop Rentals listing</a>.</p><button class="rbtn" type="button" data-d="-1" aria-label="Previous photos" aria-controls="reel">&lsaquo;</button><button class="rbtn" type="button" data-d="1" aria-label="Next photos" aria-controls="reel">&rsaquo;</button></div>
  </div>
 </section>
 
@@ -786,6 +833,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>50-amp electric + water. 48-ft paved back-in</dd></div>
      <div><dt>Cost</dt><dd>$66 + $10 reservation fee</dd></div>
      <div><dt>Check in / out</dt><dd>4 pm / 1 pm</dd></div>
+     <div class="wx"><dt>Forecast</dt><dd><b>50° / 40°</b> · Light rain likely, then rain overnight (80%)<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=44.5437&amp;lon=-121.275">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
      <div><h4>Pro tips and etiquette</h4><ul>
@@ -817,6 +865,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>None. Drinking water listed but may be off in winter: arrive full</dd></div>
      <div><dt>Cost</dt><dd>$16 per night at the kiosk: cash, check or Scan-and-Pay</dd></div>
      <div><dt>Arrive by</dt><dd>Aim for 2–3 pm. It's a Saturday</dd></div>
+     <div class="wx"><dt>Forecast</dt><dd><b>55° / 40°</b> · Mostly cloudy and dry<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=42.8036&amp;lon=-118.8667">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
      <div><h4>Pro tips and etiquette</h4><ul>
@@ -850,6 +899,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>None. Fill water and fuel in Winnemucca or Austin</dd></div>
      <div><dt>Cost</dt><dd>Free, open 24/7</dd></div>
      <div><dt>Leave by</dt><dd>8 am from Page Springs so you set up in daylight</dd></div>
+     <div class="wx"><dt>Forecast</dt><dd><b>55° / 22°</b> · Mostly sunny, then scattered snow showers overnight (40%)<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=39.3275&amp;lon=-116.8569">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
      <div><h4>Pro tips and etiquette</h4><ul>
@@ -884,6 +934,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>Electric at the site. Showers and restrooms nearby; potable water is seasonal, so arrive full</dd></div>
      <div><dt>Cost</dt><dd>$35 all-in (site, power, day use, out-of-state fee)</dd></div>
      <div><dt>Check in / out</dt><dd>2 pm / 11 am. Quiet 10 pm–7 am, no generators</dd></div>
+     <div class="wx"><dt>Forecast</dt><dd><b>48° / 15°</b> · Snow showers likely (60%), clearing overnight<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=37.8086&amp;lon=-114.4097">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
      <div><h4>Pro tips and etiquette</h4><ul>
@@ -916,6 +967,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>Electric + water</dd></div>
      <div><dt>Cost</dt><dd>$45</dd></div>
      <div><dt>Check in</dt><dd>The person on the booking shows photo ID</dd></div>
+     <div class="wx"><dt>Forecast</dt><dd><b>41° / 17°</b> · Mostly sunny, clear night<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=37.1986&amp;lon=-112.9867">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
      <div><h4>Pro tips and etiquette</h4><ul>
@@ -947,6 +999,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>Electric (20/30/50) + water. 82-ft paved pull-through, shaded</dd></div>
      <div><dt>Cost</dt><dd>$53.60</dd></div>
      <div><dt>Check in / out</dt><dd>2 pm / noon (strict). Quiet 10 pm–8 am</dd></div>
+     <div class="wx"><dt>Forecast</dt><dd><b>45° / 21°</b> · Sunny, clear night<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=34.7553&amp;lon=-112.0175">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
      <div><h4>Pro tips and etiquette</h4><ul>
@@ -981,6 +1034,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>Electric + water. The dump station is closed to the public</dd></div>
      <div><dt>Gate</dt><dd>4 am – 10 pm. Visitor center closed Christmas Day</dd></div>
      <div><dt>Weather</dt><dd>Desert days, cold nights. Hang the lights early</dd></div>
+     <div class="wx"><dt>Forecast</dt><dd>12/24 <b>54° / mid-30s</b>, sunny · 12/25 <b>52–59° / about 40°</b> · 12/26 <b>62–68° / upper 40s</b> · Dry and warming<span class="wxsrc">Day high / overnight low as of Dec 17. The NWS high for the 24th, then the range between two forecast models (ECMWF and GFS). <a href="https://forecast.weather.gov/MapClick.php?lat=33.4614&amp;lon=-111.4806">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
      <div><h4>Pro tips and etiquette</h4><ul>
@@ -1016,6 +1070,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>None, and no water at the sites. Arrive full</dd></div>
      <div><dt>Cost</dt><dd>$35</dd></div>
      <div><dt>Site</dt><dd>Trailer max 25 ft, double driveway, boulders at the back door</dd></div>
+     <div class="wx"><dt>Forecast</dt><dd><b>60–67° / 44–53°</b> · Dry<span class="wxsrc">Range between two forecast models (ECMWF and GFS) as of Dec 17. This far out, expect it to shift. <a href="https://forecast.weather.gov/MapClick.php?lat=34.0944&amp;lon=-116.1556">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
      <div><h4>Pro tips and etiquette</h4><ul>
@@ -1051,6 +1106,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>None. Water and showers</dd></div>
      <div><dt>Cost</dt><dd>$45 + reservation fee</dd></div>
      <div><dt>Gate</dt><dd>Open 8 am – 10 pm. Tell Casey</dd></div>
+     <div class="wx"><dt>Forecast</dt><dd>Too far out to forecast as of Dec 17.<span class="wxsrc">Check closer to the day: <a href="https://forecast.weather.gov/MapClick.php?lat=34.1&amp;lon=-118.73">live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
      <div><h4>Pro tips and etiquette</h4><ul>
@@ -1081,6 +1137,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>None</dd></div>
      <div><dt>Cost</dt><dd>$20 + reservation fee</dd></div>
      <div><dt>Site</dt><dd>Bluff edge on the upper loop, facing the ocean</dd></div>
+     <div class="wx"><dt>Forecast</dt><dd>Too far out to forecast as of Dec 17.<span class="wxsrc">Check closer to the day: <a href="https://forecast.weather.gov/MapClick.php?lat=35.6&amp;lon=-121.12">live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
      <div><h4>Pro tips and etiquette</h4><ul>
@@ -1111,6 +1168,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>None. Check water on arrival</dd></div>
      <div><dt>Cost</dt><dd>$35 + reservation fee</dd></div>
      <div><dt>Site</dt><dd>Ocean side, by the beach trail. Trailer max 31 ft</dd></div>
+     <div class="wx"><dt>Forecast</dt><dd>Too far out to forecast as of Dec 17.<span class="wxsrc">Check closer to the day: <a href="https://forecast.weather.gov/MapClick.php?lat=36.89&amp;lon=-121.83">live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
      <div><h4>Pro tips and etiquette</h4><ul>
@@ -1142,6 +1200,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>None. Water and coin showers</dd></div>
      <div><dt>Cost</dt><dd>$35 + reservation fee</dd></div>
      <div><dt>Site</dt><dd>Trailer max 24 ft, narrow access road</dd></div>
+     <div class="wx"><dt>Forecast</dt><dd>Too far out to forecast as of Dec 17.<span class="wxsrc">Check closer to the day: <a href="https://forecast.weather.gov/MapClick.php?lat=40.31&amp;lon=-123.91">live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
      <div><h4>Pro tips and etiquette</h4><ul>
@@ -1174,6 +1233,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div><dt>Hookups</dt><dd>Full hookups. Recharge everything</dd></div>
      <div><dt>Cost</dt><dd>$67 + $10 reservation fee</dd></div>
      <div><dt>Site</dt><dd>Outer ring of B Loop, on the river-trail side</dd></div>
+     <div class="wx"><dt>Forecast</dt><dd>Too far out to forecast as of Dec 17.<span class="wxsrc">Check closer to the day: <a href="https://forecast.weather.gov/MapClick.php?lat=42.41&amp;lon=-123.13">live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
      <div><h4>Pro tips and etiquette</h4><ul>
@@ -1255,6 +1315,8 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
    <li><a href="https://dunescenter.org/visit-the-dunes/dunes-center/">Guadalupe-Nipomo Dunes Center</a></li>
    <li><a href="https://www.kcbx.org/central-coast-news/2026-01-05/elephant-seal-birthing-mating-season-underway-at-san-simeon-beaches">KCBX: elephant seal birthing season at San Simeon</a></li>
    <li><a href="https://visitcambriaca.com/nitt-witt-ridge/">Visit Cambria: Nitt Witt Ridge (permanently closed)</a></li>
+   <li><a href="https://www.outdoorsy.com/rv-rental/newberg_or/2022_bean-trailer_bean-stock_294807-listing">Newberg Teardrop Rentals: the Bean&rsquo;s listing and photos</a></li>
+   <li><a href="https://www.weather.gov">National Weather Service</a> forecasts, and <a href="https://open-meteo.com/">weather data by Open-Meteo.com</a> (ECMWF and GFS, CC BY 4.0), pulled Dec 17</li>
    <li><a href="https://quickmap.dot.ca.gov">Caltrans QuickMap</a> · <a href="https://www.tripcheck.com">ODOT TripCheck</a> · <a href="https://az511.gov">AZ511</a></li>
   </ol>
   <p class="foot" style="margin-top:18px">Drive times assume towing at moderate speed with no long stops. Lost Dutchman's site number is on your own confirmation.</p>
@@ -1533,7 +1595,13 @@ Promise.all([json('vendor/states-10m.json'),json('vendor/neighbors-50m.json'),do
 
 const links=[...document.querySelectorAll('#navin a')];
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})})}})},{rootMargin:'-30% 0px -60% 0px'});
-document.querySelectorAll('#sites,.night,#sources').forEach(n=>io.observe(n));
+document.querySelectorAll('#bean,#sites,.night,#sources').forEach(n=>io.observe(n));
+const reel=document.getElementById('reel'),rb=[...document.querySelectorAll('.rbtn')];
+if(reel&&rb.length===2){
+ const upd=()=>{rb[0].disabled=reel.scrollLeft<=4;rb[1].disabled=reel.scrollLeft+reel.clientWidth>=reel.scrollWidth-4};
+ rb.forEach(b=>b.addEventListener('click',()=>reel.scrollBy({left:+b.dataset.d*Math.max(reel.clientWidth*.8,240),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})));
+ reel.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+}
 }
 
 </script>
