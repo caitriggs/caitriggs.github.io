@@ -18,3 +18,9 @@ center-cropped to 720×540 and saved as WebP. The same credit shows under each p
 | `sunset-state-beach.webp` | [California Route 1 Highway - Sunset Beach and Park near Watsonville - panoramio.jpg](https://commons.wikimedia.org/wiki/File:California_Route_1_Highway_-_Sunset_Beach_and_Park_near_Watsonville_-_panoramio.jpg) | David Broad | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | `humboldt-redwoods.webp` | [Avenue of the Giants - Humboldt Redwoods State Park - DSC02416.JPG](https://commons.wikimedia.org/wiki/File:Avenue_of_the_Giants_-_Humboldt_Redwoods_State_Park_-_DSC02416.JPG) | Daderot | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | `valley-of-the-rogue.webp` | [Rogue River, Valley of Rogue State Park - DPLA - 0a733c252bf01c5686d43f946d62eb7f.jpg](https://commons.wikimedia.org/wiki/File:Rogue_River,_Valley_of_Rogue_State_Park_-_DPLA_-_0a733c252bf01c5686d43f946d62eb7f.jpg) | Gary Halvorson, Oregon State Archives | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+
+## The Bean (`bean/`)
+
+These nine photos come from the host's listing for the rental trailer: [Newberg Teardrop Rentals on Outdoorsy](https://www.outdoorsy.com/rv-rental/newberg_or/2022_bean-trailer_bean-stock_294807-listing) (the same trailer is on RVshare). They are not openly licensed. They're used here with credit as the renters' reference, cropped to 4:3. Remove or replace them if the host asks.
+
+`jellybean.webp`, `galley-open.webp`, `galley-chairs.webp`, `galley-dishes.webp`, `galley-kit.webp`, `cabin-bed.webp`, `lakeside-tent.webp`, `forest-camp.webp`, `packed-for-road.webp`
