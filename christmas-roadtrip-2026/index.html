@@ -287,21 +287,6 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
 .mcard details li+li{margin-top:3px}
 .mbreak{margin-top:12px;padding:10px 12px;border-radius:6px;background:#eef4f6;font-size:14.5px}
 .mbreak b{font-weight:800}
-.shopwrap{margin-top:30px;padding:20px 20px 16px;border-radius:3px;background:var(--card);box-shadow:var(--lift)}
-.shophead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:6px}
-.shophead h3{margin:0;font-size:20px;font-weight:800;flex:1 1 auto}
-.shopcount{font:700 14px Overpass,system-ui,sans-serif;color:var(--mute)}
-.shopclear{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 13.5px Overpass,system-ui,sans-serif;cursor:pointer}
-.shopwhere{margin:0 0 14px;font-size:14.5px;color:var(--mute)}
-.shopcols{columns:3 270px;column-gap:28px}
-.shopgrp{break-inside:avoid;margin:0 0 16px}
-.shopgrp h4{margin:0 0 4px;font:800 13.5px Overpass,system-ui,sans-serif;color:var(--down);letter-spacing:.04em;text-transform:uppercase}
-.shopgrp ul{margin:0;padding:0;list-style:none}
-.shopgrp label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;min-height:44px;padding:6px 0;font-size:15px;line-height:1.35;cursor:pointer;border-bottom:1px dashed var(--line)}
-.shopgrp input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--back)}
-.shopgrp .q{font-weight:700}
-.shopgrp .for{display:block;font-size:13px;color:var(--mute)}
-.shopgrp input:checked+span{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--mute)}
 .ksafe{margin-top:6px}
 .nightbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:6px 0 4px}
 .nightbar p{flex:1 1 300px;margin:0;font-size:14.5px;color:var(--mute)}
@@ -348,10 +333,18 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
 }
 .fuel{margin:10px 0 0;padding:8px 12px;border-left:4px solid #c43d2b;background:#fdf0ec;border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.45}
 .fuel b{font-weight:800}
+.tel{white-space:nowrap;color:inherit}
+.mphoto{margin:-18px -18px 14px;border-radius:3px 3px 0 0;overflow:hidden;background:var(--tint)}
+.mphoto img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.mphoto figcaption{padding:5px 12px 0;font:400 12px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--mute);background:var(--card)}
+.mphoto figcaption a{color:inherit}
+.mingh{margin:4px 0 4px;font:800 14.5px Overpass,system-ui,sans-serif}
+.ming{margin:0 0 10px;padding-left:20px;font-size:14.5px}
+.ming li+li{margin-top:3px}
 @media print{
  :root{--paper:#fff;--card:#fff;--kraft:#fff}
  body{font-size:11pt;background:#fff;color:#000}
- .nav,.go,.stk,.hs,.tape,.deco,.pins,.card-pin,.slot,.snap,.maplinks,.reel,.reelnav,.resdlg,.shopclear,.nacts,.nightbar,.chev{display:none!important}
+ .nav,.go,.stk,.hs,.tape,.deco,.pins,.card-pin,.slot,.snap,.maplinks,.reel,.reelnav,.resdlg,.nacts,.nightbar,.chev,.mphoto{display:none!important}
  .night .nbody{display:block!important}
  .heroband{background:#fff!important;padding-top:12px}
  .heroband::before{display:none}
@@ -846,7 +839,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
    <div><h3>Power and water</h3><p>Plugged in: 12/18, 12/21, 12/22, 12/23, 12/24–26 and 1/1. Dry camping: 12/19–20 and 12/27–12/31.</p><p style="margin-top:8px">Before Dec 18, ask the RVShare host if the Bean's battery charges through the 7-pin while you drive. That decides how hard you run the electric cooler on the coast leg. Leave Lost Dutchman with full water. Indian Cove has none at the sites.</p></div>
    <div><h3>Passes and chains</h3><ul><li>Carry both chain sets. Oregon and California chain controls can require chains on a braked trailer axle too.</li><li>Check passes the morning of: <a href="https://www.tripcheck.com">TripCheck</a> (OR), <a href="https://www.nvroads.com">NVroads</a>, <a href="https://udottraffic.utah.gov">UDOT</a>, <a href="https://az511.gov">AZ511</a>, <a href="https://quickmap.dot.ca.gov">QuickMap</a> (CA).</li><li>On two-lane highways, California law says pull over when five or more cars are stacked behind you.</li></ul></div>
    <div><h3>Check-in paperwork</h3><ul><li>All confirmations went to caitriggs@gmail.com. Screenshot them; service is thin on US-50 and in Big Sur.</li><li>Zion and Dead Horse Ranch both ask the person on the reservation for photo ID.</li><li>Nevada booked your WA plate. If you switch tow vehicles, update it.</li></ul></div>
-   <div><h3>Fuel while towing</h3><ul><li>Plan on less than 250 miles a tank. From Burns to Ely, fill whenever you&rsquo;re near half.</li><li>Must-fill stops: Bend and Burns (12/19). Fields or Denio, then Winnemucca and Battle Mountain (12/20). Eureka and Ely (12/21). Panaca (12/22).</li><li>Small-town pumps keep store hours and can be pay-inside only. Fields Station: 541-495-2275.</li><li>A full 5-gallon can adds roughly 50–75 towing miles. Worth it for 12/20.</li></ul></div>
+   <div><h3>Fuel while towing</h3><ul><li>Plan on less than 250 miles a tank. From Burns to Ely, fill whenever you&rsquo;re near half.</li><li>Must-fill stops: Bend and Burns (12/19). Fields or Denio, then Winnemucca and Battle Mountain (12/20). Eureka and Ely (12/21). Panaca (12/22).</li><li>Small-town pumps keep store hours and can be pay-inside only. Fields Station: <a class="tel" href="tel:+15414952275">541-495-2275</a>.</li><li>A full 5-gallon can adds roughly 50–75 towing miles. Worth it for 12/20.</li></ul></div>
   </div>
  </div>
 </section>
@@ -884,77 +877,77 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
   <div class="secthead"><h2 id="kitchen-h">Camp kitchen: the way down</h2><span class="hs" aria-hidden="true"><svg class="stk " style="--r:-6deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-coffee"/></g></svg><svg class="stk " style="--r:8deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-smore"/></g></svg></span></div>
   <p class="sec">Six dinners and six light breakfasts for two, Dec 18 to Christmas Eve morning, cooked in the Bean&rsquo;s galley and the wok. Store-bought sauces and shelf-stable shortcuts keep the cold food small enough for the 40L cooler, with fresh produce on top. Each card links the scratch recipe it&rsquo;s based on. No shrimp and no raw tomatoes anywhere.</p>
   <div class="kplan">
-   <div><h3>One shop</h3><p>Fred Meyer, 3300 E Portland Rd in Newberg, a few minutes from the Bean pickup. The list below covers all six dinners and breakfasts. Smith&rsquo;s (Nevada, Utah) and Fry&rsquo;s (Arizona) are the same Kroger family if you need to top up.</p></div>
-   <div><h3>Fits the 40L cooler</h3><ul><li>Only ten things need cold: four meats, eggs, cheese, butter, broccolini, scallions and cilantro. They&rsquo;re the two Cooler groups in the list.</li><li>The frozen meatballs go in first, at the bottom. They chill everything else and are thawed by 12/21.</li><li>Bacon, canned chicken, sauces, bread, potatoes, cabbage and fruit ride in the cupboard. Once opened, the stir-fry sauce and bacon go in the cooler door.</li></ul></div>
+   <div><h3>One shop</h3><p>Fred Meyer, 3300 E Portland Rd in Newberg, a few minutes from the Bean pickup. Your shopping list is in Keep. Smith&rsquo;s (Nevada, Utah) and Fry&rsquo;s (Arizona) are the same Kroger family if you need to top up.</p></div>
+   <div><h3>Fits the 40L cooler</h3><ul><li>Only ten things need cold: four meats, eggs, cheese, butter, broccolini, scallions and cilantro.</li><li>The frozen meatballs go in first, at the bottom. They chill everything else and are thawed by 12/21.</li><li>Bacon, canned chicken, sauces, bread, potatoes, cabbage and fruit ride in the cupboard. Once opened, the stir-fry sauce and bacon go in the cooler door.</li></ul></div>
    <div><h3>Water and labels</h3><ul><li>The dry nights (12/19, 12/20) use ready rice and gnocchi that cook in their sauce.</li><li>The mash takes about 1½ quarts from the jug on 12/21.</li><li>Skim the sauce labels for shrimp. The usual versions of these sauces don&rsquo;t have it.</li></ul></div>
   </div>
   <div class="menugrid">
    <article class="mcard" id="m-d1218" aria-labelledby="mh-d1218">
+    <figure class="mphoto"><img src="photos/dishes/butter.webp" width="640" height="400" loading="lazy" decoding="async" alt="Butter chicken in a bowl beside a basket of butter naan"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Butter_naan_and_butter_chicken.jpg">Radhika41</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · cropped</figcaption></figure>
     <p class="mwhen">Fri 12/18 · Cove Palisades · plugged in</p>
     <h3 id="mh-d1218">Butter chicken with garlic naan</h3>
     <ul class="mtags" aria-label="Notes"><li>Indian</li><li>25 min</li><li>Two burners</li></ul>
-    <p class="msrc">Based on <a href="https://cafedelites.com/butter-chicken/">Cafe Delites, Butter Chicken</a>. Shortcut: a jar of butter chicken simmer sauce stands in for the scratch marinade and sauce.</p>
-    <details><summary>Ingredients for two</summary><ul><li>1 lb boneless skinless chicken thighs, bite-size</li><li>1 tbsp oil</li><li>1 jar (about 15 oz) butter chicken simmer sauce</li><li>2 garlic naan</li><li>1 pouch ready basmati rice</li><li>A little cilantro from the taco bunch</li></ul></details>
+    <h4 class="mingh">Ingredients for two</h4>
+    <ul class="ming"><li>1 lb boneless skinless chicken thighs, bite-size</li><li>1 tbsp oil</li><li>1 jar (about 15 oz) butter chicken simmer sauce</li><li>2 garlic naan</li><li>1 pouch ready basmati rice</li><li>A little cilantro from the taco bunch</li></ul>
     <details><summary>Camp method</summary><ol><li>Sear the chicken in the oil in batches, about 3 min a side.</li><li>Pour in the simmer sauce and simmer 8–10 min until the chicken is cooked through.</li><li>Warm the naan in a dry pan, about 1 min a side, and heat the rice pouch.</li><li>Top with cilantro.</li></ol></details>
+    <p class="msrc">Based on <a href="https://cafedelites.com/butter-chicken/">Cafe Delites, Butter Chicken</a>. Shortcut: a jar of butter chicken simmer sauce stands in for the scratch marinade and sauce.</p>
     <p class="mbreak"><b>Sat 12/19 breakfast:</b> instant oatmeal with banana and a spoon of peanut butter.</p>
    </article>
    <article class="mcard" id="m-d1219" aria-labelledby="mh-d1219">
+    <figure class="mphoto"><img src="photos/dishes/mongolian.webp" width="640" height="400" loading="lazy" decoding="async" alt="A plate of Mongolian beef"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Mongolian_beef.jpg">Memoryboylove</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · cropped</figcaption></figure>
     <p class="mwhen">Sat 12/19 · Page Springs · dry camp</p>
     <h3 id="mh-d1219">Mongolian beef with scallions</h3>
     <ul class="mtags" aria-label="Notes"><li>Chinese-American</li><li class="wok">Wok</li><li>15 min</li><li>Low water</li></ul>
-    <p class="msrc">Based on <a href="https://thewoksoflife.com/2015/07/mongolian-beef-recipe/">The Woks of Life, Mongolian Beef</a>. Shortcut: pre-sliced stir-fry beef and a bottled stir-fry sauce. The rest of the bottle goes into the yaki udon on 12/22.</p>
-    <details><summary>Ingredients for two</summary><ul><li>1 lb beef for stir-fry (pre-sliced)</li><li>2 tbsp oil</li><li>About ½ cup teriyaki or Mongolian stir-fry sauce (half the bottle)</li><li>Half the scallions, in 2 in pieces, whites and greens split</li><li>1 pouch ready jasmine rice</li></ul></details>
+    <h4 class="mingh">Ingredients for two</h4>
+    <ul class="ming"><li>1 lb beef for stir-fry (pre-sliced)</li><li>2 tbsp oil</li><li>About ½ cup teriyaki or Mongolian stir-fry sauce (half the bottle)</li><li>Half the scallions, in 2 in pieces, whites and greens split</li><li>1 pouch ready jasmine rice</li></ul>
     <details><summary>Camp method</summary><ol><li>Pat the beef dry. Wok on high with the oil.</li><li>Sear the beef in 2 batches, about 1 min a side, and plate it.</li><li>Scallion whites 30 seconds, then the sauce. Let it bubble 1 min.</li><li>Toss the beef and scallion greens back in for 30 seconds.</li><li>Heat the rice pouch in the frypan. No pot of water tonight.</li><li>Cap the sauce and keep it in the cooler door.</li></ol></details>
+    <p class="msrc">Based on <a href="https://thewoksoflife.com/2015/07/mongolian-beef-recipe/">The Woks of Life, Mongolian Beef</a>. Shortcut: pre-sliced stir-fry beef and a bottled stir-fry sauce. The rest of the bottle goes into the yaki udon on 12/22.</p>
     <p class="mbreak"><b>Sun 12/20 breakfast (out by 8):</b> peanut butter and banana bagels, clementines.</p>
    </article>
    <article class="mcard" id="m-d1220" aria-labelledby="mh-d1220">
+    <figure class="mphoto"><img src="photos/dishes/gnocchi.webp" width="640" height="400" loading="lazy" decoding="async" alt="Gnocchi with coins of sausage on a white plate"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Gnocchi_Salsiccia_-_Giuseppes_2026-08-17.jpg">Andy Li</a> · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · cropped</figcaption></figure>
     <p class="mwhen">Sun 12/20 · Spencer Hot Springs · no water, 22°</p>
     <h3 id="mh-d1220">Skillet gnocchi with chicken sausage and broccolini</h3>
     <ul class="mtags" aria-label="Notes"><li>Italian-American</li><li class="wok">One pan (wok works)</li><li>20 min</li><li>Low water</li></ul>
-    <p class="msrc">Based on <a href="https://cravinghomecooked.com/skillet-gnocchi-with-sausage-and-kale/">Craving Home Cooked, Skillet Gnocchi with Sausage and Kale</a>. Shortcut: precooked chicken sausage and a jar of Alfredo instead of raw sausage, broth, cream and Parmesan. Broccolini replaces the kale, so one vegetable covers two nights.</p>
-    <details><summary>Ingredients for two</summary><ul><li>1 tbsp oil</li><li>12 oz precooked chicken sausage (4 links), sliced into coins</li><li>1 lb shelf-stable potato gnocchi</li><li>1 jar (15 oz) Alfredo sauce + ¼ cup water</li><li>1 bunch broccolini, cut into 1 in pieces</li><li>Pepper</li></ul></details>
+    <h4 class="mingh">Ingredients for two</h4>
+    <ul class="ming"><li>1 tbsp oil</li><li>12 oz precooked chicken sausage (4 links), sliced into coins</li><li>1 lb shelf-stable potato gnocchi</li><li>1 jar (15 oz) Alfredo sauce + ¼ cup water</li><li>1 bunch broccolini, cut into 1 in pieces</li><li>Pepper</li></ul>
     <details><summary>Camp method</summary><ol><li>Brown the sausage coins in the oil, 4 min.</li><li>Add the gnocchi and stir 2–3 min until they take a little color.</li><li>Pour in the Alfredo and water, scatter the broccolini on top, cover and simmer 5–6 min, stirring, until the gnocchi are tender. They cook in the sauce, so no pot of boiling water.</li></ol></details>
+    <p class="msrc">Based on <a href="https://cravinghomecooked.com/skillet-gnocchi-with-sausage-and-kale/">Craving Home Cooked, Skillet Gnocchi with Sausage and Kale</a>. Shortcut: precooked chicken sausage and a jar of Alfredo instead of raw sausage, broth, cream and Parmesan. Broccolini replaces the kale, so one vegetable covers two nights.</p>
     <p class="mbreak"><b>Mon 12/21 breakfast:</b> bacon, egg and cheese bagel sandwiches.</p>
    </article>
    <article class="mcard" id="m-d1221" aria-labelledby="mh-d1221">
+    <figure class="mphoto"><img src="photos/dishes/swedish.webp" width="640" height="400" loading="lazy" decoding="async" alt="Swedish meatballs on mashed potatoes with lingonberries in a paper tray"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:K%C3%B6ttbullar_och_potatismos_fr%C3%A5n_Cronwalls_gatuk%C3%B6k_i_Falk%C3%B6ping_8579.jpg">Gunnar Creutz</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · cropped</figcaption></figure>
     <p class="mwhen">Mon 12/21 · Cathedral Gorge · plugged in, 15°</p>
     <h3 id="mh-d1221">Swedish meatballs with broccolini and golden mash</h3>
     <ul class="mtags" aria-label="Notes"><li>Swedish</li><li>35 min</li><li>Two burners</li></ul>
-    <p class="msrc">Based on <a href="https://www.recipetineats.com/swedish-meatballs/">RecipeTin Eats, Swedish Meatballs</a>. Shortcut: frozen cooked meatballs in jarred beef gravy. A small can of evaporated milk stands in for the cream and makes the mash creamy too.</p>
-    <details><summary>Ingredients for two</summary><ul><li>12–16 oz frozen fully cooked meatballs (they ride at the bottom of the cooler as an ice pack and are thawed by tonight)</li><li>1 jar (12 oz) beef gravy + 2 tbsp evaporated milk</li><li>1½ lb golden potatoes</li><li>2 tbsp butter + ¼ cup evaporated milk for the mash, salt and pepper</li><li>The second bunch of broccolini, 1 tbsp oil, salt, a squeeze of lime</li><li>Lingonberry jam on the side (optional)</li></ul></details>
+    <h4 class="mingh">Ingredients for two</h4>
+    <ul class="ming"><li>12–16 oz frozen fully cooked meatballs (they ride at the bottom of the cooler as an ice pack and are thawed by tonight)</li><li>1 jar (12 oz) beef gravy + 2 tbsp evaporated milk</li><li>1½ lb golden potatoes</li><li>2 tbsp butter + ¼ cup evaporated milk for the mash, salt and pepper</li><li>The second bunch of broccolini, 1 tbsp oil, salt, a squeeze of lime</li><li>Lingonberry jam on the side (optional)</li></ul>
     <details><summary>Camp method</summary><ol><li>Cut the potatoes into 1½ in chunks, cover with salted water (about 1½ qt from the jug) and boil 15–18 min until a fork slides in.</li><li>Meanwhile simmer the gravy and meatballs in the frypan 8–10 min until hot through, then stir in the evaporated milk.</li><li>Drain the potatoes and mash them in the pot with the butter, evaporated milk, salt and pepper.</li><li>Broccolini in the wok on high with the oil, 3 min. Add a splash of water, cover 2 min, then salt and lime.</li><li>Plate it IKEA style: mash, meatballs, gravy, a spoon of jam.</li></ol></details>
+    <p class="msrc">Based on <a href="https://www.recipetineats.com/swedish-meatballs/">RecipeTin Eats, Swedish Meatballs</a>. Shortcut: frozen cooked meatballs in jarred beef gravy. A small can of evaporated milk stands in for the cream and makes the mash creamy too.</p>
     <p class="mbreak"><b>Tue 12/22 breakfast:</b> instant oatmeal with banana and clementines.</p>
    </article>
    <article class="mcard" id="m-d1222" aria-labelledby="mh-d1222">
+    <figure class="mphoto"><img src="photos/dishes/udon.webp" width="640" height="400" loading="lazy" decoding="async" alt="Yaki udon with cabbage, carrot, pork and mushrooms on a white plate"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Yaki-udon.jpg">Blue Lotus</a> · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · cropped</figcaption></figure>
     <p class="mwhen">Tue 12/22 · Zion · electric and water</p>
     <h3 id="mh-d1222">Yaki udon with bacon and cabbage</h3>
     <ul class="mtags" aria-label="Notes"><li>Japanese</li><li class="wok">Wok</li><li>20 min</li></ul>
-    <p class="msrc">Based on <a href="https://www.foodnetwork.com/recipes/food-network-kitchen/yaki-udon-4664860">Food Network Kitchen, Yaki Udon</a>. Shortcut: shelf-stable precooked bacon instead of chicken breast, cabbage from the taco night, and the rest of the stir-fry sauce from 12/19.</p>
-    <details><summary>Ingredients for two</summary><ul><li>18–21 oz shelf-stable stir-fry udon (3 packs)</li><li>6 slices precooked bacon, chopped</li><li>¼ small green cabbage, in 1½ in pieces</li><li>The rest of the scallions</li><li>The rest of the stir-fry sauce (about ⅓ cup)</li><li>1 tbsp oil</li></ul></details>
+    <h4 class="mingh">Ingredients for two</h4>
+    <ul class="ming"><li>18–21 oz shelf-stable stir-fry udon (3 packs)</li><li>6 slices precooked bacon, chopped</li><li>¼ small green cabbage, in 1½ in pieces</li><li>The rest of the scallions</li><li>The rest of the stir-fry sauce (about ⅓ cup)</li><li>1 tbsp oil</li></ul>
     <details><summary>Camp method</summary><ol><li>Loosen the udon in hot water for a minute and drain.</li><li>Wok on high with the oil: crisp the bacon 1–2 min and lift it out.</li><li>Stir-fry the cabbage and scallion whites 3 min, then the noodles 30 seconds.</li><li>Add the sauce and bacon and toss 1–2 min until glossy. Top with the scallion greens.</li></ol></details>
+    <p class="msrc">Based on <a href="https://www.foodnetwork.com/recipes/food-network-kitchen/yaki-udon-4664860">Food Network Kitchen, Yaki Udon</a>. Shortcut: shelf-stable precooked bacon instead of chicken breast, cabbage from the taco night, and the rest of the stir-fry sauce from 12/19.</p>
     <p class="mbreak"><b>Wed 12/23 breakfast:</b> peanut butter and banana bagels, clementines.</p>
    </article>
    <article class="mcard" id="m-d1223" aria-labelledby="mh-d1223">
+    <figure class="mphoto"><img src="photos/dishes/tinga.webp" width="640" height="400" loading="lazy" decoding="async" alt="Two chicken tinga tacos on corn tortillas"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:El_Pavo_Real_Lunch_Chicken_Tinga_Tacos.jpg">Infrogmation of New Orleans</a> · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · cropped</figcaption></figure>
     <p class="mwhen">Wed 12/23 · Dead Horse Ranch · electric and water</p>
     <h3 id="mh-d1223">Chicken tinga tacos</h3>
     <ul class="mtags" aria-label="Notes"><li>Mexican</li><li>15 min</li><li>No raw tomato</li></ul>
-    <p class="msrc">Based on <a href="https://pinchofyum.com/the-best-chicken-tinga-tacos">Pinch of Yum, The Best Chicken Tinga Tacos</a>. Shortcut: canned chicken in a chipotle taco skillet sauce, so nothing for night 6 has to stay cold. If you pass a store on the 23rd, a rotisserie chicken is a good upgrade.</p>
-    <details><summary>Ingredients for two</summary><ul><li>2 cans (12.5 oz each) chunk chicken breast, drained</li><li>1 pouch (about 8 oz) chipotle taco skillet sauce</li><li>Corn tortillas</li><li>2 avocados, sliced</li><li>Shredded cabbage (the rest of the head), shredded cheese, cilantro, lime wedges</li></ul></details>
+    <h4 class="mingh">Ingredients for two</h4>
+    <ul class="ming"><li>2 cans (12.5 oz each) chunk chicken breast, drained</li><li>1 pouch (about 8 oz) chipotle taco skillet sauce</li><li>Corn tortillas</li><li>2 avocados, sliced</li><li>Shredded cabbage (the rest of the head), shredded cheese, cilantro, lime wedges</li></ul>
     <details><summary>Camp method</summary><ol><li>Warm the chicken in the skillet sauce 5–6 min until steaming, breaking it up with a fork.</li><li>Char the tortillas in a dry pan.</li><li>Build the tacos with avocado, cabbage, cheese, cilantro and lime. Save about 1½ cups of chicken for the morning.</li></ol></details>
+    <p class="msrc">Based on <a href="https://pinchofyum.com/the-best-chicken-tinga-tacos">Pinch of Yum, The Best Chicken Tinga Tacos</a>. Shortcut: canned chicken in a chipotle taco skillet sauce, so nothing for night 6 has to stay cold. If you pass a store on the 23rd, a rotisserie chicken is a good upgrade.</p>
     <p class="mbreak"><b>Thu 12/24 breakfast:</b> Christmas Eve breakfast tacos with the leftover chicken, scrambled eggs and cheese.</p>
    </article>
-  </div>
-  <div class="shopwrap" id="shop">
-   <div class="shophead"><h3>Fred Meyer list</h3><span class="shopcount" id="shopcount" aria-live="polite">0 of 34 in the cart</span><button type="button" class="shopclear" id="shopclear">Clear checks</button></div>
-   <p class="shopwhere">Grouped by department. Checks are saved on this phone, so you can split the list and still see what&rsquo;s left.</p>
-   <div class="shopcols">
-    <div class="shopgrp"><h4>Cooler: meat</h4><ul><li><label><input type="checkbox" data-k="boneless-skinless-chicken-thighs"><span>Boneless skinless chicken thighs, <span class="q">about 1 lb</span><span class="for">butter chicken 12/18</span></span></label></li><li><label><input type="checkbox" data-k="beef-for-stir-fry-pre-sliced"><span>Beef for stir-fry, pre-sliced, <span class="q">1 lb</span><span class="for">Mongolian beef 12/19</span></span></label></li><li><label><input type="checkbox" data-k="precooked-chicken-sausage"><span>Precooked chicken sausage, <span class="q">12 oz (4 links)</span><span class="for">gnocchi 12/20</span></span></label></li><li><label><input type="checkbox" data-k="frozen-fully-cooked-meatballs"><span>Frozen fully cooked meatballs, <span class="q">smallest bag, 12–16 oz</span><span class="for">Swedish meatballs 12/21; doubles as an ice pack</span></span></label></li></ul></div>
-    <div class="shopgrp"><h4>Cooler: dairy and greens</h4><ul><li><label><input type="checkbox" data-k="liquid-eggs"><span>Liquid eggs, <span class="q">1 carton (16 oz, about 8 eggs)</span><span class="for">bagel sandwiches 12/21, breakfast tacos 12/24; packs smaller than a dozen</span></span></label></li><li><label><input type="checkbox" data-k="shredded-cheddar-or-mexican-blend"><span>Shredded cheddar or Mexican blend, <span class="q">8 oz bag</span><span class="for">bagel sandwiches, tacos, breakfast tacos</span></span></label></li><li><label><input type="checkbox" data-k="butter"><span>Butter, <span class="q">smallest pack</span><span class="for">mash, eggs</span></span></label></li><li><label><input type="checkbox" data-k="broccolini"><span>Broccolini, <span class="q">2 bunches</span><span class="for">gnocchi 12/20, meatballs 12/21</span></span></label></li><li><label><input type="checkbox" data-k="scallions"><span>Scallions, <span class="q">1 bunch</span><span class="for">Mongolian beef, yaki udon</span></span></label></li><li><label><input type="checkbox" data-k="cilantro"><span>Cilantro, <span class="q">1 bunch</span><span class="for">butter chicken, tacos</span></span></label></li></ul></div>
-    <div class="shopgrp"><h4>Counter produce (no cooler)</h4><ul><li><label><input type="checkbox" data-k="golden-potatoes"><span>Golden potatoes, <span class="q">1½ lb</span><span class="for">mash 12/21</span></span></label></li><li><label><input type="checkbox" data-k="green-cabbage"><span>Green cabbage, <span class="q">1 small head</span><span class="for">yaki udon, taco topping</span></span></label></li><li><label><input type="checkbox" data-k="avocados"><span>Avocados, <span class="q">2, still firm</span><span class="for">tacos 12/23; they ripen on the way</span></span></label></li><li><label><input type="checkbox" data-k="limes"><span>Limes, <span class="q">2</span><span class="for">tacos, broccolini</span></span></label></li><li><label><input type="checkbox" data-k="bananas"><span>Bananas, <span class="q">1 bunch, on the green side</span><span class="for">oatmeal, PB bagels</span></span></label></li><li><label><input type="checkbox" data-k="clementines"><span>Clementines, <span class="q">1 bag</span><span class="for">breakfasts and snacks</span></span></label></li></ul></div>
-    <div class="shopgrp"><h4>Bread</h4><ul><li><label><input type="checkbox" data-k="garlic-naan"><span>Garlic naan, <span class="q">1 pack of 2</span><span class="for">butter chicken</span></span></label></li><li><label><input type="checkbox" data-k="bagels"><span>Bagels, <span class="q">1 pack of 6</span><span class="for">breakfasts 12/20, 12/21, 12/23</span></span></label></li><li><label><input type="checkbox" data-k="corn-tortillas"><span>Corn tortillas, <span class="q">1 pack</span><span class="for">tacos, Christmas Eve breakfast</span></span></label></li></ul></div>
-    <div class="shopgrp"><h4>Pantry: sauces</h4><ul><li><label><input type="checkbox" data-k="butter-chicken-simmer-sauce"><span>Butter chicken simmer sauce, <span class="q">1 jar (about 15 oz)</span><span class="for">12/18</span></span></label></li><li><label><input type="checkbox" data-k="teriyaki-or-mongolian-stir-fry-sauce"><span>Teriyaki or Mongolian stir-fry sauce, <span class="q">1 bottle</span><span class="for">12/19 and 12/22</span></span></label></li><li><label><input type="checkbox" data-k="alfredo-sauce"><span>Alfredo sauce, <span class="q">1 jar (15 oz)</span><span class="for">12/20</span></span></label></li><li><label><input type="checkbox" data-k="beef-gravy"><span>Beef gravy, <span class="q">1 jar (12 oz)</span><span class="for">12/21</span></span></label></li><li><label><input type="checkbox" data-k="chipotle-taco-skillet-sauce"><span>Chipotle taco skillet sauce, <span class="q">1 pouch (about 8 oz)</span><span class="for">12/23</span></span></label></li><li><label><input type="checkbox" data-k="lingonberry-jam"><span>Lingonberry jam, <span class="q">optional, small jar</span><span class="for">12/21</span></span></label></li></ul></div>
-    <div class="shopgrp"><h4>Pantry: everything else</h4><ul><li><label><input type="checkbox" data-k="ready-rice-pouches"><span>Ready rice pouches, <span class="q">1 basmati, 1 jasmine</span><span class="for">12/18, 12/19</span></span></label></li><li><label><input type="checkbox" data-k="shelf-stable-potato-gnocchi"><span>Shelf-stable potato gnocchi, <span class="q">1 lb</span><span class="for">12/20</span></span></label></li><li><label><input type="checkbox" data-k="shelf-stable-stir-fry-udon"><span>Shelf-stable stir-fry udon, <span class="q">3 packs (18–21 oz)</span><span class="for">12/22</span></span></label></li><li><label><input type="checkbox" data-k="precooked-bacon-shelf-stable"><span>Precooked bacon, shelf-stable, <span class="q">1 pack</span><span class="for">bagel sandwiches 12/21, yaki udon 12/22</span></span></label></li><li><label><input type="checkbox" data-k="canned-chunk-chicken-breast"><span>Canned chunk chicken breast, <span class="q">2 cans (12.5 oz)</span><span class="for">tacos 12/23</span></span></label></li><li><label><input type="checkbox" data-k="evaporated-milk"><span>Evaporated milk, <span class="q">1 small can (5 oz)</span><span class="for">gravy and mash 12/21</span></span></label></li><li><label><input type="checkbox" data-k="instant-oatmeal"><span>Instant oatmeal, <span class="q">1 box of packets</span><span class="for">12/19, 12/22</span></span></label></li><li><label><input type="checkbox" data-k="peanut-butter"><span>Peanut butter, <span class="q">1 jar</span><span class="for">oatmeal, PB bagels</span></span></label></li><li><label><input type="checkbox" data-k="cooking-oil-salt-and-pepper"><span>Cooking oil, salt and pepper, <span class="q">skip if packed</span></span></label></li></ul></div>
-   </div>
   </div>
  </div>
 </section>
@@ -1044,7 +1037,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
    <div class="date"><span class="dtxt"><span class="dw">Sunday</span><span class="dd">12/20</span><span class="nn">Night 3</span></span><svg class="card-pin" style="--enamel:#6a3f63;--t:-3deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-spring"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#e3a31f"><use href="#tack"/></svg><img src="photos/spencer-hot-springs.webp" width="720" height="540" loading="lazy" decoding="async" alt="A small hot-spring pool in the grass near Spencer Hot Springs, with snow-covered mountains beyond"><figcaption>Photo: <a href="https://www.flickr.com/photos/17979522@N00/3062660399">greatlettuce</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · cropped</figcaption></figure></div>
    <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--down)" class="s"/><text x="32" y="36" font-size="14" fill="var(--down)">FREE</text></svg>
-     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1220">Spencer Hot <span class="nw">Springs<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Dispersed, pick a flat spot</b> · near Austin, Nevada · BLM</div><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Spencer Hot Springs" data-pin="https://www.google.com/maps/search/?api=1&query=39.32721%2C-116.85934"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Spencer Hot Springs in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=39.32721%2C-116.85934">Open</a><span class="pinmsg" role="status"></span></div><p class="fuel" role="note"><b>Fuel, your tightest day:</b> Page Springs to Fields Station is 55 mi. Fill there, but its pumps only run during store hours and it&rsquo;s a Sunday, so call 541-495-2275 from Burns on 12/19. Denio Junction, 22 mi on, is the backup. Then top off in Winnemucca (99 mi) and again in Battle Mountain (53 mi). NV-305 to Austin is 89 mi with no services, and Austin&rsquo;s one small station is a backup, not a plan.</p></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1220">Spencer Hot <span class="nw">Springs<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Dispersed, pick a flat spot</b> · near Austin, Nevada · BLM</div><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Spencer Hot Springs" data-pin="https://www.google.com/maps/search/?api=1&query=39.32721%2C-116.85934"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Spencer Hot Springs in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=39.32721%2C-116.85934">Open</a><span class="pinmsg" role="status"></span></div><p class="fuel" role="note"><b>Fuel, your tightest day:</b> Page Springs to Fields Station is 55 mi. Fill there, but its pumps only run during store hours and it&rsquo;s a Sunday, so call <a class="tel" href="tel:+15414952275">541-495-2275</a> from Burns on 12/19. Denio Junction, 22 mi on, is the backup. Then top off in Winnemucca (99 mi) and again in Battle Mountain (53 mi). NV-305 to Austin is 89 mi with no services, and Austin&rsquo;s one small station is a backup, not a plan.</p></div></div>
     <div class="nbody" id="nb-d1220">
     <dl class="facts">
      <div><dt>Drive</dt><dd>~6.5 hrs (330 mi) via Fields, Winnemucca, NV-305 to Austin. Your long day</dd></div>
@@ -1850,15 +1843,6 @@ if(reel&&rb.length===2){
  reel.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 }
 
-const shop=document.getElementById('shop');
-if(shop){
- const KEY='crt26-shop',boxes=[...shop.querySelectorAll('input[type=checkbox]')],cnt=document.getElementById('shopcount');
- let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
- const upd=()=>{const on=boxes.filter(b=>b.checked);cnt.textContent=on.length+' of '+boxes.length+' in the cart';try{localStorage.setItem(KEY,JSON.stringify(on.map(b=>b.dataset.k)))}catch(e){}};
- boxes.forEach(b=>{b.checked=saved.includes(b.dataset.k);b.addEventListener('change',upd)});
- document.getElementById('shopclear').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);upd()});
- upd();
-}
 addEventListener('beforeprint',()=>document.querySelectorAll('.mcard details').forEach(d=>d.open=true));
 
 const cards=[...document.querySelectorAll('.night')],xall=document.getElementById('expandall');
