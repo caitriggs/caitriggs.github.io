@@ -24,3 +24,17 @@ center-cropped to 720×540 and saved as WebP. The same credit shows under each p
 These nine photos come from the host's listing for the rental trailer: [Newberg Teardrop Rentals on Outdoorsy](https://www.outdoorsy.com/rv-rental/newberg_or/2022_bean-trailer_bean-stock_294807-listing) (the same trailer is on RVshare). They are not openly licensed. They're used here with credit as the renters' reference, cropped to 4:3. Remove or replace them if the host asks.
 
 `jellybean.webp`, `galley-open.webp`, `galley-chairs.webp`, `galley-dishes.webp`, `galley-kit.webp`, `cabin-bed.webp`, `lakeside-tent.webp`, `forest-camp.webp`, `packed-for-road.webp`
+
+
+## Camp meal photos (`dishes/`)
+
+Illustrative photos of each dish from Wikimedia Commons, cropped to 16:10. They show restaurant or home versions, not the camp recipes.
+
+| File | Dish | Author | License |
+|---|---|---|---|
+| `dishes/butter.webp` | Butter chicken ([source](https://commons.wikimedia.org/wiki/File:Butter_naan_and_butter_chicken.jpg)) | Radhika41 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `dishes/mongolian.webp` | Mongolian beef ([source](https://commons.wikimedia.org/wiki/File:Mongolian_beef.jpg)) | Memoryboylove | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `dishes/gnocchi.webp` | Gnocchi with sausage ([source](https://commons.wikimedia.org/wiki/File:Gnocchi_Salsiccia_-_Giuseppes_2026-08-17.jpg)) | Andy Li | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| `dishes/swedish.webp` | Swedish meatballs ([source](https://commons.wikimedia.org/wiki/File:K%C3%B6ttbullar_och_potatismos_fr%C3%A5n_Cronwalls_gatuk%C3%B6k_i_Falk%C3%B6ping_8579.jpg)) | Gunnar Creutz | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `dishes/udon.webp` | Yaki udon ([source](https://commons.wikimedia.org/wiki/File:Yaki-udon.jpg)) | Blue Lotus | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| `dishes/tinga.webp` | Chicken tinga tacos ([source](https://commons.wikimedia.org/wiki/File:El_Pavo_Real_Lunch_Chicken_Tinga_Tacos.jpg)) | Infrogmation of New Orleans | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |

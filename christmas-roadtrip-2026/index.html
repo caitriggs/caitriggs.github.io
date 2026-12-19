@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -146,25 +147,7 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;letter-spacing:-.02em;font-
 .sec{margin:0 0 20px;color:var(--mute);max-width:46em}
 
 /* ---------- where we're sleeping ---------- */
-.sites{padding-top:0}
-.sites table{width:100%;border-collapse:collapse;background:var(--card);box-shadow:var(--lift);font-size:14.5px;line-height:1.45}
-.sites th{text-align:left;font:800 13px/1.3 Overpass,system-ui,sans-serif;color:var(--mute);padding:12px 12px 10px;background:var(--tint);border-bottom:2px solid var(--line)}
-.sites td{padding:10px 12px;vertical-align:top;border-bottom:1.5px dashed var(--line)}
-.sites tr.d td:first-child{box-shadow:inset 6px 0 0 var(--down)}
-.sites tr.b td:first-child{box-shadow:inset 6px 0 0 var(--back)}
-.sites td:first-child{padding-left:18px;white-space:nowrap}
-.sites td a{display:block;min-height:44px;font:800 15px/1.3 Overpass,system-ui,sans-serif;text-decoration:none}
-.sites td a:hover{text-decoration:underline;text-underline-offset:3px}
-.sites .sub{display:block;margin-top:2px;font:400 13.5px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--mute)}
-.sites .site{font-weight:700}
-.sites .thumbwrap{position:relative;display:block;width:min(100%,168px);margin:14px 0 9px;transform:rotate(-1.2deg)}
-.sites tr:nth-child(even) .thumbwrap{transform:rotate(1.1deg)}
-.sites .thumb{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--tint);border:4px solid #fff;box-shadow:1px 2px 0 rgba(84,60,32,.14),0 5px 9px -5px rgba(60,40,20,.45)}
-.sites .tack{position:absolute;z-index:1;top:-17px;left:calc(50% - 12px);width:24px;height:30px;overflow:visible;pointer-events:none}
-@media screen and (max-width:899px){.sites .thumbwrap{width:min(100%,280px)}}
-.proof{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:6px;padding:0 14px;border-radius:999px;border:2px solid currentColor;background:var(--card);color:var(--ink);font:800 13.5px Overpass,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
-.sites tr.d .proof{color:var(--down)}.sites tr.b .proof{color:var(--back)}
-.proof:hover,.proofgo:hover{text-decoration:underline;text-underline-offset:3px}
+.proofgo:hover{text-decoration:underline;text-underline-offset:3px}
 .proofgo{margin-left:8px;cursor:pointer}
 .resdlg{width:min(680px,calc(100vw - 32px));max-height:min(88vh,900px);padding:0;border:0;border-radius:6px;background:var(--card);color:var(--ink);box-shadow:0 18px 50px rgba(35,29,22,.35)}
 .resdlg::backdrop{background:rgba(35,29,22,.55)}
@@ -187,21 +170,6 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;letter-spacing:-.02em;font-
 .resbody{margin:0;padding:14px 16px;background:#fff;border:1.5px solid var(--line);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink)}
 .resatt{margin:10px 0 0;font-size:14px;color:var(--mute)}
 .resacts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
-.sites .ln{display:block}
-.sites .ln+.ln{margin-top:4px}
-@media screen and (max-width:899px){
- .sites table{background:none;box-shadow:none}
- .sites thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- .sites table,.sites tbody,.sites tr{display:block}
- .sites tr{margin:0 0 14px;padding:8px 0;background:var(--card);box-shadow:var(--lift);border-radius:4px}
- .sites tr.d{box-shadow:inset 6px 0 0 var(--down),var(--lift)}
- .sites tr.b{box-shadow:inset 6px 0 0 var(--back),var(--lift)}
- .sites td,.sites td:first-child{display:grid;grid-template-columns:96px minmax(0,1fr);gap:2px 12px;padding:5px 14px 5px 20px;border:0;box-shadow:none;white-space:normal}
- .sites td>*{grid-column:2}
- .sites .thumb{margin-top:4px}
- .sites td::before{content:attr(data-label);font:800 12.5px/1.6 Overpass,system-ui,sans-serif;color:var(--mute)}
- .sites td a{min-height:44px}
-}
 
 /* ---------- night cards ---------- */
 .leghead{display:flex;align-items:center;gap:14px;margin-top:10px}
@@ -319,26 +287,72 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
 .mcard details li+li{margin-top:3px}
 .mbreak{margin-top:12px;padding:10px 12px;border-radius:6px;background:#eef4f6;font-size:14.5px}
 .mbreak b{font-weight:800}
-.shopwrap{margin-top:30px;padding:20px 20px 16px;border-radius:3px;background:var(--card);box-shadow:var(--lift)}
-.shophead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:6px}
-.shophead h3{margin:0;font-size:20px;font-weight:800;flex:1 1 auto}
-.shopcount{font:700 14px Overpass,system-ui,sans-serif;color:var(--mute)}
-.shopclear{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 13.5px Overpass,system-ui,sans-serif;cursor:pointer}
-.shopwhere{margin:0 0 14px;font-size:14.5px;color:var(--mute)}
-.shopcols{columns:3 270px;column-gap:28px}
-.shopgrp{break-inside:avoid;margin:0 0 16px}
-.shopgrp h4{margin:0 0 4px;font:800 13.5px Overpass,system-ui,sans-serif;color:var(--down);letter-spacing:.04em;text-transform:uppercase}
-.shopgrp ul{margin:0;padding:0;list-style:none}
-.shopgrp label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;min-height:44px;padding:6px 0;font-size:15px;line-height:1.35;cursor:pointer;border-bottom:1px dashed var(--line)}
-.shopgrp input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--back)}
-.shopgrp .q{font-weight:700}
-.shopgrp .for{display:block;font-size:13px;color:var(--mute)}
-.shopgrp input:checked+span{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--mute)}
 .ksafe{margin-top:6px}
+.nightbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:6px 0 4px}
+.nightbar p{flex:1 1 300px;margin:0;font-size:14.5px;color:var(--mute)}
+.expandall{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 14px Overpass,system-ui,sans-serif;cursor:pointer}
+html:not(.js) .nightbar,html:not(.js) .chev{display:none}
+.ntoggle{display:block;width:100%;min-height:44px;padding:5px 0;margin:-5px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;line-height:inherit}
+.nw{white-space:nowrap}
+.ntoggle:focus-visible{outline:3px solid var(--back);outline-offset:3px;border-radius:2px}
+.ntoggle:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.chev{display:inline-block;width:.42em;height:.42em;margin:0 0 .16em .4em;border-right:3px solid var(--leg);border-bottom:3px solid var(--leg);transform:rotate(45deg);vertical-align:middle}
+.ntoggle[aria-expanded="true"] .chev{transform:rotate(-135deg);margin-bottom:-.08em}
+.night h3.cg{min-height:0}
+.nacts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px}
+.pinbtn,.pinopen{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--leg);background:var(--card);color:var(--leg);font:800 13.5px Overpass,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.pinbtn::before{content:"";width:12px;height:12px;margin-right:7px;border-radius:50% 50% 50% 0;background:var(--leg);transform:rotate(-45deg)}
+.pinbtn:hover,.pinopen:hover{text-decoration:underline;text-underline-offset:3px}
+.pinmsg{font-size:13.5px;color:var(--mute)}
+.night .snap::before{display:none}
+.night .snap .tack{position:absolute;z-index:2;top:-16px;left:calc(50% - 12px);width:24px;height:30px;overflow:visible;pointer-events:none}
+@media screen{
+ .js .night.closed{grid-template-columns:var(--ph,184px) minmax(0,1fr);grid-template-areas:"ph dt" "ph main";align-items:start;row-gap:6px;padding-top:20px;padding-bottom:18px}
+ .js .night.closed .date{display:contents}
+ .js .night.closed .dtxt{grid-area:dt;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+ .js .night.closed .date .dd{font-size:24px}
+ .js .night.closed .date .dw,.js .night.closed .date .nn{margin:0;font-size:13.5px}
+ .js .night.closed .card-pin{display:none}
+ .js .night.closed .snap{grid-area:ph;width:auto;margin:6px 0 0;flex:none;cursor:pointer}
+ .js .night.closed .snap figcaption{display:none}
+ .js .night.closed .nmain{grid-area:main;min-width:0}
+ .js .night.closed .top{margin-bottom:0}
+ .js .night.closed .nbody{display:none}
+}
+@media screen and (max-width:759px){
+ .js .night.closed{--ph:104px;column-gap:14px;padding-left:20px;padding-right:14px}
+ .js .night.closed .shield{display:none}
+ .js .night.closed .top{grid-template-columns:minmax(0,1fr)}
+ .js .night.closed .stk{display:none}
+ .js .night.closed .snap{padding:4px 4px 3px}
+ .js .night.closed .snap .tack{top:-12px;left:calc(50% - 9px);width:18px;height:23px}
+ .js .night.closed .cg{font-size:18px}
+ .js .night.closed .where{font-size:14px}
+ .pinbtn,.pinopen{padding:0 12px}
+ .pinbtn .wide{display:none}
+}
+.fuel{margin:10px 0 0;padding:8px 12px;border-left:4px solid #c43d2b;background:#fdf0ec;border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.45}
+.fuel b{font-weight:800}
+.tel{white-space:nowrap;color:inherit}
+.mphoto{margin:-18px -18px 14px;border-radius:3px 3px 0 0;overflow:hidden;background:var(--tint)}
+.mphoto img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.mphoto figcaption{padding:5px 12px 0;font:400 12px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--mute);background:var(--card)}
+.mphoto figcaption a{color:inherit}
+.mingh{margin:4px 0 4px;font:800 14.5px Overpass,system-ui,sans-serif}
+.ming{margin:0 0 10px;padding-left:20px;font-size:14.5px}
+.ming li+li{margin-top:3px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.quick a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 14px Overpass,system-ui,sans-serif;text-decoration:none}
+.quick a.qd{border-color:var(--down);color:var(--down)}.quick a.qb{border-color:var(--back);color:var(--back)}
+.quick a:hover{text-decoration:underline;text-underline-offset:3px}
+.leghead,#prep,#bean,#kitchen,#sources{scroll-margin-top:78px}
+.drive{margin:6px 0 0;font-size:14.5px;line-height:1.45}
+.drive b{font-weight:800}
 @media print{
  :root{--paper:#fff;--card:#fff;--kraft:#fff}
  body{font-size:11pt;background:#fff;color:#000}
- .nav,.go,.stk,.hs,.tape,.deco,.pins,.card-pin,.slot,.snap,.maplinks,.reel,.reelnav,.thumbwrap,.proof,.resdlg,.shopclear{display:none!important}
+ .nav,.go,.stk,.hs,.tape,.deco,.pins,.card-pin,.slot,.snap,.maplinks,.reel,.reelnav,.resdlg,.nacts,.nightbar,.chev,.mphoto,.quick{display:none!important}
+ .night .nbody{display:block!important}
  .heroband{background:#fff!important;padding-top:12px}
  .heroband::before{display:none}
  .lift{filter:none}.torn,.torn-t,.pins{-webkit-mask:none;mask:none}
@@ -367,14 +381,6 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
  .night::before{width:4px}
  .prep>div,.facts,.note{background:#f4f2ea}
  .src li a{padding-block:2px}
- .sites{padding-top:6px}
- .sites table{box-shadow:none;border:1px solid #d8d2c4;font-size:9pt}
- .sites th{font-size:8.5pt;padding:5px 6px}
- .sites td{padding:5px 6px}
- .sites td:first-child{padding-left:10px}
- .sites td a{min-height:0;font-size:9.5pt}
- .sites .sub{font-size:8.5pt}
- .sites tr{break-inside:avoid}
  a{text-decoration:none}
  h2{break-after:avoid}
  .route{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}
@@ -775,6 +781,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
    <span class="slot" aria-hidden="true"></span>
    <h1>Seattle to <span class="hl">Lost Dutchman</span> and back, towing the Bean</h1>
    <p class="lede">Dec 18 2026 – Jan 2 2027. Inland and off the interstates on the way down, Pacific Coast on the way back. Every night is booked or first-come, and every site is listed by loop and number.</p>
+   <nav class="quick" aria-label="Jump to a section"><a class="qd" href="#way-down">The way down</a><a class="qb" href="#way-back">The way back</a><a href="#kitchen">Camp kitchen</a><a href="#prep">Before you roll</a><a href="#bean">The Bean</a></nav>
    </div></div>
    <svg class="stk st-trailer" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-trailer"/></g></svg>
   </div>
@@ -828,7 +835,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
 </section>
 
 <nav class="nav" aria-label="Jump to a night"><div class="in" id="navin">
- <a href="#bean">Bean</a><a href="#kitchen">Kitchen</a><a href="#sites">Sites</a><a class="d" href="#d1218">Fri 12/18</a><a class="d" href="#d1219">Sat 12/19</a><a class="d" href="#d1220">Sun 12/20</a><a class="d" href="#d1221">Mon 12/21</a><a class="d" href="#d1222">Tue 12/22</a><a class="d" href="#d1223">Wed 12/23</a><a class="d" href="#d1224">12/24–26</a><a class="b" href="#d1227">Sun 12/27</a><a class="b" href="#d1228">Mon 12/28</a><a class="b" href="#d1229">Tue 12/29</a><a class="b" href="#d1230">Wed 12/30</a><a class="b" href="#d1231">Thu 12/31</a><a class="b" href="#d0101">Fri 1/1</a><a class="b" href="#d0102">Sat 1/2</a><a href="#sources">Sources</a>
+ <a href="#bean">Bean</a><a class="d" href="#d1218">Fri 12/18</a><a class="d" href="#d1219">Sat 12/19</a><a class="d" href="#d1220">Sun 12/20</a><a class="d" href="#d1221">Mon 12/21</a><a class="d" href="#d1222">Tue 12/22</a><a class="d" href="#d1223">Wed 12/23</a><a class="d" href="#d1224">12/24–26</a><a class="b" href="#d1227">Sun 12/27</a><a class="b" href="#d1228">Mon 12/28</a><a class="b" href="#d1229">Tue 12/29</a><a class="b" href="#d1230">Wed 12/30</a><a class="b" href="#d1231">Thu 12/31</a><a class="b" href="#d0101">Fri 1/1</a><a class="b" href="#d0102">Sat 1/2</a><a href="#sources">Sources</a><a href="#kitchen">Kitchen</a>
 </div></nav>
 
 <section class="band" id="prep">
@@ -840,6 +847,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
    <div><h3>Power and water</h3><p>Plugged in: 12/18, 12/21, 12/22, 12/23, 12/24–26 and 1/1. Dry camping: 12/19–20 and 12/27–12/31.</p><p style="margin-top:8px">Before Dec 18, ask the RVShare host if the Bean's battery charges through the 7-pin while you drive. That decides how hard you run the electric cooler on the coast leg. Leave Lost Dutchman with full water. Indian Cove has none at the sites.</p></div>
    <div><h3>Passes and chains</h3><ul><li>Carry both chain sets. Oregon and California chain controls can require chains on a braked trailer axle too.</li><li>Check passes the morning of: <a href="https://www.tripcheck.com">TripCheck</a> (OR), <a href="https://www.nvroads.com">NVroads</a>, <a href="https://udottraffic.utah.gov">UDOT</a>, <a href="https://az511.gov">AZ511</a>, <a href="https://quickmap.dot.ca.gov">QuickMap</a> (CA).</li><li>On two-lane highways, California law says pull over when five or more cars are stacked behind you.</li></ul></div>
    <div><h3>Check-in paperwork</h3><ul><li>All confirmations went to caitriggs@gmail.com. Screenshot them; service is thin on US-50 and in Big Sur.</li><li>Zion and Dead Horse Ranch both ask the person on the reservation for photo ID.</li><li>Nevada booked your WA plate. If you switch tow vehicles, update it.</li></ul></div>
+   <div><h3>Fuel while towing</h3><ul><li>Plan on less than 250 miles a tank. From Burns to Ely, fill whenever you&rsquo;re near half.</li><li>Must-fill stops: Bend and Burns (12/19). Fields or Denio, then Winnemucca and Battle Mountain (12/20). Eureka and Ely (12/21). Panaca (12/22).</li><li>Small-town pumps keep store hours and can be pay-inside only. Fields Station: <a class="tel" href="tel:+15414952275">541-495-2275</a>.</li><li>A full 5-gallon can adds roughly 50–75 towing miles. Worth it for 12/20.</li></ul></div>
   </div>
  </div>
 </section>
@@ -872,134 +880,26 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
  </div>
 </section>
 
-<section class="band kitchen" id="kitchen" aria-labelledby="kitchen-h">
- <div class="wrap">
-  <div class="secthead"><h2 id="kitchen-h">Camp kitchen: the way down</h2><span class="hs" aria-hidden="true"><svg class="stk " style="--r:-6deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-coffee"/></g></svg><svg class="stk " style="--r:8deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-smore"/></g></svg></span></div>
-  <p class="sec">Six dinners and six light breakfasts for two, Dec 18 to Christmas Eve morning, cooked in the Bean&rsquo;s galley and the wok. No shrimp and no raw tomatoes anywhere. Each recipe links to its source, scaled and adapted for camp.</p>
-  <div class="kplan">
-   <div><h3>One shop</h3><p>Fred Meyer, 3300 E Portland Rd in Newberg, a few minutes from the Bean pickup. The list below covers all six dinners and breakfasts. Smith&rsquo;s (Nevada, Utah) and Fry&rsquo;s (Arizona) are the same Kroger family if you need to top up.</p></div>
-   <div><h3>Cooler plan</h3><ul><li>Fridge: the fresh chicken, flank steak, sausage, bacon, salmon, dairy and greens.</li><li>Cooler with both bags of ice: the frozen meatballs and frozen thighs. Nights are below freezing from 12/20, so keep it latched outside after dark.</li><li>Move the meatballs to the fridge the morning of 12/20 and the thighs the morning of 12/22.</li></ul></div>
-   <div><h3>Water and timing</h3><ul><li>The dry nights (12/19, 12/20) use ready rice and gnocchi that cook in their own sauce.</li><li>Marinate the butter chicken right after shopping.</li><li>Bag the other half of the crushed tomatoes for the 23rd. Opened canned tomatoes keep 5–7 days cold.</li></ul></div>
-  </div>
-  <div class="menugrid">
-   <article class="mcard" id="m-d1218" aria-labelledby="mh-d1218">
-    <p class="mwhen">Fri 12/18 · Cove Palisades · plugged in</p>
-    <h3 id="mh-d1218">Butter chicken with garlic naan</h3>
-    <ul class="mtags" aria-label="Notes"><li>Indian</li><li>45 min + marinate</li><li>Two burners</li></ul>
-    <p class="msrc">Recipe: <a href="https://cafedelites.com/butter-chicken/">Cafe Delites, Butter Chicken</a>. Halved for two, and no blender: chop the onion fine instead.</p>
-    <details><summary>Ingredients for two</summary><ul><li>1 lb boneless skinless chicken thighs, bite-size</li><li>Marinade: ¼ cup plain Greek yogurt, 2 cloves garlic, 1½ tsp grated ginger, 1 tsp garam masala, ½ tsp turmeric, ½ tsp cumin, ½ tsp paprika + a pinch of cayenne, ½ tsp salt</li><li>Sauce: 1 tbsp oil, 1 tbsp butter, 1 small onion (finely chopped), 2 cloves garlic, 1½ tsp ginger, ¾ tsp cumin, ¾ tsp garam masala, ½ tsp coriander</li><li>Half a 14.5 oz can crushed tomatoes, ½ tsp paprika + pinch of cayenne, ½ tsp salt</li><li>½ cup heavy cream, 1½ tsp brown sugar</li><li>To serve: 2 garlic naan, 1 pouch ready basmati rice, cilantro</li></ul></details>
-    <details><summary>Camp method</summary><ol><li>Right after shopping, toss the chicken with the marinade in a zip bag and keep it in the fridge (30 min to all day).</li><li>Sear the chicken in batches in the frypan, about 3 min a side. Set aside.</li><li>Butter, then the onion for 6 min. Garlic and ginger 1 min, then the dry spices for 20 seconds.</li><li>Add half the can of tomatoes, the chili and salt. Simmer 10–15 min until thick and brick red. Bag the other half for the 23rd.</li><li>Stir in the cream and sugar, add the chicken and juices, and simmer 8–10 min until cooked through.</li><li>Warm the naan in a dry pan, about 1 min a side, and heat the rice pouch.</li></ol></details>
-    <p class="mbreak"><b>Sat 12/19 breakfast:</b> Greek yogurt parfaits with granola, blueberries and honey, plus French press coffee.</p>
-   </article>
-   <article class="mcard" id="m-d1219" aria-labelledby="mh-d1219">
-    <p class="mwhen">Sat 12/19 · Page Springs · dry camp</p>
-    <h3 id="mh-d1219">Mongolian beef with scallions</h3>
-    <ul class="mtags" aria-label="Notes"><li>Chinese-American</li><li class="wok">Wok</li><li>25 min + 1 hr marinade</li><li>Low water</li></ul>
-    <p class="msrc">Recipe: <a href="https://thewoksoflife.com/2015/07/mongolian-beef-recipe/">The Woks of Life, Mongolian Beef</a>. The full 1 lb recipe makes dinner for two. Less frying oil, and the optional wine, baking soda and dark soy are skipped.</p>
-    <details><summary>Ingredients for two</summary><ul><li>1 lb flank steak, sliced ¼ in thick against the grain</li><li>Marinade: 2 tsp oil, 1 tsp soy sauce, 1 tbsp cornstarch, 1 tbsp water</li><li>Sauce: ¼ cup light brown sugar dissolved in ¾ cup hot water, ¼ cup soy sauce</li><li>½ cup cornstarch for coating, ⅓ cup neutral oil for searing</li><li>1 tsp ginger, 3 cloves garlic, 4 scallions (whites and greens split, 2 in long), pinch of red pepper flakes</li><li>Slurry: 1½ tbsp cornstarch + 2 tbsp water</li><li>1 pouch ready jasmine rice</li></ul></details>
-    <details><summary>Camp method</summary><ol><li>Marinate the beef for an hour while you set up camp.</li><li>Mix the sauce. Toss the beef in the ½ cup cornstarch.</li><li>Wok on high with the oil. Sear the beef in 2 batches, about 1 min a side, until crisp. Plate it.</li><li>Pour off all but 1 tbsp oil into an empty can. Ginger and chili 15 seconds, garlic and scallion whites 15 seconds, then the sauce.</li><li>Simmer 2 min, stir in the slurry until it coats a spoon, then toss the beef and scallion greens back in for 30 seconds.</li><li>Heat the rice pouch in the frypan. No pot of water tonight.</li></ol></details>
-    <p class="mbreak"><b>Sun 12/20 breakfast (out by 8):</b> instant oatmeal with banana, brown sugar and a spoon of peanut butter.</p>
-   </article>
-   <article class="mcard" id="m-d1220" aria-labelledby="mh-d1220">
-    <p class="mwhen">Sun 12/20 · Spencer Hot Springs · no water, 22°</p>
-    <h3 id="mh-d1220">Skillet gnocchi with chicken sausage and kale</h3>
-    <ul class="mtags" aria-label="Notes"><li>Italian-American</li><li class="wok">One pan (wok works)</li><li>30 min</li><li>Low water</li></ul>
-    <p class="msrc">Recipe: <a href="https://cravinghomecooked.com/skillet-gnocchi-with-sausage-and-kale/">Craving Home Cooked, Skillet Gnocchi with Sausage and Kale</a>. Precooked chicken sausage instead of raw Italian sausage so it keeps to night 3. About ¾ of the sauce.</p>
-    <details><summary>Ingredients for two</summary><ul><li>1 tbsp olive oil</li><li>12 oz precooked chicken sausage (4 links), sliced into coins</li><li>1 small onion, chopped, and 3 cloves garlic</li><li>1 lb shelf-stable potato gnocchi</li><li>¾ cup chicken broth (¾ tsp Better Than Bouillon in ¾ cup water)</li><li>¾ cup heavy cream</li><li>Salt, pepper, a pinch of red pepper flakes</li><li>3 cups chopped kale</li><li>⅓ cup grated Parmesan</li></ul></details>
-    <details><summary>Camp method</summary><ol><li>Brown the sausage coins in the oil, 4 min.</li><li>Onion 3 min, garlic 30 seconds.</li><li>Add the gnocchi and stir 2 min to coat.</li><li>Pour in the broth and cream, season, and simmer 5–6 min until the gnocchi are tender and the sauce thickens. They cook in the sauce, so no pot of boiling water.</li><li>Stir in the kale for 2–3 min, then the Parmesan off the heat.</li></ol></details>
-    <p class="mbreak"><b>Mon 12/21 breakfast:</b> bacon, egg and cheddar English muffins.</p>
-   </article>
-   <article class="mcard" id="m-d1221" aria-labelledby="mh-d1221">
-    <p class="mwhen">Mon 12/21 · Cathedral Gorge · plugged in, 15°</p>
-    <h3 id="mh-d1221">Swedish meatballs with broccolini and mash</h3>
-    <ul class="mtags" aria-label="Notes"><li>Swedish</li><li>30 min</li><li>Two burners</li></ul>
-    <p class="msrc">Recipe: <a href="https://www.recipetineats.com/swedish-meatballs/">RecipeTin Eats, Swedish Meatballs</a>. Store-bought frozen meatballs, since raw ground meat won’t keep to night 4. The gravy is scaled to them, with cornstarch standing in for the flour.</p>
-    <details><summary>Ingredients for two</summary><ul><li>1 lb fully cooked frozen meatballs, thawed in the fridge</li><li>Gravy: 2 tbsp butter, 1¼ cups broth (1¼ tsp Better Than Bouillon in water) whisked with 1 tbsp cornstarch, ⅓ cup heavy cream, pepper</li><li>1 pouch instant mashed potatoes, made per the package</li><li>1 bunch broccolini, 1 tbsp oil, 1 clove garlic, salt, a squeeze of lime</li><li>Lingonberry jam (or whole-berry cranberry sauce) on the side</li></ul></details>
-    <details><summary>Camp method</summary><ol><li>Start the mash: boil the water the pouch calls for, stir in, cover.</li><li>Melt the butter in the frypan, whisk in the broth and cornstarch, and simmer until it thickens.</li><li>Add the meatballs and keep a lively simmer 8–10 min until hot through. Stir in the cream for 2 min.</li><li>Broccolini in the wok on high with the oil, 3 min. Add a splash of water, cover 2 min, then garlic, salt and lime.</li><li>Plate it IKEA style: mash, meatballs, gravy, a spoon of jam.</li></ol></details>
-    <p class="mbreak"><b>Tue 12/22 breakfast:</b> bagels with cream cheese, smoked salmon, cucumber and thin red onion.</p>
-   </article>
-   <article class="mcard" id="m-d1222" aria-labelledby="mh-d1222">
-    <p class="mwhen">Tue 12/22 · Zion · electric and water</p>
-    <h3 id="mh-d1222">Yaki udon with bacon, cabbage and snow peas</h3>
-    <ul class="mtags" aria-label="Notes"><li>Japanese</li><li class="wok">Wok</li><li>30 min</li></ul>
-    <p class="msrc">Recipe: <a href="https://www.foodnetwork.com/recipes/food-network-kitchen/yaki-udon-4664860">Food Network Kitchen, Yaki Udon</a>. Written for two. Bacon instead of chicken breast because it keeps sealed to night 5 (pork is the classic yaki udon choice). Broth instead of mushroom broth, and no sake.</p>
-    <details><summary>Ingredients for two</summary><ul><li>18–21 oz shelf-stable stir-fry udon (3 packs)</li><li>Sauce: ¼ cup broth, 2 tbsp soy sauce, 1½ tsp sugar, ¼ tsp each salt and pepper</li><li>6 oz thick-cut bacon (about 5 slices), in 1 in pieces</li><li>1–2 tbsp neutral oil</li><li>¼ small green cabbage in 1½ in pieces, 1 carrot sliced thin on an angle, 3 scallions (whites and greens split), 1 cup snow peas, 6 cloves garlic</li></ul></details>
-    <details><summary>Camp method</summary><ol><li>Loosen the udon in hot water for a minute and drain.</li><li>Mix the sauce.</li><li>Wok on high: crisp the bacon 4–5 min, lift it out, and leave about 1 tbsp fat.</li><li>Cabbage, carrot and scallion whites 2 min. Snow peas and garlic 1–2 min. Noodles 30 seconds.</li><li>Add the sauce and bacon and toss 1–2 min until the noodles are glossy. Top with the scallion greens.</li></ol></details>
-    <p class="mbreak"><b>Wed 12/23 breakfast:</b> peanut butter and banana English muffins, clementines.</p>
-   </article>
-   <article class="mcard" id="m-d1223" aria-labelledby="mh-d1223">
-    <p class="mwhen">Wed 12/23 · Dead Horse Ranch · electric and water</p>
-    <h3 id="mh-d1223">Chicken tinga tacos</h3>
-    <ul class="mtags" aria-label="Notes"><li>Mexican</li><li>35 min</li><li>No raw tomato</li></ul>
-    <p class="msrc">Recipe: <a href="https://pinchofyum.com/the-best-chicken-tinga-tacos">Pinch of Yum, The Best Chicken Tinga Tacos</a>. Raw thighs simmered in the sauce instead of rotisserie chicken, no blender, and a little extra for Christmas Eve breakfast.</p>
-    <details><summary>Ingredients for two</summary><ul><li>1¼ lb boneless skinless chicken thighs (from the frozen bag, thawed)</li><li>1 tbsp olive oil, 1 small onion (about 1 cup) chopped, 2 cloves garlic</li><li>1–2 chipotles in adobo, chopped (1 is mild, 2 is medium), plus a spoon of the adobo</li><li>1 tsp dried oregano, ½ tsp cumin, ½ tsp salt</li><li>The saved half can of crushed tomatoes (about ¾ cup), ¼ cup broth + ¼ cup water</li><li>To serve: corn tortillas, 2 avocados, cilantro, ½ cup diced red onion, ¼ cup cotija, shredded cabbage, lime wedges</li></ul></details>
-    <details><summary>Camp method</summary><ol><li>Onion 4 min, garlic 30 seconds, then the chipotle, oregano and cumin for 1 min.</li><li>Add the tomatoes, broth, water and salt. Nestle in the thighs, cover, and simmer 15–18 min until cooked through.</li><li>Shred the chicken in the pan with two forks and simmer uncovered 5 min to thicken.</li><li>Char the tortillas in a dry pan and build the tacos. Save about 1½ cups of tinga for the morning.</li></ol></details>
-    <p class="mbreak"><b>Thu 12/24 breakfast:</b> Christmas Eve breakfast tacos with the leftover tinga, scrambled eggs and cotija.</p>
-   </article>
-  </div>
-  <div class="shopwrap" id="shop">
-   <div class="shophead"><h3>Fred Meyer list</h3><span class="shopcount" id="shopcount" aria-live="polite">0 of 66 in the cart</span><button type="button" class="shopclear" id="shopclear">Clear checks</button></div>
-   <p class="shopwhere">Grouped by department. Checks are saved on this phone, so you can split the list and still see what&rsquo;s left. If the store has a bulk spice aisle, buy just a few spoonfuls of each spice.</p>
-   <div class="shopcols">
-    <div class="shopgrp"><h4>Produce</h4><ul><li><label><input type="checkbox" data-k="yellow-onions"><span>Yellow onions, <span class="q">3 medium</span><span class="for">butter chicken, gnocchi, tinga</span></span></label></li><li><label><input type="checkbox" data-k="red-onion"><span>Red onion, <span class="q">1 small</span><span class="for">tacos, bagels</span></span></label></li><li><label><input type="checkbox" data-k="garlic"><span>Garlic, <span class="q">2 heads (or a jar of minced)</span><span class="for">nearly every dinner</span></span></label></li><li><label><input type="checkbox" data-k="fresh-ginger"><span>Fresh ginger, <span class="q">1 small knob (or a tube of paste)</span><span class="for">butter chicken, Mongolian beef</span></span></label></li><li><label><input type="checkbox" data-k="scallions"><span>Scallions, <span class="q">2 bunches</span><span class="for">Mongolian beef, yaki udon</span></span></label></li><li><label><input type="checkbox" data-k="broccolini"><span>Broccolini, <span class="q">1 bunch</span><span class="for">Swedish meatballs</span></span></label></li><li><label><input type="checkbox" data-k="chopped-kale"><span>Chopped kale, <span class="q">1 bag</span><span class="for">gnocchi</span></span></label></li><li><label><input type="checkbox" data-k="green-cabbage"><span>Green cabbage, <span class="q">1 small head</span><span class="for">yaki udon, taco topping</span></span></label></li><li><label><input type="checkbox" data-k="carrots"><span>Carrots, <span class="q">2</span><span class="for">yaki udon</span></span></label></li><li><label><input type="checkbox" data-k="snow-peas"><span>Snow peas, <span class="q">6–8 oz</span><span class="for">yaki udon</span></span></label></li><li><label><input type="checkbox" data-k="cilantro"><span>Cilantro, <span class="q">1 bunch</span><span class="for">butter chicken, tacos</span></span></label></li><li><label><input type="checkbox" data-k="avocados"><span>Avocados, <span class="q">2, still firm</span><span class="for">tacos on 12/23; they ripen on the way</span></span></label></li><li><label><input type="checkbox" data-k="limes"><span>Limes, <span class="q">2</span><span class="for">tacos, broccolini</span></span></label></li><li><label><input type="checkbox" data-k="cucumber"><span>Cucumber, <span class="q">1</span><span class="for">bagels</span></span></label></li><li><label><input type="checkbox" data-k="bananas"><span>Bananas, <span class="q">1 bunch</span><span class="for">oatmeal, PB muffins</span></span></label></li><li><label><input type="checkbox" data-k="blueberries"><span>Blueberries, <span class="q">1 pint</span><span class="for">parfaits</span></span></label></li><li><label><input type="checkbox" data-k="clementines"><span>Clementines, <span class="q">1 bag</span><span class="for">breakfast and snacks</span></span></label></li></ul></div>
-    <div class="shopgrp"><h4>Meat</h4><ul><li><label><input type="checkbox" data-k="boneless-skinless-chicken-thighs-fresh"><span>Boneless skinless chicken thighs, fresh, <span class="q">1 lb</span><span class="for">butter chicken 12/18</span></span></label></li><li><label><input type="checkbox" data-k="flank-steak"><span>Flank steak, <span class="q">1 lb</span><span class="for">Mongolian beef 12/19</span></span></label></li><li><label><input type="checkbox" data-k="precooked-chicken-sausage"><span>Precooked chicken sausage, <span class="q">12 oz (4 links)</span><span class="for">gnocchi 12/20</span></span></label></li><li><label><input type="checkbox" data-k="thick-cut-bacon"><span>Thick-cut bacon, <span class="q">12–16 oz</span><span class="for">egg muffins 12/21, yaki udon 12/22</span></span></label></li><li><label><input type="checkbox" data-k="smoked-salmon-lox"><span>Smoked salmon (lox), <span class="q">4 oz</span><span class="for">bagels 12/22</span></span></label></li></ul></div>
-    <div class="shopgrp"><h4>Frozen</h4><ul><li><label><input type="checkbox" data-k="fully-cooked-meatballs"><span>Fully cooked meatballs, <span class="q">about 1 lb (smallest bag)</span><span class="for">Swedish meatballs 12/21</span></span></label></li><li><label><input type="checkbox" data-k="boneless-skinless-chicken-thighs-frozen"><span>Boneless skinless chicken thighs, frozen, <span class="q">1½ lb bag</span><span class="for">tinga 12/23</span></span></label></li></ul></div>
-    <div class="shopgrp"><h4>Dairy and eggs</h4><ul><li><label><input type="checkbox" data-k="eggs"><span>Eggs, <span class="q">1 dozen</span><span class="for">egg muffins, breakfast tacos</span></span></label></li><li><label><input type="checkbox" data-k="butter"><span>Butter, <span class="q">1 lb</span><span class="for">butter chicken, gravy, cooking</span></span></label></li><li><label><input type="checkbox" data-k="heavy-cream"><span>Heavy cream, <span class="q">1 pint</span><span class="for">butter chicken, gnocchi, gravy</span></span></label></li><li><label><input type="checkbox" data-k="half-and-half"><span>Half-and-half, <span class="q">1 pint</span><span class="for">coffee</span></span></label></li><li><label><input type="checkbox" data-k="plain-greek-yogurt"><span>Plain Greek yogurt, <span class="q">24–32 oz</span><span class="for">marinade, parfaits</span></span></label></li><li><label><input type="checkbox" data-k="cream-cheese"><span>Cream cheese, <span class="q">8 oz</span><span class="for">bagels</span></span></label></li><li><label><input type="checkbox" data-k="sliced-cheddar"><span>Sliced cheddar, <span class="q">8 oz</span><span class="for">egg muffins</span></span></label></li><li><label><input type="checkbox" data-k="grated-parmesan"><span>Grated Parmesan, <span class="q">5 oz</span><span class="for">gnocchi</span></span></label></li><li><label><input type="checkbox" data-k="cotija"><span>Cotija, <span class="q">1 small block</span><span class="for">tacos</span></span></label></li></ul></div>
-    <div class="shopgrp"><h4>Bakery and bread</h4><ul><li><label><input type="checkbox" data-k="garlic-naan"><span>Garlic naan, <span class="q">1 pack of 2</span><span class="for">butter chicken</span></span></label></li><li><label><input type="checkbox" data-k="bagels"><span>Bagels, <span class="q">1 pack</span><span class="for">12/22 breakfast</span></span></label></li><li><label><input type="checkbox" data-k="english-muffins"><span>English muffins, <span class="q">1 pack of 6</span><span class="for">12/21 and 12/23 breakfast</span></span></label></li><li><label><input type="checkbox" data-k="corn-tortillas"><span>Corn tortillas, <span class="q">1 pack (about 20 small)</span><span class="for">tacos, Christmas Eve breakfast</span></span></label></li></ul></div>
-    <div class="shopgrp"><h4>Rice, noodles and international</h4><ul><li><label><input type="checkbox" data-k="ready-rice-pouches"><span>Ready rice pouches, <span class="q">1 basmati, 1 jasmine, 1 spare</span><span class="for">butter chicken, Mongolian beef</span></span></label></li><li><label><input type="checkbox" data-k="shelf-stable-potato-gnocchi"><span>Shelf-stable potato gnocchi, <span class="q">1 lb</span><span class="for">12/20</span></span></label></li><li><label><input type="checkbox" data-k="shelf-stable-stir-fry-udon"><span>Shelf-stable stir-fry udon, <span class="q">3 packs (18–21 oz)</span><span class="for">12/22</span></span></label></li><li><label><input type="checkbox" data-k="instant-mashed-potatoes"><span>Instant mashed potatoes, <span class="q">1 pouch</span><span class="for">12/21</span></span></label></li><li><label><input type="checkbox" data-k="soy-sauce"><span>Soy sauce, <span class="q">1 bottle</span><span class="for">Mongolian beef, yaki udon</span></span></label></li><li><label><input type="checkbox" data-k="chipotle-peppers-in-adobo"><span>Chipotle peppers in adobo, <span class="q">1 can (7 oz)</span><span class="for">tinga</span></span></label></li><li><label><input type="checkbox" data-k="lingonberry-jam"><span>Lingonberry jam, <span class="q">1 jar (or whole-berry cranberry sauce)</span><span class="for">Swedish meatballs</span></span></label></li></ul></div>
-    <div class="shopgrp"><h4>Canned and broth</h4><ul><li><label><input type="checkbox" data-k="crushed-tomatoes"><span>Crushed tomatoes, <span class="q">1 can (14.5 oz)</span><span class="for">half for butter chicken, half for tinga</span></span></label></li><li><label><input type="checkbox" data-k="better-than-bouillon-roasted-chicken"><span>Better Than Bouillon, roasted chicken, <span class="q">1 jar</span><span class="for">gnocchi, gravy, udon, tinga</span></span></label></li></ul></div>
-    <div class="shopgrp"><h4>Baking and spices</h4><ul><li><label><input type="checkbox" data-k="cornstarch"><span>Cornstarch, <span class="q">1 box</span><span class="for">Mongolian beef, gravy</span></span></label></li><li><label><input type="checkbox" data-k="light-brown-sugar"><span>Light brown sugar, <span class="q">1 lb</span><span class="for">Mongolian beef, oatmeal, sauces</span></span></label></li><li><label><input type="checkbox" data-k="garam-masala"><span>Garam masala, <span class="q">1 jar</span><span class="for">butter chicken</span></span></label></li><li><label><input type="checkbox" data-k="ground-turmeric"><span>Ground turmeric, <span class="q">1 jar</span><span class="for">butter chicken</span></span></label></li><li><label><input type="checkbox" data-k="ground-cumin"><span>Ground cumin, <span class="q">1 jar</span><span class="for">butter chicken, tinga</span></span></label></li><li><label><input type="checkbox" data-k="ground-coriander"><span>Ground coriander, <span class="q">1 jar</span><span class="for">butter chicken</span></span></label></li><li><label><input type="checkbox" data-k="paprika-and-cayenne"><span>Paprika and cayenne, <span class="q">1 jar each (or Kashmiri chili powder)</span><span class="for">butter chicken</span></span></label></li><li><label><input type="checkbox" data-k="dried-oregano"><span>Dried oregano, <span class="q">1 jar</span><span class="for">tinga</span></span></label></li><li><label><input type="checkbox" data-k="red-pepper-flakes"><span>Red pepper flakes, <span class="q">optional</span><span class="for">gnocchi, Mongolian beef</span></span></label></li><li><label><input type="checkbox" data-k="neutral-oil"><span>Neutral oil, <span class="q">1 bottle</span><span class="for">searing and stir-fries</span></span></label></li><li><label><input type="checkbox" data-k="olive-oil-kosher-salt-black-pepper"><span>Olive oil, kosher salt, black pepper, <span class="q">skip if packed</span><span class="for">everything</span></span></label></li></ul></div>
-    <div class="shopgrp"><h4>Breakfast and coffee</h4><ul><li><label><input type="checkbox" data-k="granola"><span>Granola, <span class="q">1 bag</span><span class="for">parfaits</span></span></label></li><li><label><input type="checkbox" data-k="instant-oatmeal"><span>Instant oatmeal, <span class="q">1 box of packets</span><span class="for">12/20</span></span></label></li><li><label><input type="checkbox" data-k="peanut-butter"><span>Peanut butter, <span class="q">1 jar</span><span class="for">oatmeal, PB muffins</span></span></label></li><li><label><input type="checkbox" data-k="honey"><span>Honey, <span class="q">1 small bottle</span><span class="for">parfaits</span></span></label></li><li><label><input type="checkbox" data-k="ground-coffee-coarse"><span>Ground coffee, coarse, <span class="q">12 oz</span><span class="for">French press</span></span></label></li><li><label><input type="checkbox" data-k="hot-cocoa-packets"><span>Hot cocoa packets, <span class="q">optional</span><span class="for">the 15° nights</span></span></label></li></ul></div>
-    <div class="shopgrp"><h4>Camp extras</h4><ul><li><label><input type="checkbox" data-k="bagged-ice"><span>Bagged ice, <span class="q">2 bags</span><span class="for">cooler</span></span></label></li><li><label><input type="checkbox" data-k="gallon-zip-top-bags"><span>Gallon zip-top bags, <span class="q">1 box</span><span class="for">marinade, saved tomatoes, leftovers</span></span></label></li><li><label><input type="checkbox" data-k="foil-and-paper-towels"><span>Foil and paper towels, <span class="q">1 each</span></span></label></li></ul></div>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="band sites" id="sites" aria-labelledby="sites-h">
- <div class="wrap">
-  <div class="secthead"><h2 id="sites-h">Where we&rsquo;re sleeping</h2></div>
-  <p class="sec">Every night&rsquo;s loop and site in one place, copied from the cards below. Tap a night to jump to its card. Photo credits are on each night&rsquo;s card. Show proof opens the booking&rsquo;s confirmation email, behind the trip passphrase.</p>
-  <table>
-   <thead><tr><th scope="col">Night</th><th scope="col">Where</th><th scope="col">Loop and site</th><th scope="col">Booking</th><th scope="col">Arrival</th><th scope="col">Cost</th><th scope="col">Hookups</th></tr></thead>
-   <tbody>
-    <tr class="d"><td data-label="Night"><a href="#d1218">Fri 12/18<span class="sub">Night 1</span></a></td><td data-label="Where"><span class="thumbwrap"><img class="thumb" src="photos/cove-palisades.webp" width="720" height="540" loading="lazy" decoding="async" alt=""><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#c8382b"><use href="#tack"/></svg></span><b>Crooked River Campground, Cove Palisades State Park</b><span class="sub">Culver, Oregon</span></td><td data-label="Loop and site"><span class="site">E Loop, site E57</span></td><td data-label="Booking">Booked<button class="proof" type="button" data-night="d1218" aria-haspopup="dialog">Show proof</button></td><td data-label="Arrival"><span class="ln">Check in / out: 4 pm / 1 pm</span></td><td data-label="Cost">$66 + $10 reservation fee</td><td data-label="Hookups">50-amp electric + water. 48-ft paved back-in</td></tr>
-    <tr class="d"><td data-label="Night"><a href="#d1219">Sat 12/19<span class="sub">Night 2</span></a></td><td data-label="Where"><span class="thumbwrap"><img class="thumb" src="photos/page-springs.webp" width="720" height="540" loading="lazy" decoding="async" alt=""><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#2f6fb0"><use href="#tack"/></svg></span><b>Page Springs Campground</b><span class="sub">Frenchglen, Oregon</span></td><td data-label="Loop and site"><span class="site">First-come, any of 36 sites</span></td><td data-label="Booking">BLM</td><td data-label="Arrival"><span class="ln">Arrive by: Aim for 2–3 pm. It's a Saturday</span></td><td data-label="Cost">$16 per night at the kiosk: cash, check or Scan-and-Pay</td><td data-label="Hookups">None. Drinking water listed but may be off in winter: arrive full</td></tr>
-    <tr class="d"><td data-label="Night"><a href="#d1220">Sun 12/20<span class="sub">Night 3</span></a></td><td data-label="Where"><span class="thumbwrap"><img class="thumb" src="photos/spencer-hot-springs.webp" width="720" height="540" loading="lazy" decoding="async" alt=""><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#e3a31f"><use href="#tack"/></svg></span><b>Spencer Hot Springs</b><span class="sub">near Austin, Nevada</span></td><td data-label="Loop and site"><span class="site">Dispersed, pick a flat spot</span></td><td data-label="Booking">BLM</td><td data-label="Arrival"><span class="ln">Leave by: 8 am from Page Springs so you set up in daylight</span></td><td data-label="Cost">Free, open 24/7</td><td data-label="Hookups">None. Fill water and fuel in Winnemucca or Austin</td></tr>
-    <tr class="d"><td data-label="Night"><a href="#d1221">Mon 12/21<span class="sub">Night 4</span></a></td><td data-label="Where"><span class="thumbwrap"><img class="thumb" src="photos/cathedral-gorge.webp" width="720" height="540" loading="lazy" decoding="async" alt=""><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#2f8a5b"><use href="#tack"/></svg></span><b>Cathedral Gorge State Park</b><span class="sub">Panaca, Nevada</span></td><td data-label="Loop and site"><span class="site">Loop 1, site #23</span></td><td data-label="Booking">Booked<button class="proof" type="button" data-night="d1221" aria-haspopup="dialog">Show proof</button></td><td data-label="Arrival"><span class="ln">Check in / out: 2 pm / 11 am. Quiet 10 pm–7 am, no generators</span></td><td data-label="Cost">$35 all-in (site, power, day use, out-of-state fee)</td><td data-label="Hookups">Electric at the site. Showers and restrooms nearby; potable water is seasonal, so arrive full</td></tr>
-    <tr class="d"><td data-label="Night"><a href="#d1222">Tue 12/22<span class="sub">Night 5</span></a></td><td data-label="Where"><span class="thumbwrap"><img class="thumb" src="photos/zion-watchman.webp" width="720" height="540" loading="lazy" decoding="async" alt=""><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#8a3fa0"><use href="#tack"/></svg></span><b>Watchman Campground, Zion National Park</b><span class="sub">Springdale, Utah</span></td><td data-label="Loop and site"><span class="site">Loop B, site B047</span></td><td data-label="Booking">Booked<button class="proof" type="button" data-night="d1222" aria-haspopup="dialog">Show proof</button></td><td data-label="Arrival"><span class="ln">Check in: The person on the booking shows photo ID</span></td><td data-label="Cost">$45</td><td data-label="Hookups">Electric + water</td></tr>
-    <tr class="d"><td data-label="Night"><a href="#d1223">Wed 12/23<span class="sub">Night 6</span></a></td><td data-label="Where"><span class="thumbwrap"><img class="thumb" src="photos/dead-horse-ranch.webp" width="720" height="540" loading="lazy" decoding="async" alt=""><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#c8382b"><use href="#tack"/></svg></span><b>Dead Horse Ranch State Park</b><span class="sub">Cottonwood, Arizona</span></td><td data-label="Loop and site"><span class="site">Quail Loop, site #03</span></td><td data-label="Booking">Booked<button class="proof" type="button" data-night="d1223" aria-haspopup="dialog">Show proof</button></td><td data-label="Arrival"><span class="ln">Check in / out: 2 pm / noon (strict). Quiet 10 pm–8 am</span></td><td data-label="Cost">$53.60</td><td data-label="Hookups">Electric (20/30/50) + water. 82-ft paved pull-through, shaded</td></tr>
-    <tr class="d"><td data-label="Night"><a href="#d1224">12/24–26<span class="sub">Nights 7–9</span></a></td><td data-label="Where"><span class="thumbwrap"><img class="thumb" src="photos/lost-dutchman.webp" width="720" height="540" loading="lazy" decoding="async" alt=""><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#2f6fb0"><use href="#tack"/></svg></span><b>Lost Dutchman State Park</b><span class="sub">Apache Junction, Arizona</span></td><td data-label="Loop and site"><span class="site">Your booked site, near Mom and Dad</span><span class="sub">Site number is on your confirmation</span></td><td data-label="Booking">Christmas base</td><td data-label="Arrival"><span class="ln">Gate: 4 am – 10 pm. Visitor center closed Christmas Day</span></td><td data-label="Cost">—</td><td data-label="Hookups">Electric + water. The dump station is closed to the public</td></tr>
-    <tr class="b"><td data-label="Night"><a href="#d1227">Sun 12/27<span class="sub">Night 10</span></a></td><td data-label="Where"><span class="thumbwrap"><img class="thumb" src="photos/indian-cove.webp" width="720" height="540" loading="lazy" decoding="async" alt=""><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#e3a31f"><use href="#tack"/></svg></span><b>Indian Cove Campground, Joshua Tree National Park</b><span class="sub">Twentynine Palms, California</span></td><td data-label="Loop and site"><span class="site">Site 053</span><span class="sub">Trailer max 25 ft, double driveway, boulders at the back door</span></td><td data-label="Booking">Booked<button class="proof" type="button" data-night="d1227" aria-haspopup="dialog">Show proof</button></td><td data-label="Arrival">—</td><td data-label="Cost">$35</td><td data-label="Hookups">None, and no water at the sites. Arrive full</td></tr>
-    <tr class="b"><td data-label="Night"><a href="#d1228">Mon 12/28<span class="sub">Night 11</span></a></td><td data-label="Where"><span class="thumbwrap"><img class="thumb" src="photos/malibu-creek.webp" width="720" height="540" loading="lazy" decoding="async" alt=""><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#2f8a5b"><use href="#tack"/></svg></span><b>Creek Campground, Malibu Creek State Park</b><span class="sub">Calabasas, California</span></td><td data-label="Loop and site"><span class="site">Site MC14</span></td><td data-label="Booking">Booked<button class="proof" type="button" data-night="d1228" aria-haspopup="dialog">Show proof</button></td><td data-label="Arrival"><span class="ln">Gate: Open 8 am – 10 pm. Tell Casey</span></td><td data-label="Cost">$45 + reservation fee</td><td data-label="Hookups">None. Water and showers</td></tr>
-    <tr class="b"><td data-label="Night"><a href="#d1229">Tue 12/29<span class="sub">Night 12</span></a></td><td data-label="Where"><span class="thumbwrap"><img class="thumb" src="photos/san-simeon.webp" width="720" height="540" loading="lazy" decoding="async" alt=""><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#8a3fa0"><use href="#tack"/></svg></span><b>Washburn Campground, Hearst San Simeon State Park</b><span class="sub">San Simeon, California</span></td><td data-label="Loop and site"><span class="site">Primitive site W233</span><span class="sub">Bluff edge on the upper loop, facing the ocean</span></td><td data-label="Booking">Booked<button class="proof" type="button" data-night="d1229" aria-haspopup="dialog">Show proof</button></td><td data-label="Arrival">—</td><td data-label="Cost">$20 + reservation fee</td><td data-label="Hookups">None</td></tr>
-    <tr class="b"><td data-label="Night"><a href="#d1230">Wed 12/30<span class="sub">Night 13</span></a></td><td data-label="Where"><span class="thumbwrap"><img class="thumb" src="photos/sunset-state-beach.webp" width="720" height="540" loading="lazy" decoding="async" alt=""><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#c8382b"><use href="#tack"/></svg></span><b>South Camp, Sunset State Beach</b><span class="sub">Watsonville, California</span></td><td data-label="Loop and site"><span class="site">Site #28</span><span class="sub">Ocean side, by the beach trail. Trailer max 31 ft</span></td><td data-label="Booking">Booked<button class="proof" type="button" data-night="d1230" aria-haspopup="dialog">Show proof</button></td><td data-label="Arrival">—</td><td data-label="Cost">$35 + reservation fee</td><td data-label="Hookups">None. Check water on arrival</td></tr>
-    <tr class="b"><td data-label="Night"><a href="#d1231">Thu 12/31<span class="sub">Night 14 · NYE</span></a></td><td data-label="Where"><span class="thumbwrap"><img class="thumb" src="photos/humboldt-redwoods.webp" width="720" height="540" loading="lazy" decoding="async" alt=""><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#2f6fb0"><use href="#tack"/></svg></span><b>Burlington Campground, Humboldt Redwoods State Park</b><span class="sub">Weott, California</span></td><td data-label="Loop and site"><span class="site">Site 27BU</span><span class="sub">Trailer max 24 ft, narrow access road</span></td><td data-label="Booking">Booked<button class="proof" type="button" data-night="d1231" aria-haspopup="dialog">Show proof</button></td><td data-label="Arrival">—</td><td data-label="Cost">$35 + reservation fee</td><td data-label="Hookups">None. Water and coin showers</td></tr>
-    <tr class="b"><td data-label="Night"><a href="#d0101">Fri 1/1<span class="sub">Night 15</span></a></td><td data-label="Where"><span class="thumbwrap"><img class="thumb" src="photos/valley-of-the-rogue.webp" width="720" height="540" loading="lazy" decoding="async" alt=""><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#e3a31f"><use href="#tack"/></svg></span><b>Valley of the Rogue State Park</b><span class="sub">Gold Hill, Oregon</span></td><td data-label="Loop and site"><span class="site">B Loop, site B04</span><span class="sub">Outer ring of B Loop, on the river-trail side</span></td><td data-label="Booking">Booked<button class="proof" type="button" data-night="d0101" aria-haspopup="dialog">Show proof</button></td><td data-label="Arrival">—</td><td data-label="Cost">$67 + $10 reservation fee</td><td data-label="Hookups">Full hookups. Recharge everything</td></tr>
-   </tbody>
-  </table>
- </div>
-</section>
-
 <main class="band" style="padding-top:0">
  <div class="wrap">
 
-  <div class="leghead"><i style="background:var(--down)"></i><h2>The way down</h2><span class="hs" aria-hidden="true"><svg class="stk " style="--r:-6deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-pines"/></g></svg><svg class="stk " style="--r:8deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-saguaro"/></g></svg></span></div>
+  <div class="nightbar"><p>Tap a campsite name to open its details. Copy map pin puts a Google Maps pin on your clipboard to paste into Maps or a text.</p><button type="button" class="expandall" id="expandall" aria-pressed="false">Expand all</button></div>
+  <div class="leghead" id="way-down"><i style="background:var(--down)"></i><h2>The way down</h2><span class="hs" aria-hidden="true"><svg class="stk " style="--r:-6deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-pines"/></g></svg><svg class="stk " style="--r:8deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-saguaro"/></g></svg></span></div>
   <p class="sec">Seven nights inland. The pattern: drive in daylight, unhitch, walk Lucy, cook, stars.</p>
 
-  <article class="night d has-stk" id="d1218">
+  <article class="night closed d has-stk" id="d1218">
    <span class="tape mint tl" aria-hidden="true"></span>
    <svg class="stk " style="--r:9deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-coffee"/></g></svg>
-   <div class="date"><span class="dtxt"><span class="dw">Friday</span><span class="dd">12/18</span><span class="nn">Night 1</span></span><svg class="card-pin" style="--enamel:#2e6f86;--t:-6deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-mesa"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1.6deg"><img src="photos/cove-palisades.webp" width="720" height="540" loading="lazy" decoding="async" alt="Basalt canyon walls above the blue water of Lake Billy Chinook at Cove Palisades"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Cove_Palisades_State_Park_-_DPLA_-_3550558f81d0aa85cbe0a3846f14a9ff.jpg">Gary Halvorson, Oregon State Archives</a> · <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a> · cropped</figcaption></figure></div>
-   <div>
+   <div class="date"><span class="dtxt"><span class="dw">Friday</span><span class="dd">12/18</span><span class="nn">Night 1</span></span><svg class="card-pin" style="--enamel:#2e6f86;--t:-6deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-mesa"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1.6deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#c8382b"><use href="#tack"/></svg><img src="photos/cove-palisades.webp" width="720" height="540" loading="lazy" decoding="async" alt="Basalt canyon walls above the blue water of Lake Billy Chinook at Cove Palisades"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Cove_Palisades_State_Park_-_DPLA_-_3550558f81d0aa85cbe0a3846f14a9ff.jpg">Gary Halvorson, Oregon State Archives</a> · <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a> · cropped</figcaption></figure></div>
+   <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--down)" class="s"/><text x="32" y="36" font-size="19" fill="var(--down)">E57</text></svg>
-     <div><h3 class="cg">Crooked River Campground, Cove Palisades State Park</h3><div class="where"><b>E Loop, site E57</b> · Culver, Oregon · Booked</div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1218">Crooked River Campground, Cove Palisades State <span class="nw">Park<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>E Loop, site E57</b> · Culver, Oregon · Booked</div><p class="drive"><b>Drive from West Seattle:</b> ~6 hrs: 3 unloaded to Portland, ~2.5 towing over Mt Hood on US-26</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Crooked River Campground, Cove Palisades State Park" data-pin="https://www.google.com/maps/search/?api=1&query=44.54033%2C-121.25584"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Crooked River Campground, Cove Palisades State Park in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=44.54033%2C-121.25584">Open</a><span class="pinmsg" role="status"></span></div></div></div>
+    <div class="nbody" id="nb-d1218">
     <dl class="facts">
-     <div><dt>Drive</dt><dd>~6 hrs: 3 unloaded to Portland, ~2.5 towing over Mt Hood on US-26</dd></div>
      <div><dt>Hookups</dt><dd>50-amp electric + water. 48-ft paved back-in</dd></div>
      <div><dt>Cost</dt><dd>$66 + $10 reservation fee</dd></div>
      <div><dt>Check in / out</dt><dd>4 pm / 1 pm</dd></div>
-     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1218">Butter chicken with garlic naan</a><span class="wxsrc">Breakfast before you roll: Greek yogurt parfaits with granola, blueberries and honey, plus French press coffee</span></dd></div>
+     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1218">Butter chicken with garlic naan</a><span class="wxsrc">Breakfast before you roll: instant oatmeal with banana and a spoon of peanut butter</span></dd></div>
      <div class="wx"><dt>Forecast</dt><dd><b>50° / 40°</b> · Light rain likely, then rain overnight (80%)<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=44.5437&amp;lon=-121.275">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
@@ -1019,20 +919,21 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div class="note alt"><b>Backup:</b> Tumalo State Park near Bend, open year-round.</div>
     </div>
     <a class="go" href="https://www.google.com/maps/dir/?api=1&origin=West+Seattle+WA&destination=Cove+Palisades+State+Park+OR&waypoints=Portland+OR&travelmode=driving">Directions</a><button class="go proofgo" type="button" data-night="d1218" aria-haspopup="dialog">Reservation email</button>
+    </div>
    </div>
   </article>
 
-  <article class="night d" id="d1219">
-   <div class="date"><span class="dtxt"><span class="dw">Saturday</span><span class="dd">12/19</span><span class="nn">Night 2</span></span><svg class="card-pin" style="--enamel:#5b6b3a;--t:4deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-cottonwood"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.4deg"><img src="photos/page-springs.webp" width="720" height="540" loading="lazy" decoding="async" alt="Page Springs Campground from above: junipers and campsites along the Donner und Blitzen River, a wide green valley behind"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Explore_Oregon_Recreation_Page_Springs_Campground_(29678585380).jpg">Bureau of Land Management, Oregon &amp; Washington</a> · Public domain · cropped</figcaption></figure></div>
-   <div>
+  <article class="night closed d" id="d1219">
+   <div class="date"><span class="dtxt"><span class="dw">Saturday</span><span class="dd">12/19</span><span class="nn">Night 2</span></span><svg class="card-pin" style="--enamel:#5b6b3a;--t:4deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-cottonwood"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.4deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#2f6fb0"><use href="#tack"/></svg><img src="photos/page-springs.webp" width="720" height="540" loading="lazy" decoding="async" alt="Page Springs Campground from above: junipers and campsites along the Donner und Blitzen River, a wide green valley behind"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Explore_Oregon_Recreation_Page_Springs_Campground_(29678585380).jpg">Bureau of Land Management, Oregon &amp; Washington</a> · Public domain · cropped</figcaption></figure></div>
+   <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--down)" class="s"/><text x="32" y="36" font-size="15" fill="var(--down)">BLM</text></svg>
-     <div><h3 class="cg">Page Springs Campground</h3><div class="where"><b>First-come, any of 36 sites</b> · Frenchglen, Oregon · BLM</div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1219">Page Springs <span class="nw">Campground<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>First-come, any of 36 sites</b> · Frenchglen, Oregon · BLM</div><p class="drive"><b>Drive from Cove Palisades:</b> ~5 hrs (240 mi) via Bend, US-20 to Burns, OR-205 south</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Page Springs Campground" data-pin="https://www.google.com/maps/search/?api=1&query=42.80409%2C-118.86702"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Page Springs Campground in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=42.80409%2C-118.86702">Open</a><span class="pinmsg" role="status"></span></div><p class="fuel" role="note"><b>Fuel:</b> fill up in Bend, then top off in Burns, the last gas before camp. Tomorrow&rsquo;s first 240 miles, to Winnemucca, have only two small stations.</p></div></div>
+    <div class="nbody" id="nb-d1219">
     <dl class="facts">
-     <div><dt>Drive</dt><dd>~5 hrs (240 mi) via Bend, US-20 to Burns, OR-205 south</dd></div>
      <div><dt>Hookups</dt><dd>None. Drinking water listed but may be off in winter: arrive full</dd></div>
      <div><dt>Cost</dt><dd>$16 per night at the kiosk: cash, check or Scan-and-Pay</dd></div>
      <div><dt>Arrive by</dt><dd>Aim for 2–3 pm. It's a Saturday</dd></div>
-     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1219">Mongolian beef with scallions</a><span class="wxsrc">Breakfast before you roll: instant oatmeal with banana, brown sugar and a spoon of peanut butter</span></dd></div>
+     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1219">Mongolian beef with scallions</a><span class="wxsrc">Breakfast before you roll: peanut butter and banana bagels, clementines</span></dd></div>
      <div class="wx"><dt>Forecast</dt><dd><b>55° / 40°</b> · Mostly cloudy and dry<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=42.8036&amp;lon=-118.8667">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
@@ -1053,21 +954,22 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div class="note alt"><b>Backups:</b> (1) Steens Mountain Wilderness Resort, about 2 mi away, books on Campspot; call to confirm it's open in winter. (2) Chickahominy BLM on US-20 at milepost 100, 32 mi west of Burns: 28 first-come sites, $16 cash, water. About 2 hrs short of Frenchglen if you're running late.</div>
     </div>
     <a class="go" href="https://www.google.com/maps/dir/?api=1&origin=Cove+Palisades+State+Park+OR&destination=Page+Springs+Campground+Frenchglen+OR&travelmode=driving">Directions</a>
+    </div>
    </div>
   </article>
 
-  <article class="night d has-stk" id="d1220">
+  <article class="night closed d has-stk" id="d1220">
    <svg class="stk " style="--r:-10deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-gummy"/></g></svg>
-   <div class="date"><span class="dtxt"><span class="dw">Sunday</span><span class="dd">12/20</span><span class="nn">Night 3</span></span><svg class="card-pin" style="--enamel:#6a3f63;--t:-3deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-spring"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1deg"><img src="photos/spencer-hot-springs.webp" width="720" height="540" loading="lazy" decoding="async" alt="A small hot-spring pool in the grass near Spencer Hot Springs, with snow-covered mountains beyond"><figcaption>Photo: <a href="https://www.flickr.com/photos/17979522@N00/3062660399">greatlettuce</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · cropped</figcaption></figure></div>
-   <div>
+   <div class="date"><span class="dtxt"><span class="dw">Sunday</span><span class="dd">12/20</span><span class="nn">Night 3</span></span><svg class="card-pin" style="--enamel:#6a3f63;--t:-3deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-spring"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#e3a31f"><use href="#tack"/></svg><img src="photos/spencer-hot-springs.webp" width="720" height="540" loading="lazy" decoding="async" alt="A small hot-spring pool in the grass near Spencer Hot Springs, with snow-covered mountains beyond"><figcaption>Photo: <a href="https://www.flickr.com/photos/17979522@N00/3062660399">greatlettuce</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · cropped</figcaption></figure></div>
+   <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--down)" class="s"/><text x="32" y="36" font-size="14" fill="var(--down)">FREE</text></svg>
-     <div><h3 class="cg">Spencer Hot Springs</h3><div class="where"><b>Dispersed, pick a flat spot</b> · near Austin, Nevada · BLM</div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1220">Spencer Hot <span class="nw">Springs<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Dispersed, pick a flat spot</b> · near Austin, Nevada · BLM</div><p class="drive"><b>Drive from Page Springs:</b> ~6.5 hrs (330 mi) via Fields, Winnemucca, NV-305 to Austin. Your long day</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Spencer Hot Springs" data-pin="https://www.google.com/maps/search/?api=1&query=39.32721%2C-116.85934"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Spencer Hot Springs in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=39.32721%2C-116.85934">Open</a><span class="pinmsg" role="status"></span></div><p class="fuel" role="note"><b>Fuel, your tightest day:</b> Page Springs to Fields Station is 55 mi. Fill there, but its pumps only run during store hours and it&rsquo;s a Sunday, so call <a class="tel" href="tel:+15414952275">541-495-2275</a> from Burns on 12/19. Denio Junction, 22 mi on, is the backup. Then top off in Winnemucca (99 mi) and again in Battle Mountain (53 mi). NV-305 to Austin is 89 mi with no services, and Austin&rsquo;s one small station is a backup, not a plan.</p></div></div>
+    <div class="nbody" id="nb-d1220">
     <dl class="facts">
-     <div><dt>Drive</dt><dd>~6.5 hrs (330 mi) via Fields, Winnemucca, NV-305 to Austin. Your long day</dd></div>
      <div><dt>Hookups</dt><dd>None. Fill water and fuel in Winnemucca or Austin</dd></div>
      <div><dt>Cost</dt><dd>Free, open 24/7</dd></div>
      <div><dt>Leave by</dt><dd>8 am from Page Springs so you set up in daylight</dd></div>
-     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1220">Skillet gnocchi with chicken sausage and kale</a><span class="wxsrc">Breakfast before you roll: bacon, egg and cheddar English muffins</span></dd></div>
+     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1220">Skillet gnocchi with chicken sausage and broccolini</a><span class="wxsrc">Breakfast before you roll: bacon, egg and cheese bagel sandwiches</span></dd></div>
      <div class="wx"><dt>Forecast</dt><dd><b>55° / 22°</b> · Mostly sunny, then scattered snow showers overnight (40%)<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=39.3275&amp;lon=-116.8569">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
@@ -1090,20 +992,21 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div class="note alt"><b>Backup:</b> camp in or near Austin if it's late or the road is muddy.</div>
     </div>
     <a class="go" href="https://www.google.com/maps/dir/?api=1&origin=Page+Springs+Campground+Frenchglen+OR&destination=Spencer+Hot+Springs+NV&waypoints=Fields+OR|Winnemucca+NV|Austin+NV&travelmode=driving">Directions</a>
+    </div>
    </div>
   </article>
 
-  <article class="night d" id="d1221">
-   <div class="date"><span class="dtxt"><span class="dw">Monday</span><span class="dd">12/21</span><span class="nn">Night 4</span></span><svg class="card-pin" style="--enamel:#8a3a2a;--t:7deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-spires"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.8deg"><img src="photos/cathedral-gorge.webp" width="720" height="540" loading="lazy" decoding="async" alt="Pale clay spires and fluted cliffs of Cathedral Gorge under a deep blue sky"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Cathedral_Gorge_State_Park,_NV_(49623743866).jpg">Mobilus In Mobili</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a> · cropped</figcaption></figure></div>
-   <div>
+  <article class="night closed d" id="d1221">
+   <div class="date"><span class="dtxt"><span class="dw">Monday</span><span class="dd">12/21</span><span class="nn">Night 4</span></span><svg class="card-pin" style="--enamel:#8a3a2a;--t:7deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-spires"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.8deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#2f8a5b"><use href="#tack"/></svg><img src="photos/cathedral-gorge.webp" width="720" height="540" loading="lazy" decoding="async" alt="Pale clay spires and fluted cliffs of Cathedral Gorge under a deep blue sky"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Cathedral_Gorge_State_Park,_NV_(49623743866).jpg">Mobilus In Mobili</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a> · cropped</figcaption></figure></div>
+   <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--down)" class="s"/><text x="32" y="36" font-size="20" fill="var(--down)">23</text></svg>
-     <div><h3 class="cg">Cathedral Gorge State Park</h3><div class="where"><b>Loop 1, site #23</b> · Panaca, Nevada · Booked</div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1221">Cathedral Gorge State <span class="nw">Park<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Loop 1, site #23</b> · Panaca, Nevada · Booked</div><p class="drive"><b>Drive from Spencer Hot Springs:</b> ~5.25 hrs (265 mi): US-50 east to Ely, then US-93 south</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Cathedral Gorge State Park" data-pin="https://www.google.com/maps/search/?api=1&query=37.82152%2C-114.41593"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Cathedral Gorge State Park in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=37.82152%2C-114.41593">Open</a><span class="pinmsg" role="status"></span></div><p class="fuel" role="note"><b>Fuel:</b> fill in Eureka (about 75 mi from Spencer) and again in Ely (77 mi). Ely to camp is about 120 mi, with Pioche&rsquo;s Sinclair 12 mi before Cathedral Gorge.</p></div></div>
+    <div class="nbody" id="nb-d1221">
     <dl class="facts">
-     <div><dt>Drive</dt><dd>~5.25 hrs (265 mi): US-50 east to Ely, then US-93 south</dd></div>
      <div><dt>Hookups</dt><dd>Electric at the site. Showers and restrooms nearby; potable water is seasonal, so arrive full</dd></div>
      <div><dt>Cost</dt><dd>$35 all-in (site, power, day use, out-of-state fee)</dd></div>
      <div><dt>Check in / out</dt><dd>2 pm / 11 am. Quiet 10 pm–7 am, no generators</dd></div>
-     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1221">Swedish meatballs with broccolini and mash</a><span class="wxsrc">Breakfast before you roll: bagels with cream cheese, smoked salmon, cucumber and thin red onion</span></dd></div>
+     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1221">Swedish meatballs with broccolini and golden mash</a><span class="wxsrc">Breakfast before you roll: instant oatmeal with banana and clementines</span></dd></div>
      <div class="wx"><dt>Forecast</dt><dd><b>48° / 15°</b> · Snow showers likely (60%), clearing overnight<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=37.8086&amp;lon=-114.4097">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
@@ -1124,20 +1027,21 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div class="note alt"><b>Backup:</b> Echo Canyon State Park, 10 mi away.</div>
     </div>
     <a class="go" href="https://www.google.com/maps/dir/?api=1&origin=Spencer+Hot+Springs+NV&destination=Cathedral+Gorge+State+Park+NV&waypoints=Ely+NV&travelmode=driving">Directions</a><button class="go proofgo" type="button" data-night="d1221" aria-haspopup="dialog">Reservation email</button>
+    </div>
    </div>
   </article>
 
-  <article class="night d" id="d1222">
-   <div class="date"><span class="dtxt"><span class="dw">Tuesday</span><span class="dd">12/22</span><span class="nn">Night 5</span></span><svg class="card-pin" style="--enamel:#2f4d6b;--t:-5deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-watchman"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1.4deg"><img src="photos/zion-watchman.webp" width="720" height="540" loading="lazy" decoding="async" alt="The red sandstone peak of the Watchman above cottonwoods on the canyon floor in Zion"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Watchman,_Zion_National_Park,_Utah_(1025676123).jpg">Ken Lund</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a> · cropped</figcaption></figure></div>
-   <div>
+  <article class="night closed d" id="d1222">
+   <div class="date"><span class="dtxt"><span class="dw">Tuesday</span><span class="dd">12/22</span><span class="nn">Night 5</span></span><svg class="card-pin" style="--enamel:#2f4d6b;--t:-5deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-watchman"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1.4deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#8a3fa0"><use href="#tack"/></svg><img src="photos/zion-watchman.webp" width="720" height="540" loading="lazy" decoding="async" alt="The red sandstone peak of the Watchman above cottonwoods on the canyon floor in Zion"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Watchman,_Zion_National_Park,_Utah_(1025676123).jpg">Ken Lund</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a> · cropped</figcaption></figure></div>
+   <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--down)" class="s"/><text x="32" y="36" font-size="15" fill="var(--down)">B047</text></svg>
-     <div><h3 class="cg">Watchman Campground, Zion National Park</h3><div class="where"><b>Loop B, site B047</b> · Springdale, Utah · Booked</div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1222">Watchman Campground, Zion National <span class="nw">Park<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Loop B, site B047</b> · Springdale, Utah · Booked</div><p class="drive"><b>Drive from Cathedral Gorge:</b> ~3 hrs (150 mi). A short day on purpose</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Watchman Campground, Zion National Park" data-pin="https://www.google.com/maps/search/?api=1&query=37.19739%2C-112.98608"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Watchman Campground, Zion National Park in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=37.19739%2C-112.98608">Open</a><span class="pinmsg" role="status"></span></div><p class="fuel" role="note"><b>Fuel:</b> top off at the Panaca Shell on the way out. Cedar City, 82 mi on, is the next real town.</p></div></div>
+    <div class="nbody" id="nb-d1222">
     <dl class="facts">
-     <div><dt>Drive</dt><dd>~3 hrs (150 mi). A short day on purpose</dd></div>
      <div><dt>Hookups</dt><dd>Electric + water</dd></div>
      <div><dt>Cost</dt><dd>$45</dd></div>
      <div><dt>Check in</dt><dd>The person on the booking shows photo ID</dd></div>
-     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1222">Yaki udon with bacon, cabbage and snow peas</a><span class="wxsrc">Breakfast before you roll: peanut butter and banana English muffins, clementines</span></dd></div>
+     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1222">Yaki udon with bacon and cabbage</a><span class="wxsrc">Breakfast before you roll: peanut butter and banana bagels, clementines</span></dd></div>
      <div class="wx"><dt>Forecast</dt><dd><b>41° / 17°</b> · Mostly sunny, clear night<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=37.1986&amp;lon=-112.9867">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
@@ -1157,20 +1061,21 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div class="note alt"><b>Backup:</b> Coral Pink Sand Dunes State Park (reserve ahead).</div>
     </div>
     <a class="go" href="https://www.google.com/maps/dir/?api=1&origin=Cathedral+Gorge+State+Park+NV&destination=Watchman+Campground+Zion+UT&travelmode=driving">Directions</a><button class="go proofgo" type="button" data-night="d1222" aria-haspopup="dialog">Reservation email</button>
+    </div>
    </div>
   </article>
 
-  <article class="night d" id="d1223">
-   <div class="date"><span class="dtxt"><span class="dw">Wednesday</span><span class="dd">12/23</span><span class="nn">Night 6</span></span><svg class="card-pin" style="--enamel:#6b4a2f;--t:3deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-horseshoe"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.1deg"><img src="photos/dead-horse-ranch.webp" width="720" height="540" loading="lazy" decoding="async" alt="A dirt path through grassland and cottonwood trees at Dead Horse Ranch State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Dead_Horse_Ranch.jpg">Benjamin Cody</a> · <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · cropped</figcaption></figure></div>
-   <div>
+  <article class="night closed d" id="d1223">
+   <div class="date"><span class="dtxt"><span class="dw">Wednesday</span><span class="dd">12/23</span><span class="nn">Night 6</span></span><svg class="card-pin" style="--enamel:#6b4a2f;--t:3deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-horseshoe"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.1deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#c8382b"><use href="#tack"/></svg><img src="photos/dead-horse-ranch.webp" width="720" height="540" loading="lazy" decoding="async" alt="A dirt path through grassland and cottonwood trees at Dead Horse Ranch State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Dead_Horse_Ranch.jpg">Benjamin Cody</a> · <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · cropped</figcaption></figure></div>
+   <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--down)" class="s"/><text x="32" y="36" font-size="20" fill="var(--down)">03</text></svg>
-     <div><h3 class="cg">Dead Horse Ranch State Park</h3><div class="where"><b>Quail Loop, site #03</b> · Cottonwood, Arizona · Booked</div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1223">Dead Horse Ranch State <span class="nw">Park<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Quail Loop, site #03</b> · Cottonwood, Arizona · Booked</div><p class="drive"><b>Drive from Zion:</b> ~6 hrs (295 mi): Kanab, US-89A past Navajo Bridge, Flagstaff, AZ-179 through Sedona</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Dead Horse Ranch State Park" data-pin="https://www.google.com/maps/search/?api=1&query=34.75492%2C-112.01821"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Dead Horse Ranch State Park in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=34.75492%2C-112.01821">Open</a><span class="pinmsg" role="status"></span></div></div></div>
+    <div class="nbody" id="nb-d1223">
     <dl class="facts">
-     <div><dt>Drive</dt><dd>~6 hrs (295 mi): Kanab, US-89A past Navajo Bridge, Flagstaff, AZ-179 through Sedona</dd></div>
      <div><dt>Hookups</dt><dd>Electric (20/30/50) + water. 82-ft paved pull-through, shaded</dd></div>
      <div><dt>Cost</dt><dd>$53.60</dd></div>
      <div><dt>Check in / out</dt><dd>2 pm / noon (strict). Quiet 10 pm–8 am</dd></div>
-     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1223">Chicken tinga tacos</a><span class="wxsrc">Breakfast before you roll: Christmas Eve breakfast tacos with the leftover tinga, scrambled eggs and cotija</span></dd></div>
+     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1223">Chicken tinga tacos</a><span class="wxsrc">Breakfast before you roll: Christmas Eve breakfast tacos with the leftover chicken, scrambled eggs and cheese</span></dd></div>
      <div class="wx"><dt>Forecast</dt><dd><b>45° / 21°</b> · Sunny, clear night<span class="wxsrc">Day high / overnight low from the National Weather Service, Dec 17. <a href="https://forecast.weather.gov/MapClick.php?lat=34.7553&amp;lon=-112.0175">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
@@ -1191,18 +1096,20 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div class="note dog"><b>Lucy:</b> leashed. The park's lagoon loop is flat and close to the Quail Loop, an easy evening walk.</div>
     </div>
     <a class="go" href="https://www.google.com/maps/dir/?api=1&origin=Watchman+Campground+Zion+UT&destination=Dead+Horse+Ranch+State+Park+AZ&waypoints=Navajo+Bridge+AZ|Flagstaff+AZ|Sedona+AZ&travelmode=driving">Directions</a><button class="go proofgo" type="button" data-night="d1223" aria-haspopup="dialog">Reservation email</button>
+    </div>
    </div>
   </article>
 
-  <article class="night d ld has-stk" id="d1224">
+  <article class="night closed d ld has-stk" id="d1224">
    <span class="tape candy tl" aria-hidden="true"></span>
    <svg class="stk " style="--r:7deg" viewBox="0 0 60 72" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#xcactus"/></g></svg>
-   <div class="date"><span class="dtxt"><span class="dw">Thu – Sat</span><span class="dd">12/24</span><span class="nn">Nights 7–9</span></span><svg class="card-pin" style="--enamel:#2f5a48;--t:-2deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-shield"/><use href="#ic-flatiron"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1.6deg"><img src="photos/lost-dutchman.webp" width="720" height="540" loading="lazy" decoding="async" alt="The jagged Superstition Mountains behind a saguaro and desert scrub at Lost Dutchman State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Lost_Dutchman_State_Park,_Arizona,_USA_5-2024_46.jpg">dconvertini</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a> · cropped</figcaption></figure></div>
-   <div>
+   <div class="date"><span class="dtxt"><span class="dw">Thu – Sat</span><span class="dd">12/24</span><span class="nn">Nights 7–9</span></span><svg class="card-pin" style="--enamel:#2f5a48;--t:-2deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-shield"/><use href="#ic-flatiron"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1.6deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#2f6fb0"><use href="#tack"/></svg><img src="photos/lost-dutchman.webp" width="720" height="540" loading="lazy" decoding="async" alt="The jagged Superstition Mountains behind a saguaro and desert scrub at Lost Dutchman State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Lost_Dutchman_State_Park,_Arizona,_USA_5-2024_46.jpg">dconvertini</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a> · cropped</figcaption></figure></div>
+   <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--hi)" stroke="var(--down)" class="s"/><text x="32" y="36" font-size="17" fill="var(--ink)">LD</text></svg>
-     <div><h3 class="cg">Lost Dutchman State Park</h3><div class="where"><b>Your booked site, near Mom and Dad</b> · Apache Junction, Arizona · Christmas base</div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1224">Lost Dutchman State <span class="nw">Park<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Your booked site, near Mom and Dad</b> · Apache Junction, Arizona · Christmas base</div><p class="drive"><b>Drive from Dead Horse Ranch:</b> ~3 hrs (145 mi) on 12/24, then parked for three nights</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Lost Dutchman State Park" data-pin="https://www.google.com/maps/search/?api=1&query=33.45434%2C-111.48154"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Lost Dutchman State Park in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=33.45434%2C-111.48154">Open</a><span class="pinmsg" role="status"></span></div></div></div>
+    <div class="nbody" id="nb-d1224">
     <dl class="facts">
-     <div><dt>Drive</dt><dd>~3 hrs (145 mi) on 12/24, then parked for three nights</dd></div>
+     <div><dt>Site</dt><dd>The number is on your confirmation</dd></div>
      <div><dt>Hookups</dt><dd>Electric + water. The dump station is closed to the public</dd></div>
      <div><dt>Gate</dt><dd>4 am – 10 pm. Visitor center closed Christmas Day</dd></div>
      <div><dt>Weather</dt><dd>Desert days, cold nights. Hang the lights early</dd></div>
@@ -1225,20 +1132,21 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div class="note dog"><b>Lucy:</b> leashed. Short desert loops only, and check her paws after every walk.</div>
     </div>
     <a class="go" href="https://www.google.com/maps/dir/?api=1&origin=Dead+Horse+Ranch+State+Park+AZ&destination=Lost+Dutchman+State+Park+AZ&travelmode=driving">Directions</a>
+    </div>
    </div>
   </article>
 
-  <div class="leghead" style="margin-top:28px"><i style="background:var(--back)"></i><h2>The way back</h2><span class="hs" aria-hidden="true"><svg class="stk " style="--r:-4deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-smore"/></g></svg><svg class="stk " style="--r:10deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-compass"/></g></svg></span></div>
+  <div class="leghead" id="way-back" style="margin-top:28px"><i style="background:var(--back)"></i><h2>The way back</h2><span class="hs" aria-hidden="true"><svg class="stk " style="--r:-4deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-smore"/></g></svg><svg class="stk " style="--r:10deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-compass"/></g></svg></span></div>
   <p class="sec">Six nights to the coast and north. Mostly dry camping, so the Bean runs on what it stored in Arizona.</p>
 
-  <article class="night b has-stk" id="d1227">
+  <article class="night closed b has-stk" id="d1227">
    <svg class="stk " style="--r:-7deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-joshua"/></g></svg>
-   <div class="date"><span class="dtxt"><span class="dw">Sunday</span><span class="dd">12/27</span><span class="nn">Night 10</span></span><svg class="card-pin" style="--enamel:#a35d2c;--t:6deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-joshua"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.4deg"><img src="photos/indian-cove.webp" width="720" height="540" loading="lazy" decoding="async" alt="Banana yucca and desert scrub in front of the rock piles at Indian Cove, Joshua Tree"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Banana_Yucca_Indian_Cove_Joshua_Tree_NP_CA_4543.jpg">bobistraveling</a> · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · cropped</figcaption></figure></div>
-   <div>
+   <div class="date"><span class="dtxt"><span class="dw">Sunday</span><span class="dd">12/27</span><span class="nn">Night 10</span></span><svg class="card-pin" style="--enamel:#a35d2c;--t:6deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-joshua"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.4deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#e3a31f"><use href="#tack"/></svg><img src="photos/indian-cove.webp" width="720" height="540" loading="lazy" decoding="async" alt="Banana yucca and desert scrub in front of the rock piles at Indian Cove, Joshua Tree"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Banana_Yucca_Indian_Cove_Joshua_Tree_NP_CA_4543.jpg">bobistraveling</a> · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · cropped</figcaption></figure></div>
+   <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--back)" class="s"/><text x="32" y="36" font-size="19" fill="var(--back)">053</text></svg>
-     <div><h3 class="cg">Indian Cove Campground, Joshua Tree National Park</h3><div class="where"><b>Site 053</b> · Twentynine Palms, California · Booked</div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1227">Indian Cove Campground, Joshua Tree National <span class="nw">Park<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Site 053</b> · Twentynine Palms, California · Booked</div><p class="drive"><b>Drive from Lost Dutchman:</b> ~5–6 hrs: I-10 west, in at the Cottonwood entrance, through the park, out at Twentynine Palms, Hwy 62 west</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Indian Cove Campground, Joshua Tree National Park" data-pin="https://www.google.com/maps/search/?api=1&query=34.09345%2C-116.15876"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Indian Cove Campground, Joshua Tree National Park in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=34.09345%2C-116.15876">Open</a><span class="pinmsg" role="status"></span></div></div></div>
+    <div class="nbody" id="nb-d1227">
     <dl class="facts">
-     <div><dt>Drive</dt><dd>~5–6 hrs: I-10 west, in at the Cottonwood entrance, through the park, out at Twentynine Palms, Hwy 62 west</dd></div>
      <div><dt>Hookups</dt><dd>None, and no water at the sites. Arrive full</dd></div>
      <div><dt>Cost</dt><dd>$35</dd></div>
      <div><dt>Site</dt><dd>Trailer max 25 ft, double driveway, boulders at the back door</dd></div>
@@ -1265,16 +1173,17 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div class="note alt"><b>Why Indian Cove:</b> Jumbo Rocks, Ryan and Cottonwood were full, and Black Rock doesn't allow trailers.</div>
     </div>
     <a class="go" href="https://www.google.com/maps/dir/?api=1&origin=Lost+Dutchman+State+Park+AZ&destination=Indian+Cove+Campground+CA&waypoints=Cottonwood+Visitor+Center+Joshua+Tree|Cholla+Cactus+Garden&travelmode=driving">Directions</a><button class="go proofgo" type="button" data-night="d1227" aria-haspopup="dialog">Reservation email</button>
+    </div>
    </div>
   </article>
 
-  <article class="night b" id="d1228">
-   <div class="date"><span class="dtxt"><span class="dw">Monday</span><span class="dd">12/28</span><span class="nn">Night 11</span></span><svg class="card-pin" style="--enamel:#b23a48;--t:-4deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-clapper"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1deg"><img src="photos/malibu-creek.webp" width="720" height="540" loading="lazy" decoding="async" alt="Malibu Creek pooling in a grassy meadow below oak trees and rocky peaks"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Malibu_creek1.jpg">Geographer (English Wikipedia)</a> · <a href="https://creativecommons.org/licenses/by/2.5">CC BY 2.5</a> · cropped</figcaption></figure></div>
-   <div>
+  <article class="night closed b" id="d1228">
+   <div class="date"><span class="dtxt"><span class="dw">Monday</span><span class="dd">12/28</span><span class="nn">Night 11</span></span><svg class="card-pin" style="--enamel:#b23a48;--t:-4deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-clapper"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#2f8a5b"><use href="#tack"/></svg><img src="photos/malibu-creek.webp" width="720" height="540" loading="lazy" decoding="async" alt="Malibu Creek pooling in a grassy meadow below oak trees and rocky peaks"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Malibu_creek1.jpg">Geographer (English Wikipedia)</a> · <a href="https://creativecommons.org/licenses/by/2.5">CC BY 2.5</a> · cropped</figcaption></figure></div>
+   <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--back)" class="s"/><text x="32" y="36" font-size="15" fill="var(--back)">MC14</text></svg>
-     <div><h3 class="cg">Creek Campground, Malibu Creek State Park</h3><div class="where"><b>Site MC14</b> · Calabasas, California · Booked</div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1228">Creek Campground, Malibu Creek State <span class="nw">Park<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Site MC14</b> · Calabasas, California · Booked</div><p class="drive"><b>Drive from Indian Cove:</b> ~3.5 hrs. Come in on US-101 and Las Virgenes Rd</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Creek Campground, Malibu Creek State Park" data-pin="https://www.google.com/maps/search/?api=1&query=34.09442%2C-118.71323"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Creek Campground, Malibu Creek State Park in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=34.09442%2C-118.71323">Open</a><span class="pinmsg" role="status"></span></div></div></div>
+    <div class="nbody" id="nb-d1228">
     <dl class="facts">
-     <div><dt>Drive</dt><dd>~3.5 hrs. Come in on US-101 and Las Virgenes Rd</dd></div>
      <div><dt>Hookups</dt><dd>None. Water and showers</dd></div>
      <div><dt>Cost</dt><dd>$45 + reservation fee</dd></div>
      <div><dt>Gate</dt><dd>Open 8 am – 10 pm. Tell Casey</dd></div>
@@ -1296,16 +1205,17 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div class="note alt"><b>Backup:</b> Dockweiler RV Park on the beach (reserve 2+ days ahead).</div>
     </div>
     <a class="go" href="https://www.google.com/maps/dir/?api=1&origin=Indian+Cove+Campground+CA&destination=Malibu+Creek+State+Park+CA&travelmode=driving">Directions</a><button class="go proofgo" type="button" data-night="d1228" aria-haspopup="dialog">Reservation email</button>
+    </div>
    </div>
   </article>
 
-  <article class="night b" id="d1229">
-   <div class="date"><span class="dtxt"><span class="dw">Tuesday</span><span class="dd">12/29</span><span class="nn">Night 12</span></span><svg class="card-pin" style="--enamel:#2e6f86;--t:5deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-seal"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.8deg"><img src="photos/san-simeon.webp" width="720" height="540" loading="lazy" decoding="async" alt="Rocky coastline and surf along the north end of Hearst San Simeon State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:North_Coast,_Hearst-San_Simeon_state_park_(49978340726).jpg">Peter D. Tillman</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a> · cropped</figcaption></figure></div>
-   <div>
+  <article class="night closed b" id="d1229">
+   <div class="date"><span class="dtxt"><span class="dw">Tuesday</span><span class="dd">12/29</span><span class="nn">Night 12</span></span><svg class="card-pin" style="--enamel:#2e6f86;--t:5deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-seal"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.8deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#8a3fa0"><use href="#tack"/></svg><img src="photos/san-simeon.webp" width="720" height="540" loading="lazy" decoding="async" alt="Rocky coastline and surf along the north end of Hearst San Simeon State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:North_Coast,_Hearst-San_Simeon_state_park_(49978340726).jpg">Peter D. Tillman</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a> · cropped</figcaption></figure></div>
+   <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--back)" class="s"/><text x="32" y="36" font-size="15" fill="var(--back)">W233</text></svg>
-     <div><h3 class="cg">Washburn Campground, Hearst San Simeon State Park</h3><div class="where"><b>Primitive site W233</b> · San Simeon, California · Booked</div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1229">Washburn Campground, Hearst San Simeon State <span class="nw">Park<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Primitive site W233</b> · San Simeon, California · Booked</div><p class="drive"><b>Drive from Malibu Creek:</b> ~5 hrs (230 mi): PCH to Oxnard if open, then US-101 and Hwy 1</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Washburn Campground, Hearst San Simeon State Park" data-pin="https://www.google.com/maps/search/?api=1&query=35.59447%2C-121.11103"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Washburn Campground, Hearst San Simeon State Park in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=35.59447%2C-121.11103">Open</a><span class="pinmsg" role="status"></span></div></div></div>
+    <div class="nbody" id="nb-d1229">
     <dl class="facts">
-     <div><dt>Drive</dt><dd>~5 hrs (230 mi): PCH to Oxnard if open, then US-101 and Hwy 1</dd></div>
      <div><dt>Hookups</dt><dd>None</dd></div>
      <div><dt>Cost</dt><dd>$20 + reservation fee</dd></div>
      <div><dt>Site</dt><dd>Bluff edge on the upper loop, facing the ocean</dd></div>
@@ -1327,16 +1237,17 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div class="note dog"><b>Lucy:</b> campground yes. The beach is closed to dogs to protect snowy plovers.</div>
     </div>
     <a class="go" href="https://www.google.com/maps/dir/?api=1&origin=Malibu+Creek+State+Park+CA&destination=Washburn+Campground+San+Simeon+CA&waypoints=Guadalupe-Nipomo+Dunes+Center&travelmode=driving">Directions</a><button class="go proofgo" type="button" data-night="d1229" aria-haspopup="dialog">Reservation email</button>
+    </div>
    </div>
   </article>
 
-  <article class="night b" id="d1230">
-   <div class="date"><span class="dtxt"><span class="dw">Wednesday</span><span class="dd">12/30</span><span class="nn">Night 13</span></span><svg class="card-pin" style="--enamel:#1f4e6b;--t:-7deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-wave"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1.4deg"><img src="photos/sunset-state-beach.webp" width="720" height="540" loading="lazy" decoding="async" alt="The beach at Sunset State Beach seen through dark coastal cypress branches"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:California_Route_1_Highway_-_Sunset_Beach_and_Park_near_Watsonville_-_panoramio.jpg">David Broad</a> · <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a> · cropped</figcaption></figure></div>
-   <div>
+  <article class="night closed b" id="d1230">
+   <div class="date"><span class="dtxt"><span class="dw">Wednesday</span><span class="dd">12/30</span><span class="nn">Night 13</span></span><svg class="card-pin" style="--enamel:#1f4e6b;--t:-7deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-wave"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1.4deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#c8382b"><use href="#tack"/></svg><img src="photos/sunset-state-beach.webp" width="720" height="540" loading="lazy" decoding="async" alt="The beach at Sunset State Beach seen through dark coastal cypress branches"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:California_Route_1_Highway_-_Sunset_Beach_and_Park_near_Watsonville_-_panoramio.jpg">David Broad</a> · <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a> · cropped</figcaption></figure></div>
+   <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--back)" class="s"/><text x="32" y="36" font-size="20" fill="var(--back)">28</text></svg>
-     <div><h3 class="cg">South Camp, Sunset State Beach</h3><div class="where"><b>Site #28</b> · Watsonville, California · Booked</div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1230">South Camp, Sunset State <span class="nw">Beach<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Site #28</b> · Watsonville, California · Booked</div><p class="drive"><b>Drive from San Simeon:</b> ~4 hrs (130 mi) plus Big Sur stops on Hwy 1</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for South Camp, Sunset State Beach" data-pin="https://www.google.com/maps/search/?api=1&query=South+Camp%2C+Sunset+State+Beach%2C+Watsonville%2C+CA"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open South Camp, Sunset State Beach in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=South+Camp%2C+Sunset+State+Beach%2C+Watsonville%2C+CA">Open</a><span class="pinmsg" role="status"></span></div></div></div>
+    <div class="nbody" id="nb-d1230">
     <dl class="facts">
-     <div><dt>Drive</dt><dd>~4 hrs (130 mi) plus Big Sur stops on Hwy 1</dd></div>
      <div><dt>Hookups</dt><dd>None. Check water on arrival</dd></div>
      <div><dt>Cost</dt><dd>$35 + reservation fee</dd></div>
      <div><dt>Site</dt><dd>Ocean side, by the beach trail. Trailer max 31 ft</dd></div>
@@ -1359,16 +1270,17 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div class="note alt"><b>Backup:</b> Pfeiffer Big Sur State Park: sleep in Big Sur, longer drive on 12/31.</div>
     </div>
     <a class="go" href="https://www.google.com/maps/dir/?api=1&origin=Washburn+Campground+San+Simeon+CA&destination=Sunset+State+Beach+CA&waypoints=Point+Sur+Lightstation|Bixby+Bridge&travelmode=driving">Directions</a><button class="go proofgo" type="button" data-night="d1230" aria-haspopup="dialog">Reservation email</button>
+    </div>
    </div>
   </article>
 
-  <article class="night b" id="d1231">
-   <div class="date"><span class="dtxt"><span class="dw">Thursday</span><span class="dd">12/31</span><span class="nn">Night 14 · NYE</span></span><svg class="card-pin" style="--enamel:#3a2f55;--t:2deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-redwood"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.1deg"><img src="photos/humboldt-redwoods.webp" width="720" height="540" loading="lazy" decoding="async" alt="Towering redwood trunks along the Avenue of the Giants in Humboldt Redwoods State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Avenue_of_the_Giants_-_Humboldt_Redwoods_State_Park_-_DSC02416.JPG">Daderot</a> · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · cropped</figcaption></figure></div>
-   <div>
+  <article class="night closed b" id="d1231">
+   <div class="date"><span class="dtxt"><span class="dw">Thursday</span><span class="dd">12/31</span><span class="nn">Night 14 · NYE</span></span><svg class="card-pin" style="--enamel:#3a2f55;--t:2deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-redwood"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.1deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#2f6fb0"><use href="#tack"/></svg><img src="photos/humboldt-redwoods.webp" width="720" height="540" loading="lazy" decoding="async" alt="Towering redwood trunks along the Avenue of the Giants in Humboldt Redwoods State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Avenue_of_the_Giants_-_Humboldt_Redwoods_State_Park_-_DSC02416.JPG">Daderot</a> · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · cropped</figcaption></figure></div>
+   <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--back)" class="s"/><text x="32" y="36" font-size="15" fill="var(--back)">27BU</text></svg>
-     <div><h3 class="cg">Burlington Campground, Humboldt Redwoods State Park</h3><div class="where"><b>Site 27BU</b> · Weott, California · Booked</div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1231">Burlington Campground, Humboldt Redwoods State <span class="nw">Park<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Site 27BU</b> · Weott, California · Booked</div><p class="drive"><b>Drive from Sunset State Beach:</b> ~6.75 hrs (330 mi): Golden Gate, then US-101 north</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Burlington Campground, Humboldt Redwoods State Park" data-pin="https://www.google.com/maps/search/?api=1&query=40.30990%2C-123.91005"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Burlington Campground, Humboldt Redwoods State Park in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=40.30990%2C-123.91005">Open</a><span class="pinmsg" role="status"></span></div></div></div>
+    <div class="nbody" id="nb-d1231">
     <dl class="facts">
-     <div><dt>Drive</dt><dd>~6.75 hrs (330 mi): Golden Gate, then US-101 north</dd></div>
      <div><dt>Hookups</dt><dd>None. Water and coin showers</dd></div>
      <div><dt>Cost</dt><dd>$35 + reservation fee</dd></div>
      <div><dt>Site</dt><dd>Trailer max 24 ft, narrow access road</dd></div>
@@ -1392,16 +1304,17 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div class="note alt"><b>Backup:</b> Hendy Woods State Park, 88 mi south.</div>
     </div>
     <a class="go" href="https://www.google.com/maps/dir/?api=1&origin=Sunset+State+Beach+CA&destination=Burlington+Campground+Weott+CA&waypoints=Golden+Gate+Bridge&travelmode=driving">Directions</a><button class="go proofgo" type="button" data-night="d1231" aria-haspopup="dialog">Reservation email</button>
+    </div>
    </div>
   </article>
 
-  <article class="night b" id="d0101">
-   <div class="date"><span class="dtxt"><span class="dw">Friday</span><span class="dd">1/1</span><span class="nn">Night 15</span></span><svg class="card-pin" style="--enamel:#2f5a48;--t:-3deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-salmon"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1.6deg"><img src="photos/valley-of-the-rogue.webp" width="720" height="540" loading="lazy" decoding="async" alt="The Rogue River running past leafy trees at Valley of the Rogue State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Rogue_River,_Valley_of_Rogue_State_Park_-_DPLA_-_0a733c252bf01c5686d43f946d62eb7f.jpg">Gary Halvorson, Oregon State Archives</a> · <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a> · cropped</figcaption></figure></div>
-   <div>
+  <article class="night closed b" id="d0101">
+   <div class="date"><span class="dtxt"><span class="dw">Friday</span><span class="dd">1/1</span><span class="nn">Night 15</span></span><svg class="card-pin" style="--enamel:#2f5a48;--t:-3deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-salmon"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1.6deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#e3a31f"><use href="#tack"/></svg><img src="photos/valley-of-the-rogue.webp" width="720" height="540" loading="lazy" decoding="async" alt="The Rogue River running past leafy trees at Valley of the Rogue State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Rogue_River,_Valley_of_Rogue_State_Park_-_DPLA_-_0a733c252bf01c5686d43f946d62eb7f.jpg">Gary Halvorson, Oregon State Archives</a> · <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a> · cropped</figcaption></figure></div>
+   <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--back)" class="s"/><text x="32" y="36" font-size="19" fill="var(--back)">B04</text></svg>
-     <div><h3 class="cg">Valley of the Rogue State Park</h3><div class="where"><b>B Loop, site B04</b> · Gold Hill, Oregon · Booked</div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d0101">Valley of the Rogue State <span class="nw">Park<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>B Loop, site B04</b> · Gold Hill, Oregon · Booked</div><p class="drive"><b>Drive from Burlington:</b> ~4.5 hrs (225 mi): US-101 to Crescent City, US-199 up the Smith River</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Valley of the Rogue State Park" data-pin="https://www.google.com/maps/search/?api=1&query=42.40925%2C-123.15019"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Valley of the Rogue State Park in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=42.40925%2C-123.15019">Open</a><span class="pinmsg" role="status"></span></div></div></div>
+    <div class="nbody" id="nb-d0101">
     <dl class="facts">
-     <div><dt>Drive</dt><dd>~4.5 hrs (225 mi): US-101 to Crescent City, US-199 up the Smith River</dd></div>
      <div><dt>Hookups</dt><dd>Full hookups. Recharge everything</dd></div>
      <div><dt>Cost</dt><dd>$67 + $10 reservation fee</dd></div>
      <div><dt>Site</dt><dd>Outer ring of B Loop, on the river-trail side</dd></div>
@@ -1422,17 +1335,18 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      <div class="note dog"><b>Lucy:</b> leashed. The park has a fenced dog park; give her a real stretch before the last day.</div>
     </div>
     <a class="go" href="https://www.google.com/maps/dir/?api=1&origin=Burlington+Campground+Weott+CA&destination=Valley+of+the+Rogue+State+Park+OR&waypoints=Prairie+Creek+Redwoods+State+Park|Crescent+City+CA&travelmode=driving">Directions</a><button class="go proofgo" type="button" data-night="d0101" aria-haspopup="dialog">Reservation email</button>
+    </div>
    </div>
   </article>
 
-  <article class="night b" id="d0102">
+  <article class="night closed b" id="d0102">
    <span class="tape sky tl" aria-hidden="true"></span>
    <div class="date"><span class="dtxt"><span class="dw">Saturday</span><span class="dd">1/2</span><span class="nn">Home</span></span><svg class="card-pin" style="--enamel:#b8452f;--t:4deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-home"/><use href="#pin-gloss"/></svg></div>
-   <div>
+   <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--back)" class="s"/><text x="32" y="36" font-size="14" fill="var(--back)">HOME</text></svg>
-     <div><h3 class="cg">Portland drop-off, then West Seattle</h3><div class="where"><b>Return the Bean south of downtown Portland</b></div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d0102">Portland drop-off, then West <span class="nw">Seattle<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Return the Bean south of downtown Portland</b></div><p class="drive"><b>Drive from Valley of the Rogue:</b> ~5 hrs towing (255 mi), then ~3 hrs unloaded</p></div></div>
+    <div class="nbody" id="nb-d0102">
     <dl class="facts">
-     <div><dt>Drive</dt><dd>~5 hrs towing (255 mi), then ~3 hrs unloaded</dd></div>
      <div><dt>Passes</dt><dd>I-5's Sexton and Smith Hill summits can need chains. Check TripCheck</dd></div>
     </dl>
     <div class="cols">
@@ -1445,11 +1359,93 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
      </ul></div>
     </div>
     <a class="go" href="https://www.google.com/maps/dir/?api=1&origin=Valley+of+the+Rogue+State+Park+OR&destination=West+Seattle+WA&waypoints=Portland+OR&travelmode=driving">Directions</a>
+    </div>
    </div>
   </article>
 
  </div>
 </main>
+
+<section class="band kitchen" id="kitchen" aria-labelledby="kitchen-h">
+ <div class="wrap">
+  <div class="secthead"><h2 id="kitchen-h">Camp kitchen: the way down</h2><span class="hs" aria-hidden="true"><svg class="stk " style="--r:-6deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-coffee"/></g></svg><svg class="stk " style="--r:8deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-smore"/></g></svg></span></div>
+  <p class="sec">Six dinners and six light breakfasts for two, Dec 18 to Christmas Eve morning, cooked in the Bean&rsquo;s galley and the wok. Store-bought sauces and shelf-stable shortcuts keep the cold food small enough for the 40L cooler, with fresh produce on top. Each card links the scratch recipe it&rsquo;s based on. No shrimp and no raw tomatoes anywhere.</p>
+  <div class="kplan">
+   <div><h3>One shop</h3><p>Fred Meyer, 3300 E Portland Rd in Newberg, a few minutes from the Bean pickup. Your shopping list is in Keep. Smith&rsquo;s (Nevada, Utah) and Fry&rsquo;s (Arizona) are the same Kroger family if you need to top up.</p></div>
+   <div><h3>Fits the 40L cooler</h3><ul><li>Only ten things need cold: four meats, eggs, cheese, butter, broccolini, scallions and cilantro.</li><li>The frozen meatballs go in first, at the bottom. They chill everything else and are thawed by 12/21.</li><li>Bacon, canned chicken, sauces, bread, potatoes, cabbage and fruit ride in the cupboard. Once opened, the stir-fry sauce and bacon go in the cooler door.</li></ul></div>
+   <div><h3>Water and labels</h3><ul><li>The dry nights (12/19, 12/20) use ready rice and gnocchi that cook in their sauce.</li><li>The mash takes about 1½ quarts from the jug on 12/21.</li><li>Skim the sauce labels for shrimp. The usual versions of these sauces don&rsquo;t have it.</li></ul></div>
+  </div>
+  <div class="menugrid">
+   <article class="mcard" id="m-d1218" aria-labelledby="mh-d1218">
+    <figure class="mphoto"><img src="photos/dishes/butter.webp" width="640" height="400" loading="lazy" decoding="async" alt="Butter chicken in a bowl beside a basket of butter naan"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Butter_naan_and_butter_chicken.jpg">Radhika41</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · cropped</figcaption></figure>
+    <p class="mwhen">Fri 12/18 · Cove Palisades · plugged in</p>
+    <h3 id="mh-d1218">Butter chicken with garlic naan</h3>
+    <ul class="mtags" aria-label="Notes"><li>Indian</li><li>25 min</li><li>Two burners</li></ul>
+    <h4 class="mingh">Ingredients for two</h4>
+    <ul class="ming"><li>1 lb boneless skinless chicken thighs, bite-size</li><li>1 tbsp oil</li><li>1 jar (about 15 oz) butter chicken simmer sauce</li><li>2 garlic naan</li><li>1 pouch ready basmati rice</li><li>A little cilantro from the taco bunch</li></ul>
+    <details><summary>Camp method</summary><ol><li>Sear the chicken in the oil in batches, about 3 min a side.</li><li>Pour in the simmer sauce and simmer 8–10 min until the chicken is cooked through.</li><li>Warm the naan in a dry pan, about 1 min a side, and heat the rice pouch.</li><li>Top with cilantro.</li></ol></details>
+    <p class="msrc">Based on <a href="https://cafedelites.com/butter-chicken/">Cafe Delites, Butter Chicken</a>. Shortcut: a jar of butter chicken simmer sauce stands in for the scratch marinade and sauce.</p>
+    <p class="mbreak"><b>Sat 12/19 breakfast:</b> instant oatmeal with banana and a spoon of peanut butter.</p>
+   </article>
+   <article class="mcard" id="m-d1219" aria-labelledby="mh-d1219">
+    <figure class="mphoto"><img src="photos/dishes/mongolian.webp" width="640" height="400" loading="lazy" decoding="async" alt="A plate of Mongolian beef"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Mongolian_beef.jpg">Memoryboylove</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · cropped</figcaption></figure>
+    <p class="mwhen">Sat 12/19 · Page Springs · dry camp</p>
+    <h3 id="mh-d1219">Mongolian beef with scallions</h3>
+    <ul class="mtags" aria-label="Notes"><li>Chinese-American</li><li class="wok">Wok</li><li>15 min</li><li>Low water</li></ul>
+    <h4 class="mingh">Ingredients for two</h4>
+    <ul class="ming"><li>1 lb beef for stir-fry (pre-sliced)</li><li>2 tbsp oil</li><li>About ½ cup teriyaki or Mongolian stir-fry sauce (half the bottle)</li><li>Half the scallions, in 2 in pieces, whites and greens split</li><li>1 pouch ready jasmine rice</li></ul>
+    <details><summary>Camp method</summary><ol><li>Pat the beef dry. Wok on high with the oil.</li><li>Sear the beef in 2 batches, about 1 min a side, and plate it.</li><li>Scallion whites 30 seconds, then the sauce. Let it bubble 1 min.</li><li>Toss the beef and scallion greens back in for 30 seconds.</li><li>Heat the rice pouch in the frypan. No pot of water tonight.</li><li>Cap the sauce and keep it in the cooler door.</li></ol></details>
+    <p class="msrc">Based on <a href="https://thewoksoflife.com/2015/07/mongolian-beef-recipe/">The Woks of Life, Mongolian Beef</a>. Shortcut: pre-sliced stir-fry beef and a bottled stir-fry sauce. The rest of the bottle goes into the yaki udon on 12/22.</p>
+    <p class="mbreak"><b>Sun 12/20 breakfast (out by 8):</b> peanut butter and banana bagels, clementines.</p>
+   </article>
+   <article class="mcard" id="m-d1220" aria-labelledby="mh-d1220">
+    <figure class="mphoto"><img src="photos/dishes/gnocchi.webp" width="640" height="400" loading="lazy" decoding="async" alt="Gnocchi with coins of sausage on a white plate"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Gnocchi_Salsiccia_-_Giuseppes_2026-08-17.jpg">Andy Li</a> · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · cropped</figcaption></figure>
+    <p class="mwhen">Sun 12/20 · Spencer Hot Springs · no water, 22°</p>
+    <h3 id="mh-d1220">Skillet gnocchi with chicken sausage and broccolini</h3>
+    <ul class="mtags" aria-label="Notes"><li>Italian-American</li><li class="wok">One pan (wok works)</li><li>20 min</li><li>Low water</li></ul>
+    <h4 class="mingh">Ingredients for two</h4>
+    <ul class="ming"><li>1 tbsp oil</li><li>12 oz precooked chicken sausage (4 links), sliced into coins</li><li>1 lb shelf-stable potato gnocchi</li><li>1 jar (15 oz) Alfredo sauce + ¼ cup water</li><li>1 bunch broccolini, cut into 1 in pieces</li><li>Pepper</li></ul>
+    <details><summary>Camp method</summary><ol><li>Brown the sausage coins in the oil, 4 min.</li><li>Add the gnocchi and stir 2–3 min until they take a little color.</li><li>Pour in the Alfredo and water, scatter the broccolini on top, cover and simmer 5–6 min, stirring, until the gnocchi are tender. They cook in the sauce, so no pot of boiling water.</li></ol></details>
+    <p class="msrc">Based on <a href="https://cravinghomecooked.com/skillet-gnocchi-with-sausage-and-kale/">Craving Home Cooked, Skillet Gnocchi with Sausage and Kale</a>. Shortcut: precooked chicken sausage and a jar of Alfredo instead of raw sausage, broth, cream and Parmesan. Broccolini replaces the kale, so one vegetable covers two nights.</p>
+    <p class="mbreak"><b>Mon 12/21 breakfast:</b> bacon, egg and cheese bagel sandwiches.</p>
+   </article>
+   <article class="mcard" id="m-d1221" aria-labelledby="mh-d1221">
+    <figure class="mphoto"><img src="photos/dishes/swedish.webp" width="640" height="400" loading="lazy" decoding="async" alt="Swedish meatballs on mashed potatoes with lingonberries in a paper tray"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:K%C3%B6ttbullar_och_potatismos_fr%C3%A5n_Cronwalls_gatuk%C3%B6k_i_Falk%C3%B6ping_8579.jpg">Gunnar Creutz</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · cropped</figcaption></figure>
+    <p class="mwhen">Mon 12/21 · Cathedral Gorge · plugged in, 15°</p>
+    <h3 id="mh-d1221">Swedish meatballs with broccolini and golden mash</h3>
+    <ul class="mtags" aria-label="Notes"><li>Swedish</li><li>35 min</li><li>Two burners</li></ul>
+    <h4 class="mingh">Ingredients for two</h4>
+    <ul class="ming"><li>12–16 oz frozen fully cooked meatballs (they ride at the bottom of the cooler as an ice pack and are thawed by tonight)</li><li>1 jar (12 oz) beef gravy + 2 tbsp evaporated milk</li><li>1½ lb golden potatoes</li><li>2 tbsp butter + ¼ cup evaporated milk for the mash, salt and pepper</li><li>The second bunch of broccolini, 1 tbsp oil, salt, a squeeze of lime</li><li>Lingonberry jam on the side (optional)</li></ul>
+    <details><summary>Camp method</summary><ol><li>Cut the potatoes into 1½ in chunks, cover with salted water (about 1½ qt from the jug) and boil 15–18 min until a fork slides in.</li><li>Meanwhile simmer the gravy and meatballs in the frypan 8–10 min until hot through, then stir in the evaporated milk.</li><li>Drain the potatoes and mash them in the pot with the butter, evaporated milk, salt and pepper.</li><li>Broccolini in the wok on high with the oil, 3 min. Add a splash of water, cover 2 min, then salt and lime.</li><li>Plate it IKEA style: mash, meatballs, gravy, a spoon of jam.</li></ol></details>
+    <p class="msrc">Based on <a href="https://www.recipetineats.com/swedish-meatballs/">RecipeTin Eats, Swedish Meatballs</a>. Shortcut: frozen cooked meatballs in jarred beef gravy. A small can of evaporated milk stands in for the cream and makes the mash creamy too.</p>
+    <p class="mbreak"><b>Tue 12/22 breakfast:</b> instant oatmeal with banana and clementines.</p>
+   </article>
+   <article class="mcard" id="m-d1222" aria-labelledby="mh-d1222">
+    <figure class="mphoto"><img src="photos/dishes/udon.webp" width="640" height="400" loading="lazy" decoding="async" alt="Yaki udon with cabbage, carrot, pork and mushrooms on a white plate"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Yaki-udon.jpg">Blue Lotus</a> · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · cropped</figcaption></figure>
+    <p class="mwhen">Tue 12/22 · Zion · electric and water</p>
+    <h3 id="mh-d1222">Yaki udon with bacon and cabbage</h3>
+    <ul class="mtags" aria-label="Notes"><li>Japanese</li><li class="wok">Wok</li><li>20 min</li></ul>
+    <h4 class="mingh">Ingredients for two</h4>
+    <ul class="ming"><li>18–21 oz shelf-stable stir-fry udon (3 packs)</li><li>6 slices precooked bacon, chopped</li><li>¼ small green cabbage, in 1½ in pieces</li><li>The rest of the scallions</li><li>The rest of the stir-fry sauce (about ⅓ cup)</li><li>1 tbsp oil</li></ul>
+    <details><summary>Camp method</summary><ol><li>Loosen the udon in hot water for a minute and drain.</li><li>Wok on high with the oil: crisp the bacon 1–2 min and lift it out.</li><li>Stir-fry the cabbage and scallion whites 3 min, then the noodles 30 seconds.</li><li>Add the sauce and bacon and toss 1–2 min until glossy. Top with the scallion greens.</li></ol></details>
+    <p class="msrc">Based on <a href="https://www.foodnetwork.com/recipes/food-network-kitchen/yaki-udon-4664860">Food Network Kitchen, Yaki Udon</a>. Shortcut: shelf-stable precooked bacon instead of chicken breast, cabbage from the taco night, and the rest of the stir-fry sauce from 12/19.</p>
+    <p class="mbreak"><b>Wed 12/23 breakfast:</b> peanut butter and banana bagels, clementines.</p>
+   </article>
+   <article class="mcard" id="m-d1223" aria-labelledby="mh-d1223">
+    <figure class="mphoto"><img src="photos/dishes/tinga.webp" width="640" height="400" loading="lazy" decoding="async" alt="Two chicken tinga tacos on corn tortillas"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:El_Pavo_Real_Lunch_Chicken_Tinga_Tacos.jpg">Infrogmation of New Orleans</a> · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · cropped</figcaption></figure>
+    <p class="mwhen">Wed 12/23 · Dead Horse Ranch · electric and water</p>
+    <h3 id="mh-d1223">Chicken tinga tacos</h3>
+    <ul class="mtags" aria-label="Notes"><li>Mexican</li><li>15 min</li><li>No raw tomato</li></ul>
+    <h4 class="mingh">Ingredients for two</h4>
+    <ul class="ming"><li>2 cans (12.5 oz each) chunk chicken breast, drained</li><li>1 pouch (about 8 oz) chipotle taco skillet sauce</li><li>Corn tortillas</li><li>2 avocados, sliced</li><li>Shredded cabbage (the rest of the head), shredded cheese, cilantro, lime wedges</li></ul>
+    <details><summary>Camp method</summary><ol><li>Warm the chicken in the skillet sauce 5–6 min until steaming, breaking it up with a fork.</li><li>Char the tortillas in a dry pan.</li><li>Build the tacos with avocado, cabbage, cheese, cilantro and lime. Save about 1½ cups of chicken for the morning.</li></ol></details>
+    <p class="msrc">Based on <a href="https://pinchofyum.com/the-best-chicken-tinga-tacos">Pinch of Yum, The Best Chicken Tinga Tacos</a>. Shortcut: canned chicken in a chipotle taco skillet sauce, so nothing for night 6 has to stay cold. If you pass a store on the 23rd, a rotisserie chicken is a good upgrade.</p>
+    <p class="mbreak"><b>Thu 12/24 breakfast:</b> Christmas Eve breakfast tacos with the leftover chicken, scrambled eggs and cheese.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
 
 <footer class="band src" id="sources" style="border-top:1px solid var(--line)">
  <div class="wrap">
@@ -1491,6 +1487,7 @@ h3.cg{font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.015em;ma
    <li><a href="https://cafedelites.com/butter-chicken/">Cafe Delites: Butter Chicken</a> · <a href="https://thewoksoflife.com/2015/07/mongolian-beef-recipe/">The Woks of Life: Mongolian Beef</a> · <a href="https://cravinghomecooked.com/skillet-gnocchi-with-sausage-and-kale/">Craving Home Cooked: Skillet Gnocchi</a> · <a href="https://www.recipetineats.com/swedish-meatballs/">RecipeTin Eats: Swedish Meatballs</a> · <a href="https://www.foodnetwork.com/recipes/food-network-kitchen/yaki-udon-4664860">Food Network: Yaki Udon</a> · <a href="https://pinchofyum.com/the-best-chicken-tinga-tacos">Pinch of Yum: Chicken Tinga Tacos</a></li>
    <li><a href="https://www.fredmeyer.com/stores/grocery/or/newberg/newberg/701/00220">Fred Meyer: Newberg store</a></li>
    <li><a href="https://www.weather.gov">National Weather Service</a> forecasts, and <a href="https://open-meteo.com/">weather data by Open-Meteo.com</a> (ECMWF and GFS, CC BY 4.0), pulled Dec 17</li>
+   <li><a href="https://traveloregon.com/things-to-do/eat-drink/restaurants/the-fields-station-cafe">Travel Oregon: The Fields Station</a> · <a href="https://travelnevada.com/motels/denio-junction/">Travel Nevada: Denio Junction</a> · <a href="https://aaa.com/roadtrips/pacific-southwest/reese-river-valley-scenic-drive-SB564885">AAA: Reese River Valley Scenic Drive (NV-305)</a>. Fuel distances measured with OpenStreetMap routing.</li>
    <li><a href="https://quickmap.dot.ca.gov">Caltrans QuickMap</a> · <a href="https://www.tripcheck.com">ODOT TripCheck</a> · <a href="https://az511.gov">AZ511</a></li>
   </ol>
   <p class="foot" style="margin-top:18px">Drive times assume towing at moderate speed with no long stops. Lost Dutchman's site number is on your own confirmation.</p>
@@ -1832,8 +1829,8 @@ Promise.all([json('vendor/states-10m.json'),json('vendor/neighbors-50m.json'),do
  .then(draw);
 
 const links=[...document.querySelectorAll('#navin a')];
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})})}})},{rootMargin:'-30% 0px -60% 0px'});
-document.querySelectorAll('#bean,#kitchen,#sites,.night,#sources').forEach(n=>io.observe(n));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})})}})},{rootMargin:'-12% 0px -80% 0px'});
+document.querySelectorAll('#bean,#kitchen,.night,#sources').forEach(n=>io.observe(n));
 const reel=document.getElementById('reel'),rb=[...document.querySelectorAll('.rbtn')];
 if(reel&&rb.length===2){
  const upd=()=>{rb[0].disabled=reel.scrollLeft<=4;rb[1].disabled=reel.scrollLeft+reel.clientWidth>=reel.scrollWidth-4};
@@ -1841,16 +1838,22 @@ if(reel&&rb.length===2){
  reel.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 }
 
-const shop=document.getElementById('shop');
-if(shop){
- const KEY='crt26-shop',boxes=[...shop.querySelectorAll('input[type=checkbox]')],cnt=document.getElementById('shopcount');
- let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
- const upd=()=>{const on=boxes.filter(b=>b.checked);cnt.textContent=on.length+' of '+boxes.length+' in the cart';try{localStorage.setItem(KEY,JSON.stringify(on.map(b=>b.dataset.k)))}catch(e){}};
- boxes.forEach(b=>{b.checked=saved.includes(b.dataset.k);b.addEventListener('change',upd)});
- document.getElementById('shopclear').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);upd()});
- upd();
-}
 addEventListener('beforeprint',()=>document.querySelectorAll('.mcard details').forEach(d=>d.open=true));
+
+const cards=[...document.querySelectorAll('.night')],xall=document.getElementById('expandall');
+const setOpen=(c,o)=>{c.classList.toggle('closed',!o);const t=c.querySelector('.ntoggle');if(t)t.setAttribute('aria-expanded',String(o))};
+const sync=()=>{if(!xall)return;const o=cards.every(c=>!c.classList.contains('closed'));xall.textContent=o?'Collapse all':'Expand all';xall.setAttribute('aria-pressed',String(o))};
+cards.forEach(c=>{const t=c.querySelector('.ntoggle');if(!t)return;t.addEventListener('click',()=>{setOpen(c,c.classList.contains('closed'));sync()});
+ const ph=c.querySelector('.snap img');if(ph)ph.addEventListener('click',()=>{if(c.classList.contains('closed')){setOpen(c,true);sync()}})});
+if(xall)xall.addEventListener('click',()=>{const o=xall.getAttribute('aria-pressed')!=='true';cards.forEach(c=>setOpen(c,o));sync()});
+const openHash=()=>{const id=decodeURIComponent(location.hash.slice(1)),t=id&&document.getElementById(id);if(t&&t.classList.contains('night')){setOpen(t,true);sync()}};
+addEventListener('hashchange',openHash);openHash();
+document.querySelectorAll('.pinbtn').forEach(b=>b.addEventListener('click',async()=>{
+ const u=b.dataset.pin,msg=b.parentNode.querySelector('.pinmsg');
+ try{await navigator.clipboard.writeText(u);msg.textContent='Copied. Paste it into Maps or a text.'}
+ catch(e){window.prompt('Copy this map pin:',u);msg.textContent=''}
+ clearTimeout(b._t);b._t=setTimeout(()=>{msg.textContent=''},5000);
+}));
 }
 
 </script>
