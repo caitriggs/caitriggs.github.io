@@ -86,6 +86,7 @@ h1 .hl{background:linear-gradient(transparent 58%,var(--hiT) 58%,var(--hiT) 92%,
 .legs{display:grid;gap:12px;font-size:15px}
 .leg{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
 .leg i{display:block;height:6px;border-radius:3px;margin-top:9px}
+.leg p{margin:0}
 .crew{display:inline-block;margin-top:6px;padding:2px 9px;border:1.5px dashed var(--line);border-radius:999px;font:700 13px/1.5 Overpass,system-ui,sans-serif;color:var(--mute)}
 .mapcard{display:flex;flex-direction:column;background:var(--card);padding:10px;border-radius:3px;box-shadow:var(--lift)}
 .fig{position:relative;flex:1;min-height:540px;background:#d5e9f0;overflow:hidden;border-radius:2px}
@@ -97,8 +98,10 @@ h1 .hl{background:linear-gradient(transparent 58%,var(--hiT) 58%,var(--hiT) 92%,
 .maplinks{display:flex;flex-wrap:wrap;gap:8px 10px;padding:12px 2px 2px}
 .maplinks .go{margin-top:0;flex:1 1 210px;justify-content:center;gap:10px;border-color:var(--c);color:var(--c)}
 .maplinks .go i{flex:none;width:22px;height:6px;border-radius:3px;background:var(--c)}
+.maplinks .go i.dots,.leg i.dots{border-radius:0;background:radial-gradient(circle at 3px 3px,var(--back) 2.6px,transparent 3.1px) 0 0/8px 6px repeat-x}
 .maplinks p{flex-basis:100%;margin:2px 0 0;font-size:13.5px;line-height:1.45;color:var(--mute)}
 .fig text.lab{font:700 12.5px Overpass,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fffaf0;stroke-width:4px;stroke-linejoin:round}
+.fig text.lab.bk{font-style:italic;fill:var(--back)}
 .fig text.foot{font:400 12.5px Overpass,system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:#fffaf0;stroke-width:4px;stroke-linejoin:round}
 .fig text.stn{font:800 10px Overpass,system-ui,sans-serif;letter-spacing:.16em;fill:#54442f;paint-order:stroke;stroke:rgba(255,250,240,.7);stroke-width:2.5px;stroke-linejoin:round}
 @media(max-width:519px){.fig text.lab{font-size:12px}.fig text.stn{font-size:9.5px}}
@@ -174,6 +177,7 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;letter-spacing:-.02em;font-
 /* ---------- night cards ---------- */
 .leghead{display:flex;align-items:center;gap:14px;margin-top:10px}
 .leghead i{flex:0 0 46px;height:8px;border-radius:4px}
+.leghead i.dots{border-radius:0;background:radial-gradient(circle at 4px 4px,var(--back) 3.4px,transparent 3.9px) 0 0/10px 8px repeat-x}
 .leghead h2{margin:0}
 .night{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:10px 28px;margin:0 0 26px;padding:24px clamp(16px,2.6vw,30px) 24px clamp(22px,2.8vw,34px);background:var(--card);border-radius:4px;box-shadow:var(--lift);scroll-margin-top:84px;break-inside:avoid}
 .night::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;border-radius:4px 0 0 4px;background:var(--leg)}
@@ -345,7 +349,24 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
 .quick a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 14px Overpass,system-ui,sans-serif;text-decoration:none}
 .quick a.qd{border-color:var(--down);color:var(--down)}.quick a.qb{border-color:var(--back);color:var(--back)}
 .quick a:hover{text-decoration:underline;text-underline-offset:3px}
-.leghead,#prep,#bean,#kitchen,#sources{scroll-margin-top:78px}
+.leghead,#prep,#bean,#kitchen,#backup,#sources,.bday{scroll-margin-top:78px}
+.storm{margin:10px 0 0;padding:8px 12px;border-left:4px solid var(--back);background:#e6f0f3;border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.45;max-width:46em}
+.storm b{font-weight:800}
+.backup .sec{max-width:72ch}
+.backup .kplan>div{border-top:4px dotted var(--back)}
+.bsame{margin:0 0 14px;font-size:15px;color:var(--mute)}
+.bsame b{color:var(--ink)}
+.bdays{display:grid;gap:16px 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));margin:0 0 16px}
+.bday{display:flex;flex-direction:column;padding:16px 18px 16px;border-radius:3px;background:var(--card);box-shadow:var(--lift);border-left:6px dotted var(--back)}
+.bdate{font:800 13px/1.3 Overpass,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--back)}
+.bday h3{margin:2px 0 2px;font-size:20px;font-weight:800}
+.bday .drive{margin-top:2px}
+.bday .rain{margin:4px 0 0;font-size:14.5px;line-height:1.45;color:var(--mute)}
+.bday h4{margin:12px 0 4px;font-size:15px}
+.bday ul{margin:0 0 14px;padding-left:18px;font-size:15px}
+.bday li+li{margin-top:6px}
+.bday .skip{margin:-6px 0 14px;font-size:14px;color:var(--mute)}
+.bday .go{align-self:flex-start;margin-top:auto;border-color:var(--back);color:var(--back)}
 .drive{margin:6px 0 0;font-size:14.5px;line-height:1.45}
 .drive b{font-weight:800}
 @media print{
@@ -781,7 +802,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
    <span class="slot" aria-hidden="true"></span>
    <h1>Seattle to <span class="hl">Lost Dutchman</span> and back, towing the Bean</h1>
    <p class="lede">Dec 18 2026 – Jan 2 2027. Inland and off the interstates on the way down, Pacific Coast on the way back. Every night is booked or first-come, and every site is listed by loop and number.</p>
-   <nav class="quick" aria-label="Jump to a section"><a class="qd" href="#way-down">The way down</a><a class="qb" href="#way-back">The way back</a><a href="#kitchen">Camp kitchen</a><a href="#prep">Before you roll</a><a href="#bean">The Bean</a></nav>
+   <nav class="quick" aria-label="Jump to a section"><a class="qd" href="#way-down">The way down</a><a class="qb" href="#way-back">The way back</a><a class="qb" href="#backup">Storm backup</a><a href="#kitchen">Camp kitchen</a><a href="#prep">Before you roll</a><a href="#bean">The Bean</a></nav>
    </div></div>
    <svg class="stk st-trailer" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-trailer"/></g></svg>
   </div>
@@ -796,16 +817,18 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
    <div class="legs">
     <div class="leg"><i style="background:var(--down)"></i><div><b>Way down, Dec 18–24.</b> Mt Hood, Oregon's high desert, Nevada's US-50, Zion, Sedona country. At most 4–5 hrs a day except the Nevada crossing.<br><span class="crew">Crew: Max, Cait &amp; Lucy</span></div></div>
     <div class="leg"><i style="background:var(--back)"></i><div><b>Way back, Dec 27 – Jan 2.</b> Joshua Tree, a night in Malibu for Casey, Big Sur, the redwoods on New Year's Eve, then the Rogue.<br><span class="crew">Crew: Max, Cait, Lucy + Amanda</span></div></div>
+    <div class="leg"><i class="dots"></i><p><b>Storm backup, Dec 29 – Jan 1.</b> If heavy rain hits the coast, go inland through Paso Robles and Lodi wine country, then up I-5. <a href="#backup">See the backup</a></p></div>
    </div>
    </div>
    <svg class="stk st-lucy" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-lucy"/></g></svg>
   </div>
   <div class="mapcard">
    <span class="tape mint tl" aria-hidden="true"></span><span class="tape mustard tr" aria-hidden="true"></span>
-   <div class="fig" id="map" role="img" aria-label="Route map: a loop from Seattle down through Oregon, Nevada, Utah and Arizona to Lost Dutchman, and back up the California coast to Portland and Seattle."></div>
+   <div class="fig" id="map" role="img" aria-label="Route map: a loop from Seattle down through Oregon, Nevada, Utah and Arizona to Lost Dutchman, and back up the California coast to Portland and Seattle, with a dotted storm backup inland through Paso Robles, Lodi and Redding."></div>
    <nav class="maplinks" aria-label="Full routes in Google Maps">
     <a class="go" style="--c:var(--down)" href="https://www.google.com/maps/dir/?api=1&origin=West+Seattle+WA&destination=Lost+Dutchman+State+Park+AZ&waypoints=Portland+OR%7CCove+Palisades+State+Park+OR%7CPage+Springs+Campground+Frenchglen+OR%7CSpencer+Hot+Springs+NV%7CCathedral+Gorge+State+Park+NV%7CWatchman+Campground+Zion+UT%7CNavajo+Bridge+AZ%7CSedona+AZ%7CDead+Horse+Ranch+State+Park+AZ&travelmode=driving"><i aria-hidden="true"></i>Way down in Google Maps</a>
     <a class="go" style="--c:var(--back)" href="https://www.google.com/maps/dir/?api=1&origin=Lost+Dutchman+State+Park+AZ&destination=West+Seattle+WA&waypoints=Cottonwood+Visitor+Center+Joshua+Tree%7CIndian+Cove+Campground+CA%7CMalibu+Creek+State+Park+CA%7CWashburn+Campground+San+Simeon+CA%7CBixby+Bridge%7CSunset+State+Beach+CA%7CBurlington+Campground+Weott+CA%7CValley+of+the+Rogue+State+Park+OR%7CPortland+OR&travelmode=driving"><i aria-hidden="true"></i>Way back in Google Maps</a>
+    <a class="go" style="--c:var(--back)" href="https://www.google.com/maps/dir/?api=1&amp;origin=Malibu+Creek+State+Park+CA&amp;destination=West+Seattle+WA&amp;waypoints=Solvang+CA%7CPaso+Robles+CA%7CLodi+CA%7CRedding+CA%7CValley+of+the+Rogue+State+Park+OR%7CPortland+OR&amp;travelmode=driving"><i class="dots" aria-hidden="true"></i>Storm backup in Google Maps</a>
     <p>Every campsite in order, for the big picture. Each night's Directions button has that day's detours. On a phone, open these in the Google Maps app, because phone browsers only handle three stops.</p>
    </nav>
   </div>
@@ -835,7 +858,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
 </section>
 
 <nav class="nav" aria-label="Jump to a night"><div class="in" id="navin">
- <a href="#bean">Bean</a><a class="d" href="#d1218">Fri 12/18</a><a class="d" href="#d1219">Sat 12/19</a><a class="d" href="#d1220">Sun 12/20</a><a class="d" href="#d1221">Mon 12/21</a><a class="d" href="#d1222">Tue 12/22</a><a class="d" href="#d1223">Wed 12/23</a><a class="d" href="#d1224">12/24–26</a><a class="b" href="#d1227">Sun 12/27</a><a class="b" href="#d1228">Mon 12/28</a><a class="b" href="#d1229">Tue 12/29</a><a class="b" href="#d1230">Wed 12/30</a><a class="b" href="#d1231">Thu 12/31</a><a class="b" href="#d0101">Fri 1/1</a><a class="b" href="#d0102">Sat 1/2</a><a href="#sources">Sources</a><a href="#kitchen">Kitchen</a>
+ <a href="#bean">Bean</a><a class="d" href="#d1218">Fri 12/18</a><a class="d" href="#d1219">Sat 12/19</a><a class="d" href="#d1220">Sun 12/20</a><a class="d" href="#d1221">Mon 12/21</a><a class="d" href="#d1222">Tue 12/22</a><a class="d" href="#d1223">Wed 12/23</a><a class="d" href="#d1224">12/24–26</a><a class="b" href="#d1227">Sun 12/27</a><a class="b" href="#d1228">Mon 12/28</a><a class="b" href="#d1229">Tue 12/29</a><a class="b" href="#d1230">Wed 12/30</a><a class="b" href="#d1231">Thu 12/31</a><a class="b" href="#d0101">Fri 1/1</a><a class="b" href="#d0102">Sat 1/2</a><a class="b" href="#backup">Backup</a><a href="#sources">Sources</a><a href="#kitchen">Kitchen</a>
 </div></nav>
 
 <section class="band" id="prep">
@@ -1138,6 +1161,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
 
   <div class="leghead" id="way-back" style="margin-top:28px"><i style="background:var(--back)"></i><h2>The way back</h2><span class="hs" aria-hidden="true"><svg class="stk " style="--r:-4deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-smore"/></g></svg><svg class="stk " style="--r:10deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-compass"/></g></svg></span></div>
   <p class="sec">Six nights to the coast and north. Mostly dry camping, so the Bean runs on what it stored in Arizona.</p>
+  <p class="storm" role="note"><b>Storm watch:</b> NOAA gives California a high risk of heavy rain Dec 29–31, with landslides and river flooding possible near the coast. If that holds, switch to the <a href="#backup">way back backup</a> after Malibu.</p>
 
   <article class="night closed b has-stk" id="d1227">
    <svg class="stk " style="--r:-7deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-joshua"/></g></svg>
@@ -1213,7 +1237,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
    <div class="date"><span class="dtxt"><span class="dw">Tuesday</span><span class="dd">12/29</span><span class="nn">Night 12</span></span><svg class="card-pin" style="--enamel:#2e6f86;--t:5deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-seal"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.8deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#8a3fa0"><use href="#tack"/></svg><img src="photos/san-simeon.webp" width="720" height="540" loading="lazy" decoding="async" alt="Rocky coastline and surf along the north end of Hearst San Simeon State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:North_Coast,_Hearst-San_Simeon_state_park_(49978340726).jpg">Peter D. Tillman</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a> · cropped</figcaption></figure></div>
    <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--back)" class="s"/><text x="32" y="36" font-size="15" fill="var(--back)">W233</text></svg>
-     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1229">Washburn Campground, Hearst San Simeon State <span class="nw">Park<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Primitive site W233</b> · San Simeon, California · Booked</div><p class="drive"><b>Drive from Malibu Creek:</b> ~5 hrs (230 mi): PCH to Oxnard if open, then US-101 and Hwy 1</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Washburn Campground, Hearst San Simeon State Park" data-pin="https://www.google.com/maps/search/?api=1&query=35.59447%2C-121.11103"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Washburn Campground, Hearst San Simeon State Park in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=35.59447%2C-121.11103">Open</a><span class="pinmsg" role="status"></span></div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1229">Washburn Campground, Hearst San Simeon State <span class="nw">Park<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Primitive site W233</b> · San Simeon, California · Booked</div><p class="drive"><b>Drive from Malibu Creek:</b> ~5 hrs (230 mi): PCH to Oxnard if open, then US-101 and Hwy 1</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Washburn Campground, Hearst San Simeon State Park" data-pin="https://www.google.com/maps/search/?api=1&query=35.59447%2C-121.11103"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Washburn Campground, Hearst San Simeon State Park in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=35.59447%2C-121.11103">Open</a><span class="pinmsg" role="status"></span></div><p class="storm" role="note"><b>Storm watch:</b> rain likely from the night of 12/28. On the backup you skip PCH and Hwy 1 and take US-101 to Paso Robles. <a href="#b1229">12/29 backup</a></p></div></div>
     <div class="nbody" id="nb-d1229">
     <dl class="facts">
      <div><dt>Hookups</dt><dd>None</dd></div>
@@ -1245,7 +1269,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
    <div class="date"><span class="dtxt"><span class="dw">Wednesday</span><span class="dd">12/30</span><span class="nn">Night 13</span></span><svg class="card-pin" style="--enamel:#1f4e6b;--t:-7deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-wave"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1.4deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#c8382b"><use href="#tack"/></svg><img src="photos/sunset-state-beach.webp" width="720" height="540" loading="lazy" decoding="async" alt="The beach at Sunset State Beach seen through dark coastal cypress branches"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:California_Route_1_Highway_-_Sunset_Beach_and_Park_near_Watsonville_-_panoramio.jpg">David Broad</a> · <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a> · cropped</figcaption></figure></div>
    <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--back)" class="s"/><text x="32" y="36" font-size="20" fill="var(--back)">28</text></svg>
-     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1230">South Camp, Sunset State <span class="nw">Beach<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Site #28</b> · Watsonville, California · Booked</div><p class="drive"><b>Drive from San Simeon:</b> ~4 hrs (130 mi) plus Big Sur stops on Hwy 1</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for South Camp, Sunset State Beach" data-pin="https://www.google.com/maps/search/?api=1&query=South+Camp%2C+Sunset+State+Beach%2C+Watsonville%2C+CA"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open South Camp, Sunset State Beach in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=South+Camp%2C+Sunset+State+Beach%2C+Watsonville%2C+CA">Open</a><span class="pinmsg" role="status"></span></div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1230">South Camp, Sunset State <span class="nw">Beach<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Site #28</b> · Watsonville, California · Booked</div><p class="drive"><b>Drive from San Simeon:</b> ~4 hrs (130 mi) plus Big Sur stops on Hwy 1</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for South Camp, Sunset State Beach" data-pin="https://www.google.com/maps/search/?api=1&query=South+Camp%2C+Sunset+State+Beach%2C+Watsonville%2C+CA"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open South Camp, Sunset State Beach in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=South+Camp%2C+Sunset+State+Beach%2C+Watsonville%2C+CA">Open</a><span class="pinmsg" role="status"></span></div><p class="storm" role="note"><b>Storm watch:</b> about 2.3 in forecast in Big Sur today, the worst day for Hwy 1. Backup: Paso Robles to Lodi on CA-46 and I-5. <a href="#b1230">12/30 backup</a></p></div></div>
     <div class="nbody" id="nb-d1230">
     <dl class="facts">
      <div><dt>Hookups</dt><dd>None. Check water on arrival</dd></div>
@@ -1278,7 +1302,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
    <div class="date"><span class="dtxt"><span class="dw">Thursday</span><span class="dd">12/31</span><span class="nn">Night 14 · NYE</span></span><svg class="card-pin" style="--enamel:#3a2f55;--t:2deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-redwood"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:1.1deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#2f6fb0"><use href="#tack"/></svg><img src="photos/humboldt-redwoods.webp" width="720" height="540" loading="lazy" decoding="async" alt="Towering redwood trunks along the Avenue of the Giants in Humboldt Redwoods State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Avenue_of_the_Giants_-_Humboldt_Redwoods_State_Park_-_DSC02416.JPG">Daderot</a> · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · cropped</figcaption></figure></div>
    <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--back)" class="s"/><text x="32" y="36" font-size="15" fill="var(--back)">27BU</text></svg>
-     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1231">Burlington Campground, Humboldt Redwoods State <span class="nw">Park<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Site 27BU</b> · Weott, California · Booked</div><p class="drive"><b>Drive from Sunset State Beach:</b> ~6.75 hrs (330 mi): Golden Gate, then US-101 north</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Burlington Campground, Humboldt Redwoods State Park" data-pin="https://www.google.com/maps/search/?api=1&query=40.30990%2C-123.91005"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Burlington Campground, Humboldt Redwoods State Park in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=40.30990%2C-123.91005">Open</a><span class="pinmsg" role="status"></span></div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d1231">Burlington Campground, Humboldt Redwoods State <span class="nw">Park<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>Site 27BU</b> · Weott, California · Booked</div><p class="drive"><b>Drive from Sunset State Beach:</b> ~6.75 hrs (330 mi): Golden Gate, then US-101 north</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Burlington Campground, Humboldt Redwoods State Park" data-pin="https://www.google.com/maps/search/?api=1&query=40.30990%2C-123.91005"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Burlington Campground, Humboldt Redwoods State Park in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=40.30990%2C-123.91005">Open</a><span class="pinmsg" role="status"></span></div><p class="storm" role="note"><b>Storm watch:</b> about 2 in forecast at Humboldt Redwoods, with high winds under the redwoods. Backup: Lodi to Redding on I-5. <a href="#b1231">12/31 backup</a></p></div></div>
     <div class="nbody" id="nb-d1231">
     <dl class="facts">
      <div><dt>Hookups</dt><dd>None. Water and coin showers</dd></div>
@@ -1312,7 +1336,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
    <div class="date"><span class="dtxt"><span class="dw">Friday</span><span class="dd">1/1</span><span class="nn">Night 15</span></span><svg class="card-pin" style="--enamel:#2f5a48;--t:-3deg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pin-round"/><use href="#ic-salmon"/><use href="#pin-gloss"/></svg><figure class="snap" style="--t:-1.6deg"><svg class="tack" viewBox="0 0 40 50" aria-hidden="true" focusable="false" style="--tack:#e3a31f"><use href="#tack"/></svg><img src="photos/valley-of-the-rogue.webp" width="720" height="540" loading="lazy" decoding="async" alt="The Rogue River running past leafy trees at Valley of the Rogue State Park"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Rogue_River,_Valley_of_Rogue_State_Park_-_DPLA_-_0a733c252bf01c5686d43f946d62eb7f.jpg">Gary Halvorson, Oregon State Archives</a> · <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a> · cropped</figcaption></figure></div>
    <div class="nmain">
     <div class="top"><svg class="shield" viewBox="0 0 64 68" aria-hidden="true"><use href="#sh" fill="var(--bg)" stroke="var(--back)" class="s"/><text x="32" y="36" font-size="19" fill="var(--back)">B04</text></svg>
-     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d0101">Valley of the Rogue State <span class="nw">Park<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>B Loop, site B04</b> · Gold Hill, Oregon · Booked</div><p class="drive"><b>Drive from Burlington:</b> ~4.5 hrs (225 mi): US-101 to Crescent City, US-199 up the Smith River</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Valley of the Rogue State Park" data-pin="https://www.google.com/maps/search/?api=1&query=42.40925%2C-123.15019"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Valley of the Rogue State Park in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=42.40925%2C-123.15019">Open</a><span class="pinmsg" role="status"></span></div></div></div>
+     <div><h3 class="cg"><button class="ntoggle" type="button" aria-expanded="false" aria-controls="nb-d0101">Valley of the Rogue State <span class="nw">Park<span class="chev" aria-hidden="true"></span></span></button></h3><div class="where"><b>B Loop, site B04</b> · Gold Hill, Oregon · Booked</div><p class="drive"><b>Drive from Burlington:</b> ~4.5 hrs (225 mi): US-101 to Crescent City, US-199 up the Smith River</p><div class="nacts"><button class="pinbtn" type="button" aria-label="Copy map pin for Valley of the Rogue State Park" data-pin="https://www.google.com/maps/search/?api=1&query=42.40925%2C-123.15019"><span>Copy<span class="wide"> map</span> pin</span></button><a class="pinopen" aria-label="Open Valley of the Rogue State Park in Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=42.40925%2C-123.15019">Open</a><span class="pinmsg" role="status"></span></div><p class="storm" role="note"><b>Storm watch:</b> on the backup you come in from Redding instead: 167 mi, ~3.5 hrs on I-5 over Mt Shasta and Siskiyou Summit. <a href="#b0101">1/1 backup</a></p></div></div>
     <div class="nbody" id="nb-d0101">
     <dl class="facts">
      <div><dt>Hookups</dt><dd>Full hookups. Recharge everything</dd></div>
@@ -1365,6 +1389,89 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
 
  </div>
 </main>
+
+<section class="band backup" id="backup" aria-labelledby="backup-h">
+ <div class="wrap">
+  <div class="leghead"><i class="dots" aria-hidden="true"></i><h2 id="backup-h">Way back backup: the storm route</h2><span class="hs" aria-hidden="true"><svg class="stk " style="--r:-5deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-compass"/></g></svg></span></div>
+  <p class="sec">If the storms forecast for Dec 29 – Jan 1 hold, leave the coast after Malibu. Go inland through Paso Robles and Lodi wine country, then up I-5 to the Rogue. That's the dotted line on the map. Joshua Tree, Malibu, Valley of the Rogue and the Portland drop-off stay the same, and the towing days from 12/28 to 1/1 run 3&frac12; to 4&frac12; hours.</p>
+  <div class="kplan">
+   <div><h3>Why: the forecast</h3><ul>
+    <li>NOAA&rsquo;s hazards outlook (Dec 21) gives California and southwest Oregon a high risk of heavy rain Dec 29–31, high winds on the coast through Jan 2, and possible river flooding and landslides.</li>
+    <li>The European ensemble has about 2.3 in at Big Sur on 12/30 and about 2 in at Humboldt Redwoods on New Year&rsquo;s Eve. Those are the Hwy 1, North Coast US-101 and US-199 days.</li>
+    <li>Rain may start the night of 12/28. Look again on 12/26–27, when the forecast firms up.</li>
+   </ul></div>
+   <div><h3>Bookings</h3><ul>
+    <li><b>Cancel</b> San Simeon by noon 12/22, Sunset by noon 12/23 and Burlington by noon 12/24 to get the site fee back, minus $8.25. After that a one-night stay refunds nothing, but cancel anyway so it doesn&rsquo;t count as a no-show.</li>
+    <li><b>Book</b> pet-friendly hotels or full-hookup RV parks in Paso Robles (12/29), Lodi (12/30) and Redding (12/31). Hookups let you run a heater through the rain.</li>
+    <li><b>Keep</b> Malibu Creek and Valley of the Rogue as they are.</li>
+   </ul></div>
+   <div><h3>No spare day</h3><ul>
+    <li>You cross Mt Shasta and Siskiyou Summit (4,310 ft) on 1/1. The ensemble gives the summit about a 35% chance of an inch or more of snow, so have chains ready and cross in daylight.</li>
+    <li>Check <a href="https://quickmap.dot.ca.gov">Caltrans QuickMap</a> and <a href="https://www.tripcheck.com">TripCheck</a> that morning.</li>
+    <li>Ask Newberg Teardrop Rentals now what happens if I-5 closes and you can&rsquo;t make the 1/2 drop-off.</li>
+   </ul></div>
+  </div>
+  <p class="bsame"><b>12/27 and 12/28 don&rsquo;t change:</b> <a href="#d1227">Indian Cove</a> for the show, then <a href="#d1228">Malibu Creek</a>.</p>
+  <div class="bdays">
+   <article class="bday" id="b1229">
+    <span class="bdate">Tue 12/29 · Night 12</span>
+    <h3>Paso Robles</h3>
+    <p class="drive"><b>Drive from Malibu Creek:</b> ~3.5 hrs (189 mi). Las Virgenes Rd to US-101 north (skip PCH), CA-246 through Solvang, CA-154 back to 101</p>
+    <p class="rain">Rain: about 0.6 in, likely from the morning</p>
+    <h4>Check out</h4><ul>
+     <li><b>OstrichLand USA</b>, CA-246 east of Buellton: feed the ostriches and emus from a bowl. Opens daily at 9. Call (805) 686-9696 about holiday hours.</li>
+     <li><b>Solvang</b>: Danish bakeries like Mortensen&rsquo;s and Olsen&rsquo;s, and Old Mission Santa In&eacute;s, founded in 1804. Check the mission&rsquo;s hours; there&rsquo;s a small fee.</li>
+     <li><b>Los Olivos</b>: a walkable strip of tasting rooms on Grand Ave, for Santa Barbara County Pinot and Chardonnay.</li>
+     <li><b>Downtown Paso Robles</b>: tasting rooms ring City Park, all walkable once you&rsquo;ve parked.</li>
+     <li><b>Sensorio&rsquo;s Field of Light</b>, Paso: a hillside of glowing lights, open nightly through Jan 3. Gates open about an hour before sunset. Buy tickets online and ask about Lucy.</li>
+    </ul>
+    <p class="skip">Skip Pea Soup Andersen&rsquo;s: the Buellton one has closed.</p>
+    <a class="go" href="https://www.google.com/maps/dir/?api=1&amp;origin=Malibu+Creek+State+Park+CA&amp;destination=Paso+Robles+CA&amp;waypoints=OstrichLand+USA+Solvang+CA%7COld+Mission+Santa+Ines+Solvang+CA%7CLos+Olivos+CA&amp;travelmode=driving">Directions</a>
+   </article>
+   <article class="bday" id="b1230">
+    <span class="bdate">Wed 12/30 · Night 13</span>
+    <h3>Lodi</h3>
+    <p class="drive"><b>Drive from Paso Robles:</b> ~4.5 hrs (231 mi). CA-46 east to I-5 north, then CA-99 into Lodi</p>
+    <p class="rain">Rain: about 0.9 in in Lodi, the wettest day, but the roads are flat valley highway</p>
+    <h4>Check out</h4><ul>
+     <li><b>Hwy 46 East on the way out of Paso</b>: cave tours at Eberle Winery (opens at 10, reservations recommended, leashed dogs welcome on tours and outside) and the Old West saloon tasting room at Tobin James Cellars (daily 10–6).</li>
+     <li><b>James Dean memorial</b>, Cholame: a roadside marker near where he crashed in 1955. The Jack Ranch Cafe beside it closed in 2022.</li>
+     <li><b>Harris Ranch</b>, I-5 at CA-198: the classic I-5 steakhouse lunch. Call (559) 935-0717 for holiday hours.</li>
+     <li><b>Michael David Winery</b>, Hwy 12 west of Lodi: home of 7 Deadly Zins, with a caf&eacute; and bakery. Open 10–5 on 12/30.</li>
+     <li><b>Downtown Lodi</b>: tasting rooms around School St, with maps at the visitor center at 25 N School St (daily 10–5). Old-vine Zinfandel is the thing to taste.</li>
+    </ul>
+    <a class="go" href="https://www.google.com/maps/dir/?api=1&amp;origin=Paso+Robles+CA&amp;destination=Lodi+CA&amp;waypoints=Eberle+Winery+Paso+Robles+CA%7CJames+Dean+Memorial+Cholame+CA%7CHarris+Ranch+Coalinga+CA%7CMichael+David+Winery+Lodi+CA&amp;travelmode=driving">Directions</a>
+   </article>
+   <article class="bday" id="b1231">
+    <span class="bdate">Thu 12/31 · Night 14 · NYE</span>
+    <h3>Redding</h3>
+    <p class="drive"><b>Drive from Lodi:</b> ~4 hrs (198 mi). CA-99 to I-5 north up the Sacramento Valley. No passes</p>
+    <p class="rain">Rain: about 1.4 in at Redding, with wind. Interstate the whole way</p>
+    <h4>Check out</h4><ul>
+     <li><b>Breakfast at Michael David</b> before you go: the caf&eacute; opens at 8 on New Year&rsquo;s Eve, and the winery closes at 3.</li>
+     <li><b>Granzella&rsquo;s</b>, Williams, right off I-5: an Italian deli, bakery and sandwich counter, the Sacramento Valley&rsquo;s classic lunch stop. Call (530) 473-5583 about holiday hours.</li>
+     <li><b>Sundial Bridge</b>, Redding: Calatrava&rsquo;s glass-decked footbridge over the Sacramento River. It&rsquo;s open around the clock and lit from below at night, and leashed dogs are fine. A New Year&rsquo;s Eve walk with Lucy.</li>
+    </ul>
+    <p class="skip">Skip the Sacramento refuge auto tour this time: it&rsquo;s gravel, Fish &amp; Wildlife advises against large trailers, and it&rsquo;ll be soaked.</p>
+    <a class="go" href="https://www.google.com/maps/dir/?api=1&amp;origin=Lodi+CA&amp;destination=Redding+CA&amp;waypoints=Granzella%27s+Williams+CA%7CSundial+Bridge+Redding+CA&amp;travelmode=driving">Directions</a>
+   </article>
+   <article class="bday" id="b0101">
+    <span class="bdate">Fri 1/1 · Night 15</span>
+    <h3>Valley of the Rogue (booked)</h3>
+    <p class="drive"><b>Drive from Redding:</b> ~3.5 hrs (167 mi), longer if you chain up. I-5 north past Lake Shasta, over Mt Shasta and Siskiyou Summit</p>
+    <p class="rain">Rain in the valleys; about a 35% chance of an inch or more of snow at the summit</p>
+    <h4>Check out</h4><ul>
+     <li><b>Black Bear Diner</b>, Mt Shasta: the original, opened in 1995. Breakfast on New Year&rsquo;s Day; call (530) 926-4669 to make sure it&rsquo;s open.</li>
+     <li><b>Castle Crags State Park</b>, I-5 exit 724 at Castella: a short, accessible walk to a view of the granite spires. Day-use fee.</li>
+     <li><b>Ashland</b>, just over the pass: stretch your legs on the downtown Plaza. Dogs aren&rsquo;t allowed in Lithia Park, so walk Lucy at the city dog park.</li>
+     <li>Then it&rsquo;s the <a href="#d0101">Valley of the Rogue card</a> for the night.</li>
+    </ul>
+    <a class="go" href="https://www.google.com/maps/dir/?api=1&amp;origin=Redding+CA&amp;destination=Valley+of+the+Rogue+State+Park+OR&amp;waypoints=Black+Bear+Diner+Mount+Shasta+CA%7CCastle+Crags+State+Park+CA%7CAshland+Plaza+Ashland+OR&amp;travelmode=driving">Directions</a>
+   </article>
+  </div>
+  <p class="bsame"><b>1/2 doesn&rsquo;t change:</b> <a href="#d0102">the Portland drop-off, then home</a>. Holiday-week hours shift, so call ahead for anything on New Year&rsquo;s Eve or Day. Hours checked Dec 21.</p>
+ </div>
+</section>
 
 <section class="band kitchen" id="kitchen" aria-labelledby="kitchen-h">
  <div class="wrap">
@@ -1489,6 +1596,13 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
    <li><a href="https://www.weather.gov">National Weather Service</a> forecasts, and <a href="https://open-meteo.com/">weather data by Open-Meteo.com</a> (ECMWF and GFS, CC BY 4.0), pulled Dec 17</li>
    <li><a href="https://traveloregon.com/things-to-do/eat-drink/restaurants/the-fields-station-cafe">Travel Oregon: The Fields Station</a> · <a href="https://travelnevada.com/motels/denio-junction/">Travel Nevada: Denio Junction</a> · <a href="https://aaa.com/roadtrips/pacific-southwest/reese-river-valley-scenic-drive-SB564885">AAA: Reese River Valley Scenic Drive (NV-305)</a>. Fuel distances measured with OpenStreetMap routing.</li>
    <li><a href="https://quickmap.dot.ca.gov">Caltrans QuickMap</a> · <a href="https://www.tripcheck.com">ODOT TripCheck</a> · <a href="https://az511.gov">AZ511</a></li>
+   <li>Storm backup: <a href="https://www.cpc.ncep.noaa.gov/products/predictions/threats/threats.php">NOAA CPC hazards outlook, Dec 29 – Jan 4</a> · <a href="https://www.cpc.ncep.noaa.gov/products/predictions/610day/fxus06.html">CPC 6–10 and 8–14 day outlook</a> · <a href="https://www.cpc.ncep.noaa.gov/products/predictions/WK34/texts/week34fcst.txt">CPC week 3–4 outlook</a> · <a href="https://open-meteo.com/en/docs/ensemble-api">ECMWF ensemble via Open-Meteo</a>, all Dec 21</li>
+   <li><a href="https://www.parks.ca.gov/1029">California State Parks: reservation cancellation policy</a></li>
+   <li><a href="https://secretlosangeles.com/ostrichland-usa-solvang-california-roadside-attraction/">Secret LA: OstrichLand USA</a> · <a href="https://en.wikipedia.org/wiki/Pea_Soup_Andersen%27s">Pea Soup Andersen&rsquo;s (Buellton closed)</a> · <a href="https://sensoriopaso.com/what-to-expect">Sensorio: what to expect</a></li>
+   <li><a href="https://www.eberlewinery.com/visit-us/make-a-reservation/">Eberle Winery: visits</a> · <a href="https://pasowine.com/member/tobin-james-cellars/">Paso Robles Wine: Tobin James Cellars</a> · <a href="https://www.yahoo.com/news/jack-ranch-cafe-closing-james-212041542.html">Jack Ranch Cafe closing</a></li>
+   <li><a href="https://michaeldavidwinery.com/contact/">Michael David Winery: hours</a> · <a href="https://visitlodi.com/?p=8730">Visit Lodi: visitor centers</a></li>
+   <li><a href="https://www.fws.gov/locations/sacramento-national-wildlife-refuge/auto-tour">USFWS: Sacramento NWR auto tour</a> · <a href="https://visitredding.com/sundial-bridge-webcam/">Visit Redding: Sundial Bridge</a></li>
+   <li><a href="https://blackbeardiner.com/location/mount-shasta">Black Bear Diner: Mt Shasta</a> · <a href="https://www.parks.ca.gov/?page_id=454">California State Parks: Castle Crags</a> · <a href="https://ashlandoregon.gov/Parks">Ashland Parks</a></li>
   </ol>
   <p class="foot" style="margin-top:18px">Drive times assume towing at moderate speed with no long stops. Lost Dutchman's site number is on your own confirmation.</p>
  </div></div>
@@ -1582,6 +1696,13 @@ const S=[
  {n:'Rogue River · 1/1',lat:42.41,lon:-123.13,s:'l'}
 ];
 const down=[0,1,2,3,4,5,6,7,8], back=[8,9,10,11,12,13,14,1,0];
+/* Storm backup for Dec 29 – Jan 1: inland through wine country, drawn as a
+   dotted branch that leaves the way back at Malibu (10) and rejoins it at the Rogue (14). */
+const BK=[
+ {n:'Paso Robles · 12/29',sh:'Paso',lat:35.63,lon:-120.69},
+ {n:'Lodi · 12/30',sh:'Lodi',lat:38.13,lon:-121.27},
+ {n:'Redding · 12/31',sh:'Redding',lat:40.59,lon:-122.39}
+], BKFROM=10, BKTO=14;
 const SH=['Seattle','PDX','12/18','12/19','12/20','12/21','12/22','12/23','LD 12/24–26','12/27','12/28','12/29','12/30','12/31','1/1'];
 const LD=8;
 const fig=document.getElementById('map');
@@ -1676,6 +1797,7 @@ function render(W,H,print){
   .clipExtent([[-12,-12],[W+12,H+12]]);
  const path=d3.geoPath(proj);
  const P=S.map(p=>proj([p.lon,p.lat]));
+ const PB=BK.map(p=>proj([p.lon,p.lat])), bline=[P[BKFROM],...PB,P[BKTO]];
  const k=Math.abs(proj([-117,41])[1]-proj([-117,40])[1]); // px per degree of latitude
  const fs=narrow?12:12.5, font=`700 ${fs}px Overpass, system-ui, sans-serif`;
  const sfs=narrow?9.5:10, sfont=`800 ${sfs}px Overpass, system-ui, sans-serif`;
@@ -1731,8 +1853,10 @@ function render(W,H,print){
  const [lx,ly]=P[LD];
  const cactus=[lx-30*cf,ly-62*cf,lx+30*cf,ly+10*cf];
  P.forEach(([x,y],i)=>{if(i!==LD){const r=i<2?6:5.5;dots.push([x-r-1,y-r-1,x+r+1,y+r+1])}});
+ PB.forEach(([x,y])=>dots.push([x-5.5,y-5.5,x+5.5,y+5.5]));
  const segs=[];
  for(const ix of [down,back])for(let j=1;j<ix.length;j++)segs.push([P[ix[j-1]][0],P[ix[j-1]][1],P[ix[j]][0],P[ix[j]][1]]);
+ for(let j=1;j<bline.length;j++)segs.push([bline[j-1][0],bline[j-1][1],bline[j][0],bline[j][1]]);
  const inFrame=b=>b[0]>=4&&b[1]>=4&&b[2]<=W-4&&b[3]<=H-4;
  const ORDER={r:['r','tr','br','l','t','b','tl','bl'],l:['l','tl','bl','r','t','b','tr','br'],b:['b','br','bl','r','l','t'],t:['t','tr','tl','r','l','b']};
  const NS={5:'l',9:'t'}; // the original's narrow-width preferences
@@ -1768,6 +1892,19 @@ function render(W,H,print){
   }
   boxes.push(best.b);labels.push({...best,i});
  }
+ const blabs=[], bfont=`italic ${font}`;
+ PB.forEach(([x,y],k)=>{
+  const t=narrow?BK[k].sh:BK[k].n, w=width(t,bfont), r=4.5, g=6;
+  const C=[[x+r+g,y+fs*.35,'start'],[x-r-g,y+fs*.35,'end'],[x+r+g-2,y+r+g+fs*.5,'start'],[x+r+g-2,y-r-g+fs*.2,'start'],[x,y+r+g+fs*.8,'middle'],[x,y-r-g-fs*.25,'middle'],[x-r-g+2,y+r+g+fs*.5,'end'],[x-r-g+2,y-r-g+fs*.2,'end']];
+  let best=null,bs=1e9;
+  C.forEach(([tx,ty,a],n)=>{
+   const bx=a==='start'?tx:a==='end'?tx-w:tx-w/2, b=[bx-1.5,ty-fs*.82,bx+w+1.5,ty+fs*.28];
+   if(!inFrame(b)||boxes.some(o=>hit(b,o,2))||fixed.some(o=>hit(b,o,2))||dots.some(o=>hit(b,o))||hit(b,cactus))return;
+   const sc=n+segs.filter(sg=>segHit(b,sg)).length*4;
+   if(sc<bs){bs=sc;best={tx,ty,a,b,t,k}}
+  });
+  if(best){boxes.push(best.b);blabs.push(best)}
+ });
 
  // state names, quietly, wherever they fit
  let names='';
@@ -1792,6 +1929,9 @@ function render(W,H,print){
  const len=ix=>ix.slice(1).reduce((a,i,j)=>a+Math.hypot(P[i][0]-P[ix[j]][0],P[i][1]-P[ix[j]][1]),0);
  s+=`<path d="${line(down)}" fill="none" stroke="var(--hiT)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`;
  s+=`<path d="${line(back)}" fill="none" stroke="var(--hiT)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const bd=bline.map((p,j)=>(j?'L':'M')+f1(p[0])+' '+f1(p[1])).join('');
+ s+=`<path d="${bd}" fill="none" stroke="#fffdf8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`;
+ s+=`<path class="bkroute" d="${bd}" fill="none" stroke="var(--back)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 7.8"/>`;
  s+=`<path class="route" style="--len:${len(down).toFixed(0)}" d="${line(down)}" fill="none" stroke="var(--down)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
  s+=`<path class="route" style="--len:${len(back).toFixed(0)}" d="${line(back)}" fill="none" stroke="var(--back)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
  // stations
@@ -1799,10 +1939,12 @@ function render(W,H,print){
  down.slice(1,8).forEach(i=>s+=dot(i,'var(--down)'));
  back.slice(1,7).forEach(i=>s+=dot(i,'var(--back)'));
  s+=dot(0,'var(--ink)')+dot(1,'var(--ink)');
+ PB.forEach(([x,y],k)=>s+=`<circle data-b="${k}" cx="${f1(x)}" cy="${f1(y)}" r="4.8" fill="#fffdf8" stroke="var(--back)" stroke-width="2.8"/>`);
  // Lost Dutchman: the big highlighted stop, a Christmas cactus in a Santa hat
  s+=`<circle cx="${f1(lx)}" cy="${f1(ly-24*cf)}" r="${f1(34*cf)}" fill="var(--hiT)"/>`;
  s+=`<use data-i="${LD}" href="#xcactus" x="${f1(lx-30*cf)}" y="${f1(ly-62*cf)}" width="${f1(60*cf)}" height="${f1(72*cf)}"/>`;
  for(const L of labels)s+=`<text class="lab" data-i="${L.i}" x="${f1(L.tx)}" y="${f1(L.ty)}" text-anchor="${L.a}">${L.t}</text>`;
+ for(const L of blabs)s+=`<text class="lab bk" data-b="${L.k}" x="${f1(L.tx)}" y="${f1(L.ty)}" text-anchor="${L.a}">${L.t}</text>`;
  s+=`<text class="foot" x="${fOcean.x}" y="${fOcean.y}">${fOcean.t}</text>`;
  s+=`<text class="foot" x="${fNote.x}" y="${fNote.y}" text-anchor="end">${fNote.t}</text>`;
 
@@ -1830,7 +1972,7 @@ Promise.all([json('vendor/states-10m.json'),json('vendor/neighbors-50m.json'),do
 
 const links=[...document.querySelectorAll('#navin a')];
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})})}})},{rootMargin:'-12% 0px -80% 0px'});
-document.querySelectorAll('#bean,#kitchen,.night,#sources').forEach(n=>io.observe(n));
+document.querySelectorAll('#bean,#kitchen,.night,#backup,#sources').forEach(n=>io.observe(n));
 const reel=document.getElementById('reel'),rb=[...document.querySelectorAll('.rbtn')];
 if(reel&&rb.length===2){
  const upd=()=>{rb[0].disabled=reel.scrollLeft<=4;rb[1].disabled=reel.scrollLeft+reel.clientWidth>=reel.scrollWidth-4};
