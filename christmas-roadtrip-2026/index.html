@@ -349,7 +349,11 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
 .quick a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 14px Overpass,system-ui,sans-serif;text-decoration:none}
 .quick a.qd{border-color:var(--down);color:var(--down)}.quick a.qb{border-color:var(--back);color:var(--back)}
 .quick a:hover{text-decoration:underline;text-underline-offset:3px}
-.leghead,#prep,#bean,#kitchen,#backup,#sources,.bday{scroll-margin-top:78px}
+.leghead,#prep,#bean,#kitchen,#kitchen-back,#backup,#sources,.bday{scroll-margin-top:78px}
+.mcard.b{border-top-color:var(--back)}
+.mcard.b summary::before{color:var(--back)}
+.mtags li.grill{background:#fdeacc;border-color:#e6c48c}
+.bday .beat{margin:4px 0 0;font-size:14.5px;line-height:1.45}
 .storm{margin:10px 0 0;padding:8px 12px;border-left:4px solid var(--back);background:#e6f0f3;border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.45;max-width:46em}
 .storm b{font-weight:800}
 .backup .sec{max-width:72ch}
@@ -802,7 +806,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
    <span class="slot" aria-hidden="true"></span>
    <h1>Seattle to <span class="hl">Lost Dutchman</span> and back, towing the Bean</h1>
    <p class="lede">Dec 18 2026 – Jan 2 2027. Inland and off the interstates on the way down, Pacific Coast on the way back. Every night is booked or first-come, and every site is listed by loop and number.</p>
-   <nav class="quick" aria-label="Jump to a section"><a class="qd" href="#way-down">The way down</a><a class="qb" href="#way-back">The way back</a><a class="qb" href="#backup">Storm backup</a><a href="#kitchen">Camp kitchen</a><a href="#prep">Before you roll</a><a href="#bean">The Bean</a></nav>
+   <nav class="quick" aria-label="Jump to a section"><a class="qd" href="#way-down">The way down</a><a class="qb" href="#way-back">The way back</a><a class="qb" href="#backup">Storm backup</a><a class="qb" href="#kitchen-back">Kitchen: way back</a><a href="#kitchen">Kitchen: way down</a><a href="#prep">Before you roll</a><a href="#bean">The Bean</a></nav>
    </div></div>
    <svg class="stk st-trailer" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-trailer"/></g></svg>
   </div>
@@ -858,7 +862,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
 </section>
 
 <nav class="nav" aria-label="Jump to a night"><div class="in" id="navin">
- <a href="#bean">Bean</a><a class="d" href="#d1218">Fri 12/18</a><a class="d" href="#d1219">Sat 12/19</a><a class="d" href="#d1220">Sun 12/20</a><a class="d" href="#d1221">Mon 12/21</a><a class="d" href="#d1222">Tue 12/22</a><a class="d" href="#d1223">Wed 12/23</a><a class="d" href="#d1224">12/24–26</a><a class="b" href="#d1227">Sun 12/27</a><a class="b" href="#d1228">Mon 12/28</a><a class="b" href="#d1229">Tue 12/29</a><a class="b" href="#d1230">Wed 12/30</a><a class="b" href="#d1231">Thu 12/31</a><a class="b" href="#d0101">Fri 1/1</a><a class="b" href="#d0102">Sat 1/2</a><a class="b" href="#backup">Backup</a><a href="#sources">Sources</a><a href="#kitchen">Kitchen</a>
+ <a href="#bean">Bean</a><a class="d" href="#d1218">Fri 12/18</a><a class="d" href="#d1219">Sat 12/19</a><a class="d" href="#d1220">Sun 12/20</a><a class="d" href="#d1221">Mon 12/21</a><a class="d" href="#d1222">Tue 12/22</a><a class="d" href="#d1223">Wed 12/23</a><a class="d" href="#d1224">12/24–26</a><a class="b" href="#d1227">Sun 12/27</a><a class="b" href="#d1228">Mon 12/28</a><a class="b" href="#d1229">Tue 12/29</a><a class="b" href="#d1230">Wed 12/30</a><a class="b" href="#d1231">Thu 12/31</a><a class="b" href="#d0101">Fri 1/1</a><a class="b" href="#d0102">Sat 1/2</a><a class="b" href="#backup">Backup</a><a class="b" href="#kitchen-back">Kitchen back</a><a href="#sources">Sources</a><a href="#kitchen">Kitchen</a>
 </div></nav>
 
 <section class="band" id="prep">
@@ -1174,6 +1178,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
      <div><dt>Hookups</dt><dd>None, and no water at the sites. Arrive full</dd></div>
      <div><dt>Cost</dt><dd>$35</dd></div>
      <div><dt>Site</dt><dd>Trailer max 25 ft, double driveway, boulders at the back door</dd></div>
+     <div class="eat"><dt>Dinner</dt><dd>Pappy &amp; Harriet&rsquo;s<span class="wxsrc">Breakfast before you roll: <a href="#kitchen-back">fancy oatmeal</a>, so you can leave by 10</span></dd></div>
      <div class="wx"><dt>Forecast</dt><dd><b>60–67° / 44–53°</b> · Dry<span class="wxsrc">Range between two forecast models (ECMWF and GFS) as of Dec 17. This far out, expect it to shift. <a href="https://forecast.weather.gov/MapClick.php?lat=34.0944&amp;lon=-116.1556">Live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
@@ -1211,6 +1216,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
      <div><dt>Hookups</dt><dd>None. Water and showers</dd></div>
      <div><dt>Cost</dt><dd>$45 + reservation fee</dd></div>
      <div><dt>Gate</dt><dd>Open 8 am – 10 pm. Tell Casey</dd></div>
+     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1228">Fancy BBQ for five</a>. Grill by 3:30; rain starts about 4<span class="wxsrc">Breakfast before you roll: skillet biscuits and sausage gravy</span></dd></div>
      <div class="wx"><dt>Forecast</dt><dd>Too far out to forecast as of Dec 17.<span class="wxsrc">Check closer to the day: <a href="https://forecast.weather.gov/MapClick.php?lat=34.1&amp;lon=-118.73">live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
@@ -1243,6 +1249,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
      <div><dt>Hookups</dt><dd>None</dd></div>
      <div><dt>Cost</dt><dd>$20 + reservation fee</dd></div>
      <div><dt>Site</dt><dd>Bluff edge on the upper loop, facing the ocean</dd></div>
+     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d1229">Chicken pad Thai</a>, cooked by 5<span class="wxsrc">Breakfast before you roll: cereal cups</span></dd></div>
      <div class="wx"><dt>Forecast</dt><dd>Too far out to forecast as of Dec 17.<span class="wxsrc">Check closer to the day: <a href="https://forecast.weather.gov/MapClick.php?lat=35.6&amp;lon=-121.12">live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
@@ -1342,6 +1349,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
      <div><dt>Hookups</dt><dd>Full hookups. Recharge everything</dd></div>
      <div><dt>Cost</dt><dd>$67 + $10 reservation fee</dd></div>
      <div><dt>Site</dt><dd>Outer ring of B Loop, on the river-trail side</dd></div>
+     <div class="eat"><dt>Camp dinner</dt><dd><a href="#m-d0101">Mongolian beef and broccoli with rice</a><span class="wxsrc">Breakfast before you roll: cereal cups. Wipe the galley tonight</span></dd></div>
      <div class="wx"><dt>Forecast</dt><dd>Too far out to forecast as of Dec 17.<span class="wxsrc">Check closer to the day: <a href="https://forecast.weather.gov/MapClick.php?lat=42.41&amp;lon=-123.13">live forecast</a></span></dd></div>
     </dl>
     <div class="cols">
@@ -1419,6 +1427,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
     <h3>San Simeon (booked), through Paso Robles</h3>
     <p class="drive"><b>Drive from Malibu Creek:</b> ~4&frac14; hrs (223 mi). Las Virgenes Rd to US-101 north (PCH is closed), then CA-46 west from Paso over the hills to Cambria and Hwy 1. Leave by 9 to reach camp before the 5 pm dark</p>
     <p class="rain">Rain: light by day, about 0.4 in total. It builds after dark, heaviest 3–9 am, with gusts near 40 mph on the bluff. Your loop is up top, well above the creek</p>
+    <p class="beat"><b>Eat:</b> <a href="#m-d1229">chicken pad Thai</a> by 5, before the rain builds. Cereal cups in the morning.</p>
     <h4>Check out</h4><ul>
      <li><b>Solvang</b>, a short hop off US-101 on CA-246: Danish bakeries like Mortensen&rsquo;s and Olsen&rsquo;s for a mid-morning stop.</li>
      <li><b>Downtown Paso Robles</b>: tasting rooms ring City Park, all walkable once you&rsquo;ve parked. Paso is known for its Rh&ocirc;ne blends and Cabernet.</li>
@@ -1434,6 +1443,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
     <h3>San Jose: a Marriott</h3>
     <p class="drive"><b>Drive from San Simeon:</b> ~3.5 hrs (191 mi). CA-46 back to Paso, then north on US-101. It&rsquo;s freeway the whole way, on the heaviest-rain day</p>
     <p class="rain">Rain: about 1.8–2 in, with gusts around 40–45 mph. Leave a big following distance</p>
+    <p class="beat"><b>Eat:</b> dinner out, or cook in the suite&rsquo;s kitchen; the hotel&rsquo;s breakfast in the morning. Shop 2 is tonight: put the beef and the gumbo in the suite&rsquo;s freezer.</p>
     <h4>Check out</h4><ul>
      <li><b>Eberle Winery</b>, Hwy 46 East: cave tours, opening at 10. Reservations recommended; leashed dogs welcome on tours and outside.</li>
      <li><b>Mission San Juan Bautista</b>, 3 mi off US-101 at CA-156: founded in 1797, it&rsquo;s the mission Hitchcock filmed for <i>Vertigo</i>, facing an old Spanish plaza. Roughly 10–4:30, small fee. Leashed dogs on the grounds, not inside.</li>
@@ -1447,6 +1457,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
     <h3>Lakeshore East, Shasta Lake</h3>
     <p class="drive"><b>Drive from San Jose:</b> ~4&frac34; hrs (271 mi). I-680 and I-80 to Vacaville, then I-505 and I-5 north. Leave by 9:30 to grab a first-come site in daylight (dark at 4:45)</p>
     <p class="rain">Rain: about 1.6 in at the lake, gusts near 30 mph. Rain only at this elevation</p>
+    <p class="beat"><b>Eat:</b> <a href="#m-d1231">leftover gumbo over rice</a>, then monkey bread for New Year&rsquo;s Day.</p>
     <h4>Check out</h4><ul>
      <li><b>Granzella&rsquo;s</b>, Williams, right off I-5: an Italian deli, bakery and sandwich counter, the Sacramento Valley&rsquo;s classic lunch stop. Call (530) 473-5583 about holiday hours.</li>
      <li><b>Sundial Bridge</b>, a mile off I-5 in Redding: Calatrava&rsquo;s glass-decked footbridge over the Sacramento River. Open around the clock; leashed dogs fine. A 10-minute stretch, no stop in town needed.</li>
@@ -1461,6 +1472,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
     <h3>Valley of the Rogue (booked)</h3>
     <p class="drive"><b>Drive from Shasta Lake:</b> ~2&frac34; hrs (144 mi), longer if you chain up. I-5 north past Castle Crags and Mt Shasta, over Siskiyou Summit</p>
     <p class="rain">Rain in the canyon, and a 55–65% chance of an inch or more of snow on the summits. Expect chain controls</p>
+    <p class="beat"><b>Eat:</b> <a href="#m-d0101">Mongolian beef and broccoli</a>, then cereal cups on 1/2.</p>
     <h4>Check out</h4><ul>
      <li><b>Castle Crags State Park</b>, I-5 exit 724 at Castella: a short, accessible walk to a view of the granite spires. Day-use fee. Skip it if it&rsquo;s snowing.</li>
      <li><b>Black Bear Diner</b>, Mt Shasta: the original, opened in 1995. Breakfast or lunch on New Year&rsquo;s Day; call (530) 926-4669 to make sure it&rsquo;s open.</li>
@@ -1472,6 +1484,79 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
    </article>
   </div>
   <p class="bsame"><b>1/2 doesn&rsquo;t change:</b> <a href="#d0102">the Portland drop-off, then home</a>. Holiday-week hours shift, so call ahead for anything on New Year&rsquo;s Eve or Day. Hours checked Dec 25–26.</p>
+ </div>
+</section>
+
+<section class="band kitchen" id="kitchen-back" aria-labelledby="kitchenb-h">
+ <div class="wrap">
+  <div class="secthead"><h2 id="kitchenb-h">Camp kitchen: the way back</h2><span class="hs" aria-hidden="true"><svg class="stk " style="--r:-6deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-lantern"/></g></svg><svg class="stk " style="--r:8deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-mug"/></g></svg></span></div>
+  <p class="sec">Four camp dinners and the breakfasts between them, 12/28 to 1/2, planned around the <a href="#backup">storm backup</a>: San Simeon, a San Jose hotel, then Lakeshore East. Portions are European-sized for three: about 125–150 g of meat each at dinner and 75 g of dry pasta, noodles or rice. The Malibu BBQ feeds five. Bottled marinades and sauces keep it simple. No shrimp and no raw tomatoes anywhere.</p>
+  <div class="kplan">
+   <div><h3>Two shops</h3><ul>
+    <li><b>Shop 1, 12/27:</b> Fry&rsquo;s in Apache Junction before you leave, or Stater Bros in Twentynine Palms on CA-62. It covers 12/28 to 12/30. Bag the BBQ meats in their marinades tonight.</li>
+    <li><b>Shop 2, 12/30:</b> any big grocery near the hotel. Freeze the Mongolian beef and the gumbo in the suite&rsquo;s freezer overnight, and they ride as ice packs.</li>
+    <li>The two shopping lists are in Keep.</li>
+   </ul></div>
+   <div><h3>Breakfasts</h3><ul>
+    <li><b>12/28</b> Indian Cove: fancy oatmeal (a packet each, banana, peanut butter, pecans, cranberries), so you can leave by 10.</li>
+    <li><b>12/29</b> Malibu Creek: skillet biscuits and sausage gravy.</li>
+    <li><b>12/30</b> San Simeon: cereal cups. The heaviest rain is 3–9 am.</li>
+    <li><b>12/31</b> San Jose: the hotel&rsquo;s breakfast (Residence Inn includes one).</li>
+    <li><b>1/1</b> Lakeshore East: cinnamon-sugar monkey bread.</li>
+    <li><b>1/2</b> Valley of the Rogue: cereal cups. Wipe the galley the night before.</li>
+   </ul></div>
+   <div><h3>Nights off, gumbo and bears</h3><ul>
+    <li>12/27: dinner at Pappy &amp; Harriet&rsquo;s. 12/30: out in San Jose, or the suite&rsquo;s kitchen.</li>
+    <li><b>Gumbo:</b> cooked soups and stews keep 3–4 days cold, so bring it frozen and refreeze it at the hotel on 12/30. If it can&rsquo;t be frozen, eat it 12/29 and move the pad Thai to 12/31 with fresh chicken from Shop 2.</li>
+    <li><b>Lakeshore East:</b> lock all food and the cooler in the car overnight. Bears frequent the area.</li>
+   </ul></div>
+  </div>
+  <div class="menugrid">
+   <article class="mcard b" id="m-d1228" aria-labelledby="mh-d1228">
+    <figure class="mphoto"><img src="photos/dishes/galbi.webp" width="640" height="400" loading="lazy" decoding="async" alt="LA-style galbi: thin, cross-cut beef short ribs, glazed and grilled, piled on a white plate"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:20210212_LA%EA%B0%88%EB%B9%84.jpg">Kth696586</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · cropped</figcaption></figure>
+    <p class="mwhen">Mon 12/28 · Malibu Creek · fire ring, grill by 3:30</p>
+    <h3 id="mh-d1228">Fancy BBQ: galbi short ribs, lemon-herb chicken and sausages</h3>
+    <ul class="mtags" aria-label="Notes"><li>Korean-American BBQ</li><li class="grill">Grill</li><li>Feeds five</li><li>~1&frac12; hrs</li></ul>
+    <h4 class="mingh">Ingredients for five</h4>
+    <ul class="ming"><li>1&frac34; lb (800 g) boneless chicken thighs, about 7, in a bottle of lemon-garlic-herb marinade. Save 3 for 12/29</li><li>1&frac14; lb (570 g) flanken-cut short ribs in a bottle of Korean BBQ marinade</li><li>2 spicy Italian sausages, sliced to share</li><li>Mac and cheese: 8 oz (225 g) elbows, 1 cup evaporated milk, 6 oz (170 g) sharp cheddar</li><li>2 bunches broccolini, olive oil, 1 lemon, chili flakes</li><li>2 heads garlic and foil</li><li>About 6 slices Texas toast, with butter</li><li>Charcoal and lighter cubes</li></ul>
+    <details><summary>Camp method</summary><ol><li>The night before, bag the chicken and the short ribs in their marinades in the cooler.</li><li>Ask at the entrance station about the fire level: charcoal is allowed on Medium (yellow) days, nothing on High (red). Light the charcoal at 2:30.</li><li>At 2:45, slice the tops off the garlic, drizzle with oil, wrap in foil, and set it at the edge of the coals for 40–45 min.</li><li>At 3:15, start the mac on the stove. Boil the elbows in just enough water to cover until it&rsquo;s nearly gone, add the evaporated milk, simmer, then stir in the cheese off the heat. Sausages and chicken go on the grill, 6–7 min a side to 175°F.</li><li>At 3:30, the short ribs go over the hottest coals for 2–3 min a side, and the broccolini for 4–5 min. Toast the bread last, 1–2 min a side, and squeeze the garlic onto it.</li><li>Plan B if it&rsquo;s a red day or the rain comes early: cook it all on the stove under the hatch. Chicken and ribs in the cast iron, broccolini in the wok, and garlic butter on the toast.</li></ol></details>
+    <p class="msrc">Based on <a href="https://www.maangchi.com/recipe/la-galbi">Maangchi, LA Galbi</a>. Shortcut: a bottled Korean BBQ marinade. The mac is the evaporated-milk stovetop method.</p>
+    <p class="mbreak"><b>Tue 12/29 breakfast:</b> skillet biscuits and sausage gravy. Cook 10 regular biscuits in buttered cast iron, covered, on low, 4–5 min a side. Brown 8 oz breakfast sausage in the wok, then stir in a gravy packet with the leftover evaporated milk and water. Three biscuits each.</p>
+   </article>
+   <article class="mcard b" id="m-d1229" aria-labelledby="mh-d1229">
+    <figure class="mphoto"><img src="photos/dishes/padthai.webp" width="640" height="400" loading="lazy" decoding="async" alt="A plate of chicken pad Thai with a lemon wedge"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Curry_Chicken_Pad_Thai_%40_Pho_88_%285623163032%29.jpg">andrewarchy</a> · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · cropped</figcaption></figure>
+    <p class="mwhen">Tue 12/29 · San Simeon · cook by 5</p>
+    <h3 id="mh-d1229">Chicken pad Thai</h3>
+    <ul class="mtags" aria-label="Notes"><li>Thai</li><li class="wok">Wok</li><li>20 min</li></ul>
+    <h4 class="mingh">Ingredients for three</h4>
+    <ul class="ming"><li>8 oz (225 g) flat rice noodles</li><li>The 3 saved BBQ chicken thighs (about 300 g), sliced</li><li>2 eggs</li><li>2 cups coleslaw mix</li><li>1 jar (about 8 oz) pad Thai sauce</li><li>3 tbsp roasted peanuts, chopped</li><li>Green onions and 1 lime</li><li>1 tbsp oil</li></ul>
+    <details><summary>Camp method</summary><ol><li>Pour boiling water over the noodles and soak 8–10 min until bendy, then drain.</li><li>Wok on high with the oil: warm the chicken 2 min, push it aside, and scramble the eggs.</li><li>Add the slaw for 1 min, then the noodles and the sauce. Toss 2–3 min until coated.</li><li>Top with the peanuts, green onions and a squeeze of lime.</li></ol></details>
+    <p class="msrc">Based on <a href="https://www.recipetineats.com/chicken-pad-thai/">RecipeTin Eats, Chicken Pad Thai</a>. Shortcut: jarred pad Thai sauce and the leftover BBQ chicken.</p>
+    <p class="mbreak"><b>Wed 12/30 breakfast:</b> cereal cups and milk boxes, with clementines. No stove in the heaviest rain.</p>
+   </article>
+   <article class="mcard b" id="m-d1231" aria-labelledby="mh-d1231">
+    <figure class="mphoto"><img src="photos/dishes/gumbo.webp" width="640" height="400" loading="lazy" decoding="async" alt="Chicken and andouille gumbo around a mound of white rice in a yellow bowl"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Mmm..._chicken_gumbo_with_Andouille_and_tasso_%286751505711%29.jpg">jeffreyw</a> · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · cropped</figcaption></figure>
+    <p class="mwhen">Thu 12/31 · Lakeshore East · New Year&rsquo;s Eve</p>
+    <h3 id="mh-d1231">Leftover gumbo over rice</h3>
+    <ul class="mtags" aria-label="Notes"><li>Cajun</li><li>Reheat</li><li>25 min</li></ul>
+    <h4 class="mingh">Ingredients for three</h4>
+    <ul class="ming"><li>Your leftover gumbo, about 1&frac12; quarts (1.4 L), frozen</li><li>1 cup (200 g) long-grain white rice, 2 cups water and a pinch of salt</li><li>Green onions and hot sauce</li><li>Sparkling cider for midnight</li></ul>
+    <details><summary>Camp method</summary><ol><li>Let the gumbo thaw in the cooler during the drive. Bring water from San Jose in case the campground&rsquo;s is off.</li><li>For the rice, bring the water, rice and salt to a boil, cover, and cook on the lowest flame for 15 min. Rest it 5 min off the heat.</li><li>Reheat the gumbo in the pot, stirring, until it bubbles all the way through.</li><li>Ladle it over the rice and top with green onions and hot sauce.</li></ol></details>
+    <p class="msrc">Your own gumbo. Cooked soups and stews keep 3–4 days cold (<a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/steps-keep-food-safe">USDA</a>), so it rides frozen.</p>
+    <p class="mbreak"><b>Fri 1/1 breakfast:</b> cinnamon-sugar monkey bread. Quarter 10 regular biscuits, dunk them in 3 tbsp melted butter, and shake them in cinnamon sugar. Pile them into the buttered cast iron and cook, covered, on the lowest flame 15–18 min, rotating every 5. Turn it out caramel side up, with clementines on the side.</p>
+   </article>
+   <article class="mcard b" id="m-d0101" aria-labelledby="mh-d0101">
+    <figure class="mphoto"><img src="photos/dishes/mongolian.webp" width="640" height="400" loading="lazy" decoding="async" alt="A plate of Mongolian beef"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Mongolian_beef.jpg">Memoryboylove</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · cropped</figcaption></figure>
+    <p class="mwhen">Fri 1/1 · Valley of the Rogue · plugged in</p>
+    <h3 id="mh-d0101">Mongolian beef and broccoli with rice</h3>
+    <ul class="mtags" aria-label="Notes"><li>Chinese-American</li><li class="wok">Wok</li><li>20 min</li></ul>
+    <h4 class="mingh">Ingredients for three</h4>
+    <ul class="ming"><li>14 oz (400 g) pre-sliced stir-fry beef, frozen in San Jose and thawed in the cooler</li><li>12 oz (340 g) broccoli florets</li><li>About &frac12; cup Mongolian stir-fry sauce</li><li>2 pouches ready jasmine rice</li><li>1 bunch green onions</li><li>1 tbsp oil</li></ul>
+    <details><summary>Camp method</summary><ol><li>Heat the rice pouches in the cast iron with 2 tbsp water, covered, for 4 min.</li><li>Wok on high: broccoli with &frac14; cup water, covered, for 3 min. Tip it out.</li><li>Add the oil and sear the beef in two batches, 2 min each.</li><li>Put everything back in with the sauce and the scallion whites, and toss 1–2 min. Top with the greens.</li></ol></details>
+    <p class="msrc">Based on <a href="https://thewoksoflife.com/2015/07/mongolian-beef-recipe/">The Woks of Life, Mongolian Beef</a>. Shortcut: bottled sauce.</p>
+    <p class="mbreak"><b>Sat 1/2 breakfast:</b> cereal cups, milk boxes and the last of the fruit. Wipe the galley and empty the cooler the night before.</p>
+   </article>
+  </div>
  </div>
 </section>
 
@@ -1606,6 +1691,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
    <li><a href="https://marriott.com/en-us/hotels/sjcri-residence-inn-san-jose-south">Marriott: Residence Inn San Jose South</a> · Residence Inn Milpitas Silicon Valley (pet and parking terms from Marriott&rsquo;s listing)</li>
    <li><a href="https://www.recreation.gov/camping/campgrounds/232758">Recreation.gov: Lakeshore East</a> (first-come in winter, Dec 25) · <a href="https://fs.usda.gov/Internet/FSE_DOCUMENTS/fseprd586538.pdf">Forest Service: Shasta Lake recreation sites</a> · <a href="https://lakeshastacaverns.com/history/location-admission">Lake Shasta Caverns</a></li>
    <li><a href="https://visitredding.com/sundial-bridge-webcam/">Visit Redding: Sundial Bridge</a></li>
+   <li>Way-back kitchen: <a href="https://www.maangchi.com/recipe/la-galbi">Maangchi: LA Galbi</a> · <a href="https://www.recipetineats.com/chicken-pad-thai/">RecipeTin Eats: Chicken Pad Thai</a> · <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/steps-keep-food-safe">USDA: cold storage times</a> · <a href="https://www.parks.ca.gov/pages/614/files/MalibuCreekSP_CampMap2017.pdf">Malibu Creek campground map (fire levels)</a> · <a href="https://forecast.weather.gov/MapClick.php?lat=34.0944&amp;lon=-118.7132">NWS: Malibu Creek forecast</a> (Dec 27)</li>
    <li><a href="https://blackbeardiner.com/location/mount-shasta">Black Bear Diner: Mt Shasta</a> · <a href="https://www.parks.ca.gov/?page_id=454">California State Parks: Castle Crags</a> · <a href="https://ashlandoregon.gov/Parks">Ashland Parks</a></li>
   </ol>
   <p class="foot" style="margin-top:18px">Drive times assume towing at moderate speed with no long stops. Lost Dutchman's site number is on your own confirmation.</p>
@@ -1978,7 +2064,7 @@ Promise.all([json('vendor/states-10m.json'),json('vendor/neighbors-50m.json'),do
 
 const links=[...document.querySelectorAll('#navin a')];
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})})}})},{rootMargin:'-12% 0px -80% 0px'});
-document.querySelectorAll('#bean,#kitchen,.night,#backup,#sources').forEach(n=>io.observe(n));
+document.querySelectorAll('#bean,#kitchen,#kitchen-back,.night,#backup,#sources').forEach(n=>io.observe(n));
 const reel=document.getElementById('reel'),rb=[...document.querySelectorAll('.rbtn')];
 if(reel&&rb.length===2){
  const upd=()=>{rb[0].disabled=reel.scrollLeft<=4;rb[1].disabled=reel.scrollLeft+reel.clientWidth>=reel.scrollWidth-4};
