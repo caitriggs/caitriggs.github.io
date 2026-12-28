@@ -131,6 +131,10 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 .nav a.d{border-color:color-mix(in srgb,var(--down) 55%,var(--line))}
 .nav a.b{border-color:color-mix(in srgb,var(--back) 55%,var(--line))}
 .nav a.on{background:var(--ink);color:var(--card);border-style:solid;border-color:var(--ink)}
+.nav .in{scroll-padding-left:calc(max(5vw,16px) + 118px)}
+.nav a.meals{position:sticky;left:0;z-index:1;scroll-snap-align:none;background:var(--back);border:1.5px solid var(--back);color:#fff}
+.nav a.meals::before{content:"";position:absolute;right:calc(100% + 1.5px);top:-8px;bottom:-8px;width:max(5vw,20px);background:var(--card)}
+.nav a.meals.on{background:var(--ink);border-color:var(--ink);color:var(--card)}
 
 /* ---------- before you roll ---------- */
 .secthead{display:flex;align-items:center;gap:14px;margin:0 0 6px}
@@ -353,6 +357,12 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
 .quick a:hover{text-decoration:underline;text-underline-offset:3px}
 .leghead,#prep,#bean,#kitchen,#kitchen-back,#backup,#sources,.bday{scroll-margin-top:78px}
 .mcard.b{border-top-color:var(--back)}
+.glance{width:100%;max-width:660px;border-collapse:collapse;margin:10px 0 18px;background:var(--card);box-shadow:var(--lift);font-size:14.5px;line-height:1.35}
+.glance caption{text-align:left;font:800 17px Overpass,system-ui,sans-serif;padding:0 0 8px}
+.glance th,.glance td{padding:8px;border-bottom:1.5px dashed var(--line);text-align:left;vertical-align:middle;height:52px}
+.glance thead th{height:auto;font:800 12px Overpass,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.glance tbody th{font:800 13px Overpass,system-ui,sans-serif;white-space:nowrap}
+.glance td a{display:flex;align-items:center;min-height:44px;margin:-4px 0;font-weight:700}
 .mcard.b summary::before{color:var(--back)}
 .mtags li.grill{background:#fdeacc;border-color:#e6c48c}
 .bday .beat{margin:4px 0 0;font-size:14.5px;line-height:1.45}
@@ -864,7 +874,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
 </section>
 
 <nav class="nav" aria-label="Jump to a night"><div class="in" id="navin">
- <a href="#bean">Bean</a><a class="d" href="#d1218">Fri 12/18</a><a class="d" href="#d1219">Sat 12/19</a><a class="d" href="#d1220">Sun 12/20</a><a class="d" href="#d1221">Mon 12/21</a><a class="d" href="#d1222">Tue 12/22</a><a class="d" href="#d1223">Wed 12/23</a><a class="d" href="#d1224">12/24–26</a><a class="b" href="#d1227">Sun 12/27</a><a class="b" href="#d1228">Mon 12/28</a><a class="b" href="#d1229">Tue 12/29</a><a class="b" href="#d1230">Wed 12/30</a><a class="b" href="#d1231">Thu 12/31</a><a class="b" href="#d0101">Fri 1/1</a><a class="b" href="#d0102">Sat 1/2</a><a class="b" href="#backup">Backup</a><a class="b" href="#kitchen-back">Kitchen back</a><a href="#sources">Sources</a><a href="#kitchen">Kitchen</a>
+ <a class="meals" href="#kitchen-back">Meals back</a><a href="#bean">Bean</a><a class="d" href="#d1218">Fri 12/18</a><a class="d" href="#d1219">Sat 12/19</a><a class="d" href="#d1220">Sun 12/20</a><a class="d" href="#d1221">Mon 12/21</a><a class="d" href="#d1222">Tue 12/22</a><a class="d" href="#d1223">Wed 12/23</a><a class="d" href="#d1224">12/24–26</a><a class="b" href="#d1227">Sun 12/27</a><a class="b" href="#d1228">Mon 12/28</a><a class="b" href="#d1229">Tue 12/29</a><a class="b" href="#d1230">Wed 12/30</a><a class="b" href="#d1231">Thu 12/31</a><a class="b" href="#d0101">Fri 1/1</a><a class="b" href="#d0102">Sat 1/2</a><a class="b" href="#backup">Backup</a><a href="#sources">Sources</a><a href="#kitchen">Kitchen down</a>
 </div></nav>
 
 <section class="band" id="prep">
@@ -1492,6 +1502,7 @@ html:not(.js) .nightbar,html:not(.js) .chev{display:none}
 <section class="band kitchen" id="kitchen-back" aria-labelledby="kitchenb-h">
  <div class="wrap">
   <div class="secthead"><h2 id="kitchenb-h">Camp kitchen: the way back</h2><span class="hs" aria-hidden="true"><svg class="stk " style="--r:-6deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-lantern"/></g></svg><svg class="stk " style="--r:8deg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g filter="url(#diecut)"><use href="#st-mug"/></g></svg></span></div>
+  <table class="glance"><caption>At a glance</caption><thead><tr><th scope="col">Night</th><th scope="col">Dinner</th><th scope="col">Next breakfast</th></tr></thead><tbody><tr><th scope="row">Sun 12/27</th><td>Pappy &amp; Harriet&rsquo;s</td><td>Fancy oatmeal</td></tr><tr><th scope="row">Mon 12/28</th><td><a href="#m-d1228">BBQ for five</a></td><td>Biscuits and sausage gravy</td></tr><tr><th scope="row">Tue 12/29</th><td><a href="#m-d1229">Chicken pad Thai</a></td><td>Cereal cups</td></tr><tr><th scope="row">Wed 12/30</th><td>Out in San Jose</td><td>Hotel breakfast</td></tr><tr><th scope="row">Thu 12/31</th><td><a href="#m-d1231">Gumbo over rice</a></td><td>Monkey bread</td></tr><tr><th scope="row">Fri 1/1</th><td><a href="#m-d0101">Mongolian beef and broccoli</a></td><td>Cereal cups</td></tr></tbody></table>
   <p class="sec">Four camp dinners and the breakfasts between them, 12/28 to 1/2, planned around the <a href="#backup">storm backup</a>: San Simeon, a San Jose hotel, then Lakeshore East. Portions are European-sized for three: about 125–150 g of meat each at dinner and 75 g of dry pasta, noodles or rice. The Malibu BBQ feeds five. Bottled marinades and sauces keep it simple. No shrimp and no raw tomatoes anywhere.</p>
   <div class="kplan">
    <div><h3>Two shops</h3><ul>
